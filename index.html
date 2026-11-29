@@ -377,6 +377,19 @@ body.imm #active .clock,body.imm #active .pname,body.imm #active .prog-txt{text-
 .bdg{margin-left:auto;font-style:normal;background:var(--accent);color:var(--accent-ink);font-size:calc(11px*var(--u));padding:calc(1px*var(--u)) calc(7px*var(--u));animation:bpulse 1s steps(2) infinite}
 @keyframes bpulse{50%{transform:scale(1.18)}}
 @media (prefers-reduced-motion:reduce){.drawer.open button,.dhead .brand span,.bdg,.drawer button[aria-selected="true"] svg{animation:none}}
+/* menu v3 : boutons de jeu pixel */
+.drawer{padding-left:0;padding-right:0}
+.dhead{border-bottom:0;padding:0 calc(16px*var(--u)) calc(6px*var(--u));margin-bottom:calc(10px*var(--u))}
+#dAni{background:linear-gradient(180deg,#8cc4e8 0 64%,#5aa646 64% 72%,#3f7d36 72%);margin:calc(3px*var(--u));box-shadow:0 calc(-3px*var(--u)) 0 0 var(--line),0 calc(3px*var(--u)) 0 0 var(--line),calc(-3px*var(--u)) 0 0 0 var(--line),calc(3px*var(--u)) 0 0 0 var(--line);filter:none}
+.drawer button[data-v]{--c:#5fc4b8;margin:0 calc(19px*var(--u)) calc(12px*var(--u)) calc(19px*var(--u));padding:calc(9px*var(--u)) calc(12px*var(--u));border:0;background:var(--panel2);color:var(--text);box-shadow:0 calc(-3px*var(--u)) 0 0 var(--line),0 calc(3px*var(--u)) 0 0 var(--line),calc(-3px*var(--u)) 0 0 0 var(--line),calc(3px*var(--u)) 0 0 0 var(--line),0 calc(7px*var(--u)) 0 calc(-0px*var(--u)) rgba(0,0,0,.18);font-size:calc(14px*var(--u))}
+.drawer button#t-gacha{--c:#e8b83a}.drawer button#t-sys{--c:#6fc25a}.drawer button#t-stats{--c:#5b9ef0}.drawer button#t-settings{--c:#b08af0}
+.drawer button[data-v] svg{width:calc(34px*var(--u));height:calc(34px*var(--u));padding:calc(7px*var(--u));box-sizing:border-box;background:var(--c);color:#1c2126;margin-left:calc(-4px*var(--u))}
+.drawer button[data-v]:hover{transform:translateX(calc(4px*var(--u)));color:var(--text)}
+.drawer button[data-v]:active{transform:translateY(calc(2px*var(--u)))}
+.drawer button[aria-selected="true"]{background:var(--panel);color:var(--c);border-left:0;box-shadow:0 calc(-3px*var(--u)) 0 0 var(--c),0 calc(3px*var(--u)) 0 0 var(--c),calc(-3px*var(--u)) 0 0 0 var(--c),calc(3px*var(--u)) 0 0 0 var(--c),0 calc(7px*var(--u)) 0 0 rgba(0,0,0,.22)}
+.drawer button[aria-selected="true"]::after{content:"";width:calc(8px*var(--u));height:calc(12px*var(--u));margin-left:auto;background:var(--c);clip-path:polygon(0 0,100% 50%,0 100%);animation:ibob .8s steps(2) infinite}
+.drawer button[aria-selected="true"] .bdg{margin-left:auto;margin-right:calc(6px*var(--u))}
+.drawer .ver{margin-top:auto}
 </style>
 </head>
 <body>
@@ -1049,7 +1062,7 @@ function nextColor(list){
 }
 function defaultSubjects(){var l=[];['Travail','Études','Lecture','Projet'].forEach(function(n){l.push({n:n,c:nextColor(l)})});return l}
 
-var APP_VERSION='2.2',lang='fr',LOC='fr-FR',ACC='#5fc4b8';
+var APP_VERSION='2.3',lang='fr',LOC='fr-FR',ACC='#5fc4b8';
 var ACCENTS={cyan:['#5fc4b8','#04201d','#2d7d74','Cyan'],jaune:['#e3b93c','#241a02','#8a6d14','Jaune'],bleu:['#5b9cf6','#06182f','#2c5aa0','Bleu'],violet:['#a78bfa','#1a0f3d','#5b45b0','Violet'],rose:['#f472b6','#3a0820','#a03a74','Rose'],vert:['#6fcf7f','#08240e','#3a7d46','Vert'],orange:['#fb923c','#2b1200','#a85a1c','Orange']};
 function applyAccent(id){
   var a=ACCENTS[id]||ACCENTS.cyan,r=document.documentElement.style;
