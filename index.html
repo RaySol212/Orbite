@@ -945,7 +945,7 @@ function applyLang(l){
   try{document.title='Orbite'}catch(e){}
 }
 function normLog(l){return Array.isArray(l)?l.filter(function(x){return x&&typeof x.t==='number'&&typeof x.m==='number'}).slice(-400).map(function(x){return {t:x.t,m:x.m,g:String(x.g||'').slice(0,30)}}):[]}
-function defaults(){return {v:1,subjects:defaultSubjects(),coins:0,sfx:true,unlocked:['terra'],seeds:{},pity:{e:0,l:0},dur:25,mode:'timer',pomo:{work:25,brk:5,long:15,every:4},goalPref:120,lastTag:'',current:null,planets:[],sessions:[],carry:0,lang:(/^en/i.test(navigator.language||'')?'en':'fr'),accent:'cyan',autoFs:!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches),updatedAt:0}}
+function defaults(){return {v:1,subjects:defaultSubjects(),coins:0,sfx:true,unlocked:['terra'],seeds:{},pity:{e:0,l:0},dur:25,mode:'timer',pomo:{work:25,brk:5,long:15,every:4},goalPref:120,lastTag:'',current:null,planets:[],sessions:[],carry:0,lang:(/^en/i.test(navigator.language||'')?'en':'fr'),accent:'cyan',afs:!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700),updatedAt:0}}
 function normalize(o){
   var s=defaults();if(!o||typeof o!=='object')return s;
   if(typeof o.dur==='number')s.dur=clamp(Math.round(o.dur),1,600);
@@ -958,7 +958,7 @@ function normalize(o){
   if(typeof o.carry==='number')s.carry=Math.max(0,o.carry);
   if(typeof o.updatedAt==='number')s.updatedAt=o.updatedAt;
   if(o.lang==='fr'||o.lang==='en')s.lang=o.lang;
-  if(typeof o.autoFs==='boolean')s.autoFs=o.autoFs;
+  if(typeof o.afs==='boolean')s.afs=o.afs;
   if(typeof o.accent==='string'&&ACCENTS[o.accent])s.accent=o.accent;
   if(o.current&&typeof o.current==='object'&&typeof o.current.type==='string'){
     s.current={type:o.current.type,seed:o.current.seed|0||1,minutes:Math.max(0,+o.current.minutes||0),goal:Math.max(10,+o.current.goal||120),log:normLog(o.current.log)};
@@ -1544,10 +1544,10 @@ $('fsBtn').addEventListener('click',function(){
   drawer(false);
 });
 var fsDone=false;
-function updAf(){$('afBtn').textContent='Plein écran auto : '+(state.autoFs?'oui':'non')}
-$('afBtn').addEventListener('click',function(){state.autoFs=!state.autoFs;save();updAf()});
+function updAf(){$('afBtn').textContent='Plein écran auto : '+(state.afs?'oui':'non')}
+$('afBtn').addEventListener('click',function(){state.afs=!state.afs;save();updAf()});
 ['pointerdown','touchend','click'].forEach(function(ev){document.addEventListener(ev,function(){
-  if(fsDone||!state.autoFs)return;
+  if(fsDone||!state.afs)return;
   var d=document,e=d.documentElement;
   if(d.fullscreenElement||(window.matchMedia&&(matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches&&false))){fsDone=true;return}
   fsDone=true;
