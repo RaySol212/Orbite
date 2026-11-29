@@ -903,7 +903,7 @@ function nextColor(list){
 }
 function defaultSubjects(){var l=[];['Travail','Études','Lecture','Projet'].forEach(function(n){l.push({n:n,c:nextColor(l)})});return l}
 
-var APP_VERSION='1.10.1',lang='fr',LOC='fr-FR',ACC='#5fc4b8';
+var APP_VERSION='1.10.2',lang='fr',LOC='fr-FR',ACC='#5fc4b8';
 var ACCENTS={cyan:['#5fc4b8','#04201d','#2d7d74','Cyan'],jaune:['#e3b93c','#241a02','#8a6d14','Jaune'],bleu:['#5b9cf6','#06182f','#2c5aa0','Bleu'],violet:['#a78bfa','#1a0f3d','#5b45b0','Violet'],rose:['#f472b6','#3a0820','#a03a74','Rose'],vert:['#6fcf7f','#08240e','#3a7d46','Vert'],orange:['#fb923c','#2b1200','#a85a1c','Orange']};
 function applyAccent(id){
   var a=ACCENTS[id]||ACCENTS.cyan,r=document.documentElement.style;
@@ -1792,8 +1792,16 @@ function growCheck(){
     try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
   }
 }
+/* Rappel sonore : tant que tu n'as pas lancé la phase suivante, ça re-sonne toutes les 40 s (8 fois max). */
+var rmFor='',rmN=0,rmAt=0;
+function waitReminder(){
+  if(!run||!run.wait){rmFor='';return}
+  var k=run.phase+':'+run.endAt+':'+(run.cycle||0),now=Date.now();
+  if(k!==rmFor){rmFor=k;rmN=0;rmAt=now+40000;return}
+  if(rmN<8&&now>=rmAt){rmN++;rmAt=now+40000;notify(run.phase==='work'?'Pause terminée · lance le focus':'Focus terminé · lance la pause')}
+}
 function tick(){
-  growCheck();
+  growCheck();waitReminder();
   if(run&&run.rem==null&&!run.wait){
     if((run.mode||'timer')==='stopwatch'){updateClock(swElapsed());liveUpdate();return}
     var left=run.endAt-Date.now();
