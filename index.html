@@ -1043,7 +1043,7 @@ function nextColor(list){
 }
 function defaultSubjects(){var l=[];['Travail','Études','Lecture','Projet'].forEach(function(n){l.push({n:n,c:nextColor(l)})});return l}
 
-var APP_VERSION='4.3',lang='fr',LOC='fr-FR',ACC='#5fc4b8';
+var APP_VERSION='4.4',lang='fr',LOC='fr-FR',ACC='#5fc4b8';
 var ACCENTS={cyan:['#5fc4b8','#04201d','#2d7d74','Cyan'],jaune:['#e3b93c','#241a02','#8a6d14','Jaune'],bleu:['#5b9cf6','#06182f','#2c5aa0','Bleu'],violet:['#a78bfa','#1a0f3d','#5b45b0','Violet'],rose:['#f472b6','#3a0820','#a03a74','Rose'],vert:['#6fcf7f','#08240e','#3a7d46','Vert'],orange:['#fb923c','#2b1200','#a85a1c','Orange']};
 function applyAccent(id){
   var a=ACCENTS[id]||ACCENTS.cyan,r=document.documentElement.style;
@@ -2151,7 +2151,7 @@ var BGC={key:'',cv:null};
 function spaceBg(wc,hc,night){
   var k=wc+'x'+hc+night;if(BGC.key===k)return BGC.cv;
   var K=3,w=Math.ceil(wc/K),hh=Math.ceil(hc/K),c=document.createElement('canvas');c.width=w;c.height=hh;
-  var x=c.getContext('2d'),im=x.createImageData(w,hh),d=im.data,P=night?[[22,60,110],[18,100,130],[40,70,130]]:[[190,215,245],[160,215,240],[225,235,250]],MA=night?0.34:0.2;
+  var x=c.getContext('2d'),im=x.createImageData(w,hh),d=im.data,P=night?[[120,120,126],[90,90,96],[150,150,156]]:[[235,240,250],[215,225,240],[245,248,255]],MA=night?0.26:0.2;
   for(var j=0;j<hh;j++)for(var i=0;i<w;i++){
     var u=i/w,v=j/hh,diag=Math.exp(-Math.pow((u-0.15-v*0.75)*2.1,2)),n1=fbm(i/30,j/30),n2=fbm(i/38+40,j/38+17),n3=fbm(i/22+90,j/22+33);
     var val=Math.max(0,(n1*(0.55+0.9*diag)-0.5))*2.2,a=Math.min(1,val),bay=BAY[(j&3)*4+(i&3)];
@@ -2193,7 +2193,6 @@ function drawZoo(cv){
   for(var bi=0;bi<110;bi++){var rr=r0+gap*3.5+(hsh(bi,3,5)-0.5)*gap*0.34,an=bi/110*Math.PI*2+(reduce?0:t*0.012),oo=OT[3],bx=Math.cos(an)*rr,by=Math.sin(an)*rr*oo[0],cr=Math.cos(oo[1]),sr=Math.sin(oo[1]);
     ctx.fillStyle='rgba(200,185,170,'+(0.25+0.4*hsh(bi,4,5)).toFixed(2)+')';var ds=KS*(bi%7===0?2:1);ctx.fillRect(Math.round(c+bx*cr-by*sr),Math.round(cy+bx*sr+by*cr),ds,ds)}
   var g=ctx.createRadialGradient(c,cy,sunS*0.3,c,cy,sunS*1.9);g.addColorStop(0,'rgba(255,190,80,0.34)');g.addColorStop(0.45,'rgba(255,140,50,0.12)');g.addColorStop(1,'rgba(255,120,40,0)');ctx.fillStyle=g;ctx.fillRect(0,0,wc,hc);
-  for(var rk=0;rk<14;rk++){var ra=rk*Math.PI/7+(reduce?0:t*0.08),rl=sunS*(0.62+0.16*Math.sin(t*1.6+rk*2.1));ctx.fillStyle='rgba(255,170,60,0.13)';ctx.beginPath();ctx.moveTo(c+Math.cos(ra-0.07)*sunS*0.42,cy+Math.sin(ra-0.07)*sunS*0.42);ctx.lineTo(c+Math.cos(ra)*rl,cy+Math.sin(ra)*rl);ctx.lineTo(c+Math.cos(ra+0.07)*sunS*0.42,cy+Math.sin(ra+0.07)*sunS*0.42);ctx.fill()}
   var items=[{z:0,sun:true}];
   state.zoo.forEach(function(p){
     var ob=p.orb==null?0:p.orb,rad=r0+gap*ob,a0=((p.seed|0)*2.399963)%(Math.PI*2),ot=OT[ob];
