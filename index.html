@@ -1043,7 +1043,7 @@ function nextColor(list){
 }
 function defaultSubjects(){var l=[];['Travail','Études','Lecture','Projet'].forEach(function(n){l.push({n:n,c:nextColor(l)})});return l}
 
-var APP_VERSION='4.4',lang='fr',LOC='fr-FR',ACC='#5fc4b8';
+var APP_VERSION='4.5',lang='fr',LOC='fr-FR',ACC='#5fc4b8';
 var ACCENTS={cyan:['#5fc4b8','#04201d','#2d7d74','Cyan'],jaune:['#e3b93c','#241a02','#8a6d14','Jaune'],bleu:['#5b9cf6','#06182f','#2c5aa0','Bleu'],violet:['#a78bfa','#1a0f3d','#5b45b0','Violet'],rose:['#f472b6','#3a0820','#a03a74','Rose'],vert:['#6fcf7f','#08240e','#3a7d46','Vert'],orange:['#fb923c','#2b1200','#a85a1c','Orange']};
 function applyAccent(id){
   var a=ACCENTS[id]||ACCENTS.cyan,r=document.documentElement.style;
@@ -1639,7 +1639,10 @@ function warmFrames(){
 function paintPlanet(){
   var cv=$('planet'),cur=state.current;
   if(!cur){var c2=cv.getContext('2d');c2.clearRect(0,0,cv.width,cv.height);c2.globalAlpha=0.22;drawPot(cv,TYPES[0],3,0);c2.globalAlpha=1;return}
-  drawPot(cv,typeById(cur.type),liveStage(),focusStep,cur.seed);warmFrames();
+  var st=liveStage(),r=Math.min(1,liveMin()/cur.goal),g=0.5+0.5*r,k=g/[0.62,0.74,0.87,1][st],S=cv.width,c3=cv.getContext('2d');
+  var sp=sprite(typeById(cur.type),st,cur.seed,((focusStep|0)%NSTEP+NSTEP)%NSTEP,S);
+  c3.imageSmoothingEnabled=false;c3.clearRect(0,0,S,S);
+  var D=Math.round(S*k),o=Math.round((S-D)/2);c3.drawImage(sp,o,o,D,D);warmFrames();
 }
 $('durMinus').addEventListener('click',function(){state.dur=clamp(state.dur-5,1,600);save();renderFocus()});
 $('durPlus').addEventListener('click',function(){state.dur=clamp(state.dur+5,1,600);save();renderFocus()});
