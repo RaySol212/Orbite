@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Pousse</title>
+<title>Orbite</title>
 <meta name="theme-color" content="#1f2428">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -415,7 +415,7 @@ body.imm #active .clock,body.imm #active .pname,body.imm #active .prog-txt{text-
 <canvas id="fz" aria-hidden="true"></canvas><div id="fzs" aria-hidden="true"></div>
 <header>
   <button class="menu" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 8 8" width="26" height="26" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M0 1h8v1h-8zM0 3.5h8v1h-8zM0 6h8v1h-8z"/></svg></button>
-  <div class="brand">POUSSE</div>
+  <div class="brand">ORBITE</div>
   <div class="hstat"><span class="coin" title="Poussières d'étoiles"><b id="hCoins">0</b></span><span><b id="hToday">0 min</b> aujourd'hui</span><span id="cloudDot" class="dot" title="Sauvegarde sur cet appareil"></span></div>
 </header>
 
@@ -426,10 +426,10 @@ body.imm #active .clock,body.imm #active .pname,body.imm #active .prog-txt{text-
       <div id="rdyP" class="rdy" hidden></div>
       <div>
         <h2>Choisis une graine</h2>
-        <p class="sub">Chaque graine pousse pendant ton focus, puis devient une plante pour ton jardin. La graine simple est toujours disponible.</p>
+        <p class="sub">Chaque graine donne une planète qui grandit avec ton focus, puis rejoint ton système solaire. La Terra est toujours disponible.</p>
       </div>
       <div class="field">
-        <span class="lbl">Temps de focus pour la faire pousser</span>
+        <span class="lbl">Temps de focus pour la terminer</span>
         <div class="chips" id="goalChips"></div>
         <div class="stepper" style="margin-top:10px">
           <label class="sub" for="goalIn">Ou ton propre temps :</label>
@@ -445,7 +445,7 @@ body.imm #active .clock,body.imm #active .pname,body.imm #active .prog-txt{text-
     <div id="active" class="stack" hidden>
       <div class="clock" id="clock" role="timer" aria-live="off">25:00</div>
       <div class="left">
-      <div class="stage"><canvas id="planet" width="176" height="176" role="img" aria-label="Ta graine en cours"></canvas></div>
+      <div class="stage"><canvas id="planet" width="176" height="176" role="img" aria-label="Ta planète en cours"></canvas></div>
       <div class="pname"><span id="pType"></span> · <span id="pStage"></span></div>
       <div class="prog">
         <div class="bar"><i id="barFill"></i><b style="left:20%"></b><b style="left:50%"></b></div>
@@ -486,9 +486,9 @@ body.imm #active .clock,body.imm #active .pname,body.imm #active .prog-txt{text-
               <div class="field"><label class="lbl" for="pLong">Longue pause (min)</label><input class="num wide" id="pLong" type="number" inputmode="numeric" min="1" max="120"></div>
               <div class="field"><label class="lbl" for="pEvery">Longue pause après</label><input class="num wide" id="pEvery" type="number" inputmode="numeric" min="2" max="10" aria-label="Nombre de focus avant la longue pause"></div>
             </div>
-            <p class="sub">À chaque fin de phase, une alarme sonne et tu lances toi-même la pause ou le focus suivant. Chaque focus terminé est ajouté à ta graine.</p>
+            <p class="sub">À chaque fin de phase, une alarme sonne et tu lances toi-même la pause ou le focus suivant. Chaque focus terminé est ajouté à ta planète.</p>
           </div>
-          <p class="sub" id="optSw">Le chrono compte vers le haut, sans limite. Les minutes complètes sont ajoutées à ta graine quand tu termines.</p>
+          <p class="sub" id="optSw">Le chrono compte vers le haut, sans limite. Les minutes complètes sont ajoutées à ta planète quand tu termines.</p>
           <div class="field">
             <span class="lbl">Matière (facultatif)</span>
             <div class="chips" id="subjChips"></div>
@@ -509,7 +509,7 @@ body.imm #active .clock,body.imm #active .pname,body.imm #active .prog-txt{text-
           <button class="btn block" id="finish" hidden>Terminer</button>
           <p class="sub" id="runNote" style="text-align:center"></p>
         </div>
-      <button class="link" id="changeType" hidden>Changer de graine</button>
+      <button class="link" id="changeType" hidden>Changer de type de planète</button>
       <button class="link" id="addQueue" hidden>Ajouter une graine à la file</button>
     </div>
   </section>
@@ -532,14 +532,14 @@ body.imm #active .clock,body.imm #active .pname,body.imm #active .prog-txt{text-
       <div class="coll" id="gColl"></div>
     </div>
     <div>
-      <span class="lbl" id="dexLbl">Herbier</span>
+      <span class="lbl" id="dexLbl">Catalogue</span>
       <div class="coll" id="dex"></div>
     </div>
   </section>
   <!-- ZOO -->
-  <section id="v-sys" class="wrap" aria-label="Jardin" hidden>
-    <div class="syswrap"><canvas id="sys" role="img" aria-label="Ton jardin"></canvas></div>
-    <p class="sub" id="sysEmpty" hidden>Plante ta première graine pour remplir le jardin.</p>
+  <section id="v-sys" class="wrap" aria-label="Système" hidden>
+    <div class="syswrap"><canvas id="sys" role="img" aria-label="Ton système solaire"></canvas></div>
+    <p class="sub" id="sysEmpty" hidden>Termine ta première planète pour la voir tourner autour du soleil.</p>
     <div id="pPanel" class="card" hidden>
       <span class="lbl">Ciel</span>
       <div class="chips" id="skyChipsD"></div>
@@ -550,8 +550,8 @@ body.imm #active .clock,body.imm #active .pname,body.imm #active .prog-txt{text-
       <p class="sub" id="decoTip"></p>
     </div>
     <div>
-      <button class="btn ghost sm" id="decoBtn" style="margin-bottom:8px">Décorer le jardin</button>
-      <span class="lbl" id="plistLbl">Mon jardin</span>
+      <button class="btn ghost sm" id="decoBtn" hidden style="margin-bottom:8px">Décorer le jardin</button>
+      <span class="lbl" id="plistLbl">Mon système</span>
       <div class="plist" id="plist"></div>
     </div>
   </section>
@@ -587,7 +587,7 @@ body.imm #active .clock,body.imm #active .pname,body.imm #active .prog-txt{text-
       <span class="lbl">Apparence</span>
       <span class="sub">Thème de l'appli</span>
       <div class="chips" id="uiChips"></div>
-      <span class="sub">Ciel du jardin</span>
+      <span class="sub">Ciel du système</span>
       <div class="chips" id="skyChips"></div>
     </div>
     <div class="card stack">
@@ -632,10 +632,10 @@ body.imm #active .clock,body.imm #active .pname,body.imm #active .prog-txt{text-
 
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
-  <div class="dhead"><canvas id="dAni" width="64" height="64" title="Touche-moi"></canvas><div class="dtxt"><div class="brand"><span style="--i:0">P</span><span style="--i:1">O</span><span style="--i:2">U</span><span style="--i:3">S</span><span style="--i:4">S</span><span style="--i:5">E</span></div><div class="sub"><span class="coin"><b id="dCoins">0</b></span> · <b id="dToday">0 min</b> aujourd'hui</div></div></div>
+  <div class="dhead"><canvas id="dAni" width="64" height="64" title="Touche-moi"></canvas><div class="dtxt"><div class="brand"><span style="--i:0">O</span><span style="--i:1">R</span><span style="--i:2">B</span><span style="--i:3">I</span><span style="--i:4">T</span><span style="--i:5">E</span></div><div class="sub"><span class="coin"><b id="dCoins">0</b></span> · <b id="dToday">0 min</b> aujourd'hui</div></div></div>
   <button role="tab" id="t-focus" aria-selected="true" data-v="focus"><svg viewBox="0 0 8 8" width="22" height="22" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M3 0h2v1h1v1h1v4h-1v1h-1v1h-2v-1h-1v-1h-1v-4h1v-1h1zM3 3h1v1h-1z"/></svg>Focus<i class="bdg" id="bdgF" hidden>0</i></button>
   <button role="tab" id="t-gacha" aria-selected="false" data-v="gacha"><svg viewBox="0 0 8 8" width="22" height="22" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M3 0h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></svg>Tirage</button>
-  <button role="tab" id="t-sys" aria-selected="false" data-v="sys"><svg viewBox="0 0 8 8" width="22" height="22" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M2 0h1v2h-1zM5 0h1v2h-1zM0 3h2v2h-2zM6 3h2v2h-2zM2 3h4v1h1v2h-1v2h-4v-2h-1v-2h1z"/></svg>Jardin</button>
+  <button role="tab" id="t-sys" aria-selected="false" data-v="sys"><svg viewBox="0 0 8 8" width="22" height="22" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M2 0h1v2h-1zM5 0h1v2h-1zM0 3h2v2h-2zM6 3h2v2h-2zM2 3h4v1h1v2h-1v2h-4v-2h-1v-2h1z"/></svg>Système</button>
   <button role="tab" id="t-stats" aria-selected="false" data-v="stats"><svg viewBox="0 0 8 8" width="22" height="22" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M0 5h2v3h-2zM3 2h2v6h-2zM6 4h2v4h-2z"/></svg>Stats</button>
   <button role="tab" id="t-settings" aria-selected="false" data-v="settings"><svg viewBox="0 0 8 8" width="22" height="22" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M3 0h2v1h1v1h1v2h1v2H7v1H6v1H5v1H3V7H2V6H1V5H0V3h1V2h1V1h1zM3 3h2v2H3z"/></svg>Paramètres</button>
   <div class="ver" id="ver"></div>
@@ -645,16 +645,16 @@ body.imm #active .clock,body.imm #active .pname,body.imm #active .prog-txt{text-
 <div class="modal" id="gModal" role="dialog" aria-modal="true" aria-label="Résultat du tirage" hidden>
   <div class="card"><div id="gBody" class="stack"></div><button class="btn block" id="gOk">Continuer</button></div>
 </div>
-<div class="modal" id="zoom" role="dialog" aria-modal="true" aria-label="Détails de la plante" hidden>
+<div class="modal" id="zoom" role="dialog" aria-modal="true" aria-label="Détails de la planète" hidden>
   <div class="card" id="zCard"></div>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
   <div class="card">
-    <h2 id="mTitle">Ta plante pousse !</h2>
+    <h2 id="mTitle">Planète terminée !</h2>
     <canvas id="mCanvas" width="176" height="176" aria-hidden="true"></canvas>
     <p class="sub" id="mSub"></p>
-    <input id="mName" maxlength="20" aria-label="Nom de la plante">
-    <button class="btn block" id="mOk">Ajouter au jardin</button>
+    <input id="mName" maxlength="20" aria-label="Nom de la planète">
+    <button class="btn block" id="mOk">Envoyer dans le système</button>
   </div>
 </div>
 
@@ -677,343 +677,331 @@ function hex(c){return '#'+c.map(function(v){v=Math.max(0,Math.min(255,Math.roun
 function mixc(a,b,t){a=rgb(a);b=rgb(b);return hex([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t])}
 function hsh(a,b,c){var h=Math.imul(a|0,374761393)^Math.imul(b|0,668265263)^Math.imul(c|0,1274126177);h=Math.imul(h^(h>>>13),1103515245);return ((h^(h>>>16))>>>0)/4294967296}
 
-/* Plantes : [id,nom,modèle,rareté,b principal,l clair,a accent,d tronc/tige,_,_,effets] */
-var ANI=[
-['chene','Chêne','oak',0,'#3e8a3a','#6ac05a','#3e8a3a','#6a4a2a'],
-['pommier','Pommier','oak',0,'#4a9a3a','#7ad060','#e8402a','#6a4a2a',null,null,['fruit']],
-['sapin','Sapin','pine',0,'#2e7a4a','#5ab070','#2e7a4a','#6a4a2a'],
-['buisson','Buisson fleuri','bush',0,'#3e8a3a','#6ac05a','#ffd24a','#2e6a2c'],
-['marguerite','Marguerite','daisy',0,'#ffffff','#e8eef8','#ffd24a','#3e8a3a'],
-['coquelicot','Coquelicot','daisy',0,'#e8402a','#ff7a5a','#1c1c24','#3e8a3a'],
-['bleuet','Bleuet','daisy',0,'#4a7ae8','#8ab0ff','#2a3a8a','#3e8a3a'],
-['tulipe','Tulipe rouge','tulip',0,'#e8402a','#ff8a6a','#e8402a','#3e8a3a'],
-['tulipejaune','Tulipe jaune','tulip',0,'#ffc828','#ffe888','#ffc828','#3e8a3a'],
-['fougere','Fougère','fern',0,'#3e9a48','#6ac860','#3e9a48','#2e6a38'],
-['champi','Champignon','mushroom',0,'#d83a3a','#f4e8d0','#ffffff','#a8782a'],
-['cactus','Cactus','cactus',0,'#4aa05a','#7ad080','#f06a9a','#2e7a3e'],
-['lavande','Lavande','lavender',0,'#9a7ae0','#c8b0ff','#9a7ae0','#3e8a3a'],
-['tournesol','Tournesol','sunflower',0,'#ffc828','#ffe060','#7a4a20','#3e8a3a'],
-['bambou','Bambou','bamboo',0,'#6ab848','#9ae070','#6ab848','#3e7a2c'],
-['succulente','Succulente','succulent',0,'#58b878','#90e0a8','#f08aa8','#3e8a5a'],
-['cerisier','Cerisier en fleurs','oak',1,'#f4a0c0','#ffd0e0','#e8608a','#6a4a3a',null,null,['petals']],
-['rosier','Rose rouge','rose',1,'#d8284a','#f06a7a','#d8284a','#3e8a3a'],
-['rosejaune','Rose jaune','rose',1,'#f0c030','#ffe488','#f0c030','#3e8a3a'],
-['iris','Iris','iris',1,'#6a4ae0','#a89aff','#ffd24a','#3e8a3a'],
-['tulipeviolette','Tulipe violette','tulip',1,'#9a4ac8','#d08af0','#9a4ac8','#3e8a3a'],
-['bonsai','Bonsaï','bonsai',1,'#3e8a3a','#6ac05a','#ffd24a','#6a4a2a'],
-['pinneige','Pin enneigé','pine',1,'#2e7a4a','#f4faff','#2e7a4a','#6a4a2a',null,null,['snow']],
-['palmier','Palmier','palm',1,'#3ea84a','#78d868','#8a5a2a','#9a7a4a'],
-['saule','Saule pleureur','willow',1,'#6ab84a','#98e070','#6ab84a','#6a4a2a'],
-['hortensia','Hortensia','bush',1,'#5a8ae8','#a0c0ff','#5a8ae8','#2e6a2c',null,null,['hydra']],
-['baies','Buisson à baies','bush',1,'#3a8a48','#68c068','#d8284a','#2e6a2c',null,null,['berries']],
-['nenuphar','Nénuphar','lotus',1,'#ffffff','#fbe8f4','#ffd24a','#4aa860'],
-['cactusfleur','Cactus fleuri','cactus',1,'#4aa05a','#7ad080','#ff5a8a','#2e7a3e',null,null,['flowers']],
-['amanite','Amanite','mushroom',1,'#e84a2a','#f8f0dc','#ffffff','#a8782a'],
-['orchidee','Orchidée','orchid',1,'#f4f0ff','#ffffff','#ff6ac0','#3e8a3a'],
-['margrose','Marguerite rose','daisy',1,'#f48ab8','#ffc0dc','#ffd24a','#3e8a3a'],
-['erable','Érable rouge','oak',2,'#d8502a','#f88a3a','#d8502a','#6a4a2a'],
-['bonsaicerise','Bonsaï rose','bonsai',2,'#f08ab8','#ffc8e0','#ff5a9a','#6a4a2a',null,null,['petals']],
-['sapinnoel','Sapin de Noël','pine',2,'#2a7a4a','#f4faff','#ffd24a','#6a4a2a',null,null,['snow','xmas']],
-['baobab','Baobab','baobab',2,'#4a9a3a','#7ad060','#4a9a3a','#9a6a3a'],
-['roseblue','Rose bleue','rose',2,'#3a6ae8','#80a8ff','#3a6ae8','#3e8a3a'],
-['lotusrose','Lotus rose','lotus',2,'#f46aa8','#ffa8d0','#ffd24a','#4aa860'],
-['orchidnoire','Orchidée nocturne','orchid',2,'#4a2a7a','#8a5ac8','#ffd24a','#2e6a38'],
-['saulor','Saule doré','willow',2,'#e8b82a','#fff0a0','#e8b82a','#6a4a2a',null,null,['sparkle']],
-['cactusor','Cactus doré','cactus',2,'#e8b82a','#fff0a0','#ff9a2a','#a87a10',null,null,['sparkle']],
-['champiluisant','Champignon lumineux','mushroom',2,'#3ad8c8','#d8fff4','#ffffff','#2a8a88',null,null,['glow']],
-['fougerelum','Fougère lumineuse','fern',2,'#3ae88a','#a8ffd0','#3ae88a','#1a8a50',null,null,['glow']],
-['palmieror','Palmier doré','palm',2,'#e8c030','#fff0a0','#ff9a2a','#b8861a',null,null,['sparkle']],
-['arbrecristal','Arbre de cristal','oak',3,'#7ad8f0','#e0fbff','#ffffff','#5a78a8',null,null,['sparkle','stars']],
-['arbregalaxie','Arbre galactique','oak',3,'#5a3aa8','#a07af0','#ffe8a0','#2a1a5a',null,null,['glow','stars','sparkle']],
-['roseetoile','Rose des étoiles','rose',3,'#7a4ae8','#c8a8ff','#7a4ae8','#2a5a8a',null,null,['glow','sparkle']],
-['tournesolor','Tournesol d\'or','sunflower',3,'#ffd24a','#fff8c0','#c87a1a','#8a6a1a',null,null,['glow','sparkle']],
-['lotuslune','Lotus lunaire','lotus',3,'#c8d8ff','#ffffff','#fff0a0','#3a6a9a',null,null,['glow','sparkle']],
-['cristal','Cristaux','crystal',3,'#7a8af0','#c8d0ff','#a8f0ff','#3a3a8a',null,null,['sparkle']],
-['cristalrose','Cristaux roses','crystal',3,'#f06ac0','#ffc0e8','#ffe0a0','#8a2a6a',null,null,['sparkle']],
-['bonsaior','Bonsaï doré','bonsai',3,'#e8b82a','#fff0a0','#ff6a2a','#7a5a1a',null,null,['glow','sparkle']],
-['sapincristal','Sapin de givre','pine',3,'#5ac8e8','#f4ffff','#ffffff','#4a6a8a',null,null,['snow','sparkle']]
-].map(function(a){return {id:a[0],name:a[1],tpl:a[2],rar:a[3],b:a[4],l:a[5],a:a[6]||a[4],d:a[7],c:a[8]||'#f0968c',ey:a[9]||'#14141c',ov:a[10]||[]}});
-function aniById(id){for(var i=0;i<ANI.length;i++)if(ANI[i].id===id)return ANI[i];return ANI[0]}
-
-/* Sachets de graines : tier = palier de durée, pat = motif, an = plantes possibles */
+/* Planètes : bruit 3D et rendu pixel art */
+function h3(x,y,z,s){
+  var h=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(z,1103515245)^Math.imul(s,1274126177);
+  h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;
+  return (h>>>0)/4294967296;
+}
+function vn(x,y,z,s){
+  var xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z);
+  var fx=x-xi,fy=y-yi,fz=z-zi;
+  var u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),w=fz*fz*(3-2*fz);
+  var a=h3(xi,yi,zi,s),b=h3(xi+1,yi,zi,s),c=h3(xi,yi+1,zi,s),d=h3(xi+1,yi+1,zi,s);
+  var e=h3(xi,yi,zi+1,s),f=h3(xi+1,yi,zi+1,s),g=h3(xi,yi+1,zi+1,s),h=h3(xi+1,yi+1,zi+1,s);
+  var x1=a+(b-a)*u,x2=c+(d-c)*u,x3=e+(f-e)*u,x4=g+(h-g)*u;
+  var y1=x1+(x2-x1)*v,y2=x3+(x4-x3)*v;
+  return y1+(y2-y1)*w;
+}
+var LOD=1;
+function nb(x,y,z,s){
+  var n=vn(x,y,z,s)*0.5+vn(x*2,y*2,z*2,s+1)*0.27+vn(x*4,y*4,z*4,s+2)*0.15+vn(x*8,y*8,z*8,s+3)*0.08;
+  return clamp((n-0.5)*1.9+0.5,0,0.999);
+}
+function nn(x,y,z,s){
+  var n=vn(x,y,z,s)*0.5+vn(x*2,y*2,z*2,s+1)*0.27+vn(x*4,y*4,z*4,s+2)*0.15+vn(x*8,y*8,z*8,s+3)*0.08;
+  if(LOD===2)n=n*0.93+vn(x*16,y*16,z*16,s+4)*0.07;
+  else if(LOD>2)n=n*0.88+vn(x*16,y*16,z*16,s+4)*0.07+vn(x*32,y*32,z*32,s+5)*0.05;
+  return clamp((n-0.5)*1.9+0.5,0,0.999);
+}
+/* Cratères : 0 hors cratère, -1 au fond, 1 sur le rebord */
+function crater(x,y,z,s,sc){
+  x*=sc;y*=sc;z*=sc;
+  var xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),best=0,a,b,c;
+  for(a=-1;a<=1;a++)for(b=-1;b<=1;b++)for(c=-1;c<=1;c++){
+    var cx=xi+a,cy=yi+b,cz=zi+c;
+    if(h3(cx,cy,cz,s+50)>0.42)continue;
+    var rx=cx+0.2+0.6*h3(cx,cy,cz,s+51),ry=cy+0.2+0.6*h3(cx,cy,cz,s+52),rz=cz+0.2+0.6*h3(cx,cy,cz,s+53);
+    var rad=0.16+0.22*h3(cx,cy,cz,s+54);
+    var dd=Math.sqrt((x-rx)*(x-rx)+(y-ry)*(y-ry)+(z-rz)*(z-rz))/rad;
+    if(dd<0.8)best=-1;else if(dd<1&&best===0)best=1;
+  }
+  return best;
+}
+function mix(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function desat(c,t){var g=c[0]*0.3+c[1]*0.59+c[2]*0.11;return mix(c,[g,g,g],t)}
+var BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(function(v){return v/16});
 var TYPES=[
-{id:'simple',name:'Graine simple',tier:-1,rar:-1,c:['#efe6cf','#fbf6e8','#c9bc9c','#8ac86a'],pat:'plain',an:['chene','marguerite','tulipe','buisson','cactus','fougere']},
-{id:'champ',name:'Sachet des champs',tier:0,rar:0,c:['#e8d8a8','#f6ecc8','#bfa874','#5aa84a'],pat:'spots',an:['marguerite','coquelicot','bleuet','tournesol','pommier','tulipejaune','lavande']},
-{id:'mare',name:'Sachet de mare',tier:0,rar:0,c:['#7ad0d0','#b8f0ec','#3a98a0','#2a6ac0'],pat:'band',an:['nenuphar','bambou','fougere','saule','iris','champi']},
-{id:'sable',name:'Sachet de sable',tier:0,rar:1,c:['#e8b060','#f8d898','#b8782a','#ff9a2a'],pat:'dots',an:['cactus','cactusfleur','succulente','palmier','lavande','cactusor']},
-{id:'nid',name:'Sachet de sous-bois',tier:0,rar:1,c:['#b89068','#d8b890','#7a5a38','#4a3220'],pat:'spots',an:['champi','amanite','fougere','sapin','buisson','orchidee']},
-{id:'foret',name:'Sachet de forêt',tier:1,rar:0,c:['#58a050','#98d888','#2e6a30','#8a5a30'],pat:'stripes',an:['chene','sapin','pommier','buisson','champi','erable']},
-{id:'glace',name:'Sachet de givre',tier:1,rar:1,c:['#bcdcf7','#eaf6ff','#7aa8d8','#ffffff'],pat:'zig',an:['sapin','pinneige','sapinnoel','bonsai','sapincristal']},
-{id:'jungle',name:'Sachet de jungle',tier:1,rar:1,c:['#38b048','#88e078','#1e7a2c','#e8402a'],pat:'spots',an:['palmier','fougere','orchidee','baobab','bambou','nenuphar']},
-{id:'brume',name:'Sachet de brume',tier:1,rar:2,c:['#7a6aa8','#b8a8e0','#463a78','#d8c8ff'],pat:'swirl',an:['orchidee','orchidnoire','amanite','saule','champiluisant','iris']},
-{id:'lagon',name:'Sachet de lagon',tier:2,rar:1,c:['#30c8c0','#88f0e0','#1a8a90','#f8f0c0'],pat:'stripes',an:['palmier','nenuphar','lotusrose','hortensia','palmieror','cactusfleur']},
-{id:'volcan',name:'Sachet de volcan',tier:2,rar:2,c:['#5a1c18','#8a3020','#2a0c0a','#ff8a2a'],pat:'zig',an:['cactus','cactusfleur','erable','palmieror','baobab']},
-{id:'dore',name:'Sachet doré',tier:2,rar:2,c:['#e8b82a','#fff0a0','#a87a10','#fff8d0'],pat:'diag',an:['tournesol','tournesolor','saulor','cactusor','bonsaior','palmieror']},
-{id:'lune',name:'Sachet de lune',tier:2,rar:2,c:['#3a3a8a','#6a6ad0','#1c1c50','#fff0a0'],pat:'stars',an:['lotuslune','champiluisant','fougerelum','orchidnoire','arbregalaxie','iris']},
-{id:'cristal',name:'Sachet de cristal',tier:3,rar:2,c:['#9a7af0','#d8c8ff','#5a3ab8','#a8f0ff'],pat:'diag',an:['cristal','cristalrose','arbrecristal','sapincristal','roseblue']},
-{id:'abysse',name:'Sachet d\'abysse',tier:3,rar:2,c:['#1a4aa0','#3a7ae0','#0e2860','#a8e8ff'],pat:'bubbles',an:['nenuphar','lotusrose','lotuslune','fougerelum','cristal']},
-{id:'galaxie',name:'Sachet galactique',tier:3,rar:3,c:['#2a1a5a','#5a3aa8','#14083a','#ff9ad8'],pat:'stars',an:['arbregalaxie','roseetoile','lotuslune','cristalrose','fougerelum']},
-{id:'phenix',name:'Sachet de braise',tier:3,rar:3,c:['#e8602a','#ffb040','#a8281a','#fff0a0'],pat:'zig',an:['erable','rosier','tournesolor','bonsaior','arbregalaxie']},
-{id:'ancien',name:'Sachet ancien',tier:4,rar:2,c:['#8a8a92','#b8b8c0','#505058','#e0d090'],pat:'dots',an:['baobab','bonsai','bonsaicerise','chene','erable','bonsaior']},
-{id:'cosmos',name:'Sachet cosmique',tier:4,rar:3,c:['#10102a','#2a2a6a','#06061a','#4af0ff'],pat:'stars',an:['arbregalaxie','cristal','lotuslune','roseetoile','champiluisant']},
-{id:'mythique',name:'Sachet mythique',tier:4,rar:3,c:['#f4f0e0','#ffffff','#c8c0a0','#ffb040'],pat:'rainbow',an:['arbrecristal','tournesolor','bonsaior','roseetoile','baobab']},
-{id:'infini',name:'Sachet infini',tier:4,rar:3,c:['#a8f0e8','#e8fff8','#58b8c0','#ff9ad8'],pat:'rainbow',an:['cristalrose','lotuslune','arbregalaxie','sapincristal','fougerelum']}
+  {id:'terra',price:0,name:'Terra',kind:'terra',main:'#2f7d3a',glow:'#6fe0ff',ocean:['#1b3a8a','#2456b8','#3b7be0'],land:['#2f7d3a','#4da24a','#8bc35a','#b7a36a'],cap:'#eef6ff',atm:'#7fc4ff'},
+  {id:'magma',price:0,name:'Magma',kind:'lava',main:'#6e2418',glow:'#ff8a1f',pal:['#2b1010','#4a1a14','#6e2418'],crack:['#ff8a1f','#ffd24a'],atm:'#ff6a3a'},
+  {id:'givre',price:100,name:'Givre',kind:'ice',main:'#bcdcf7',glow:'#9fe0ff',pal:['#8fb8e8','#bcdcf7','#e6f3ff','#ffffff'],crack:'#4d79b8',atm:'#bfe6ff'},
+  {id:'dune',price:0,name:'Dune',kind:'desert',main:'#d98f48',glow:'#ffc15a',pal:['#8f4a22','#b9692f','#d98f48','#efbb6b'],atm:'#ffb36a'},
+  {id:'geante',price:200,name:'Géante',kind:'bands',main:'#b9783d',glow:'#ffb27a',pal:['#7a4a2a','#b9783d','#e2b274','#f3dcae','#a0623a'],storm:'#c4472f',atm:'#ffd6a0'},
+  {id:'anneau',price:300,name:'Annelée',kind:'bands',main:'#9a94c8',glow:'#c9b8ff',pal:['#6d6a9a','#9a94c8','#c9c3ee','#e6e2ff'],ring:['#8a7fb8','#c3b8ee','#e9e2ff'],atm:'#d6ccff'},
+  {id:'abysse',price:150,name:'Abysse',kind:'ocean',main:'#14439a',glow:'#4fa8ff',pal:['#0e2c63','#14439a','#1d63c8','#2f8ae8'],cloud:'#e8f4ff',atm:'#6fc2ff'},
+  {id:'corail',price:350,name:'Corail',kind:'ocean',main:'#b84a6a',glow:'#ffb4a0',pal:['#7a2a4a','#b84a6a','#e8788a','#ffb4a0'],cloud:'#fff0e8',atm:'#ffb0c0'},
+  {id:'neon',price:450,name:'Néon',kind:'bands',main:'#7a1fa8',glow:'#ff4fa3',pal:['#2a0f4a','#7a1fa8','#ff4fa3','#4ff0ff','#a02fd0'],atm:'#ff7bd0'},
+  {id:'obsidienne',price:600,name:'Obsidienne',kind:'obsidian',main:'#1a1630',glow:'#b06bff',pal:['#0c0a14','#1a1630','#2b2350'],crack:['#b06bff','#f0d0ff'],atm:'#8a5cff'},
+  {id:'cristal',price:800,name:'Cristal',kind:'crystal',main:'#7a5af0',glow:'#a8e8ff',pal:['#2a1a5e','#4b32a0','#7a5af0','#a8e8ff'],atm:'#c9b8ff'},
+  {id:'toxique',price:250,name:'Toxique',kind:'swirl',main:'#7a3fb0',glow:'#8aff6a',pal:['#2a1747','#4b2a7a','#7a3fb0','#4fd17a','#a8f06b'],atm:'#9be86a'},
+  {id:'cendre',price:0,name:'Cendre',kind:'desert',main:'#7a7a84',glow:'#c8c8d4',pal:['#3a3a40','#5a5a62','#7a7a84','#a0a0aa'],atm:'#b4b4c0'},
+  {id:'lagon',price:0,name:'Lagon',kind:'ocean',main:'#1d8a8a',glow:'#7ff0e0',pal:['#0e4a56','#1d8a8a','#3fc4b4','#8ae8d0'],cloud:'#f0fff8',atm:'#8ae8e0'},
+  {id:'brume',price:0,name:'Brume',kind:'swirl',main:'#5a7090',glow:'#c8e0ff',pal:['#2a3850','#44587a','#5a7090','#8aa4c4','#c0d4ea'],atm:'#b0c8e8'},
+  {id:'ambre',price:0,name:'Ambre',kind:'bands',main:'#d08a20',glow:'#ffd060',pal:['#8a4a10','#d08a20','#f0b848','#ffe08a'],atm:'#ffcf6a'},
+  {id:'glacier',price:0,name:'Glacier',kind:'ice',main:'#8fd8d8',glow:'#b8fff0',pal:['#5aa8b0','#8fd8d8','#c0f0ee','#ffffff'],crack:'#2a7a88',atm:'#b8f4f0'},
+  {id:'rouille',price:0,name:'Rouille',kind:'desert',main:'#a8402a',glow:'#ff8a5a',pal:['#5a1c10','#8a3020','#a8402a','#d06a48'],atm:'#e0805a'},
+  {id:'braise',price:0,name:'Braise',kind:'lava',main:'#8a1c1c',glow:'#ff5a3a',pal:['#2a0808','#5a1212','#8a1c1c'],crack:['#ff5a3a','#ffb070'],atm:'#ff4a2a'},
+  {id:'tempete',price:0,name:'Tempête',kind:'bands',main:'#4a6aa0',glow:'#9ac0ff',pal:['#243456','#4a6aa0','#7a9ad0','#c0d4f4','#38507e'],storm:'#e8e8ff',atm:'#a8c8ff'},
+  {id:'jade',price:0,name:'Jade',kind:'ocean',main:'#2a8a5a',glow:'#9affc0',pal:['#124a30','#2a8a5a','#4ac08a','#9affc0'],cloud:'#f4fff0',atm:'#8affc0'},
+  {id:'basalte',price:0,name:'Basalte',kind:'lava',main:'#2a3a4a',glow:'#6ab0ff',pal:['#0e141c','#1c2a38','#2a3a4a'],crack:['#3a8aff','#a8d4ff'],atm:'#5a9aff'},
+  {id:'aurore',price:0,name:'Aurore',kind:'swirl',main:'#2a5a6a',glow:'#7affc8',pal:['#0e2a3a','#1c4a5a','#2a7a7a','#4affb0','#ff7ad0'],atm:'#7affd0'},
+  {id:'opale',price:0,name:'Opale',kind:'crystal',main:'#d8e0f0',glow:'#ffd8f4',pal:['#8a9ac0','#b8c4e0','#e8eefa','#ffd8f4'],atm:'#f0e0ff'},
+  {id:'nebuleuse',price:0,name:'Nébuleuse',kind:'swirl',main:'#a02a7a',glow:'#ff7ac8',pal:['#2a0a3a','#5a1a6a','#a02a7a','#ff5aa0','#6a8aff'],atm:'#ff8ad0'},
+  {id:'soufre',price:0,name:'Soufre',kind:'desert',main:'#d8c028',glow:'#fff470',pal:['#7a6a10','#b8a018','#d8c028','#f4e460'],atm:'#f8ec78'},
+  {id:'lune',price:0,name:'Lune',kind:'ice',main:'#b0b0b8',glow:'#e8e8f4',pal:['#6a6a74','#9a9aa4','#c4c4cc','#eeeef4'],crack:'#4a4a54',atm:'#d8d8e4'},
+  {id:'eclipse',price:0,name:'Éclipse',kind:'obsidian',main:'#10101c',glow:'#ffb04a',pal:['#06060c','#10101c','#1c1c30'],crack:['#ff9a2a','#ffe0a0'],atm:'#ffa040'},
+  {id:'amethyste',price:0,name:'Améthyste',kind:'crystal',main:'#a04ae0',glow:'#f0b8ff',pal:['#3a1a60','#6a2ea8','#a04ae0','#f0b8ff'],atm:'#e0a8ff'},
+  {id:'titan',price:0,name:'Titan',kind:'bands',main:'#c08a30',glow:'#ffcf70',pal:['#6a4a1a','#a07028','#c08a30','#e8c068','#8a5a20'],storm:'#7a2a10',ring:['#a08040','#d8b868','#f0e0a0'],atm:'#ffd890'},
+  {id:'quasar',price:0,name:'Quasar',kind:'obsidian',main:'#0a1030',glow:'#4af0ff',pal:['#04081a','#0a1030','#142050'],crack:['#2ad0ff','#e0ffff'],atm:'#4ad8ff'},
+  {id:'emeraude',price:0,name:'Émeraude',kind:'crystal',main:'#1ea060',glow:'#a8ffd0',pal:['#0a3a28','#12704a','#1ea060','#a8ffd0'],atm:'#90ffc8'},
+  {id:'solaire',price:0,name:'Solaire',kind:'lava',main:'#c87a10',glow:'#fff08a',pal:['#6a3a08','#a85a10','#c87a10'],crack:['#ffe24a','#ffffff'],atm:'#ffe070'},
+  {id:'cosmos',price:0,name:'Cosmos',kind:'swirl',main:'#1a1a5a',glow:'#a8a0ff',pal:['#06062a','#1a1a5a','#3a2a9a','#7a5af0','#ffd0ff'],atm:'#b0a8ff'},
+  {id:'perle',price:0,name:'Perle',kind:'ocean',main:'#c8b8d8',glow:'#fff0ff',pal:['#7a6a98','#a898c0','#d4c8e4','#fff4ff'],cloud:'#ffffff',atm:'#f0e0ff'}
 ];
+var SUN={id:'sun',name:'Soleil',kind:'sun',main:'#ffb347',glow:'#ffd24a',pal:['#ff8a1f','#ffa23a','#ffc247','#ffe27a'],atm:'#ffb347',flat:true};
+var RAR={terra:-1,magma:0,dune:0,abysse:0,givre:1,toxique:1,corail:1,geante:2,anneau:2,neon:2,obsidienne:3,cristal:3,cendre:0,lagon:0,glacier:0,rouille:0,brume:1,ambre:1,braise:1,jade:1,basalte:1,soufre:1,lune:1,tempete:2,aurore:2,opale:2,nebuleuse:2,titan:2,eclipse:3,amethyste:3,quasar:3,emeraude:3,solaire:3,cosmos:3,perle:3};
+var TIER={magma:0,dune:0,abysse:0,cendre:0,lagon:0,brume:0,ambre:0,givre:1,toxique:1,corail:1,glacier:1,rouille:1,tempete:1,braise:1,geante:2,anneau:2,neon:2,jade:2,aurore:2,opale:2,basalte:2,obsidienne:3,cristal:3,nebuleuse:3,soufre:3,eclipse:3,amethyste:3,lune:3,titan:4,quasar:4,emeraude:4,solaire:4,cosmos:4,perle:4};
+TYPES.forEach(function(T){T.rar=RAR[T.id];T.tier=T.id==='terra'?-1:TIER[T.id];T.an=[T.id];T.c=[T.main,T.glow,T.main,T.glow]});
 function typeById(id){for(var i=0;i<TYPES.length;i++)if(TYPES[i].id===id)return TYPES[i];return TYPES[0]}
-function rollAnimal(E){
-  var W=[60,28,10,3],tot=0,list=E.an.map(function(id){var a=aniById(id),w=W[a.rar];tot+=w;return [a,w]});
-  var x=Math.random()*tot;for(var i=0;i<list.length;i++){x-=list[i][1];if(x<=0)return list[i][0]}
-  return list[0][0];
-}
-
-/* Dessin : on remplit une grille de pixels puis on l'agrandit en blocs nets */
-function blit(cv,g,gw,gh,pad){
-  var S=Math.max(1,Math.floor(Math.min(cv.width/(gw+(pad||0)),cv.height/(gh+(pad||0))))),
-      ox=Math.floor((cv.width-gw*S)/2),oy=Math.floor((cv.height-gh*S)/2),c=cv.getContext('2d');
-  c.clearRect(0,0,cv.width,cv.height);
-  for(var y=0;y<gh;y++)for(var x=0;x<gw;x++){var v=g[y*gw+x];if(v){c.fillStyle=v;c.fillRect(ox+x*S,oy+y*S,S,S)}}
-}
+var ANI=TYPES.map(function(T){return {id:T.id,name:T.name,tpl:'planet',rar:Math.max(0,T.rar),b:T.main,l:T.glow,a:T.glow,d:T.main,c:'#fff',ey:'#000',ov:[]}});
+function aniById(id){for(var i=0;i<ANI.length;i++)if(ANI[i].id===id)return ANI[i];return ANI[0]}
+function rollAnimal(E){return aniById(E.id)}
 var ACACHE={},MXC={};
 function mx(a,b,t){var k=a+b+t,v=MXC[k];return v||(MXC[k]=mixc(a,b,t))}
-/* ---------- Plantes : sprites 40x48 dessinés par code (ombrage à 3 tons, contours colorés) ---------- */
-var PW=40,PH=48,PG=46,SW=64,SH=77;
-function mkPainter(K,bx,by,W,H){
-  K=K||1;bx=bx||0;by=by||0;W=W||PW;H=H||PH;
-  var GL=K>1?H-3:H-2,g=new Array(W*H).fill(null),rl=new Array(W*H).fill(null),o={W:W,H:H,rag:0,outline:0};
-  function sx(v){return v*K+bx}function sy(v){return v*K+by}
-  function paint(cells,col,nOut,tone){
-    var base=col;if(tone)base=mx(base,tone[0],tone[1]);
-    var lt=mx(base,'#ffffff',0.26),hl=mx(base,'#ffffff',0.52),dk=mx(base,'#1a1040',0.3),dd=mx(base,'#1a1040',0.52),ol=mx(base,'#10101c',0.72),oi=mx(base,ol,0.5),set={};
-    cells.forEach(function(c){set[c[1]*W+c[0]]=1});
-    if(o.outline&&!nOut)cells.forEach(function(c){[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){var x=c[0]+d[0],y=c[1]+d[1];if(x<0||y<0||x>=W||y>=H||set[y*W+x])return;if(g[y*W+x]&&rl[y*W+x]!=='o')g[y*W+x]=oi;else if(!g[y*W+x]){g[y*W+x]=ol;rl[y*W+x]='o'}})});
-    cells.forEach(function(c){var x=c[0],y=c[1];if(x<0||y<0||x>=W||y>=H)return;var v=base;
-      if(c[4]){var s=c[2]*0.5+c[3]*0.85+(hsh(x,y,17)-0.5)*0.32;if(s>0.64)v=dd;else if(s>0.32)v=dk;else if(s<-0.74)v=hl;else if(s<-0.38)v=lt}
-      g[y*W+x]=v;rl[y*W+x]=col})
+var EMIT=0;
+function rockCol(T,px,py,pz,seed,o){
+  var n=nn(px*3+o,py*3,pz*3,seed),cr=crater(px,py,pz,seed,3.2);
+  var g=n<0.4?[58,54,62]:n<0.62?[92,86,96]:[128,120,132];
+  var c=mix(g,rgb(T.main),0.2);
+  if(cr<0)c=mix(c,[20,18,24],0.55);else if(cr>0)c=mix(c,[190,182,196],0.35);
+  if(LOD>1){
+    var c2=crater(px,py,pz,seed+31,7.5);
+    if(c2<0)c=mix(c,[20,18,24],0.4);else if(c2>0)c=mix(c,[200,192,206],0.28);
+    if(LOD>2){var c3=crater(px,py,pz,seed+47,15);if(c3<0)c=mix(c,[22,20,26],0.35);else if(c3>0)c=mix(c,[205,198,210],0.22);
+      var st=nn(px*9+o,py*34,pz*9,seed+60);c=mix(c,rgb(T.main),0.12*st)}
   }
-  function er(cx,cy,rx,ry,ang){cx=sx(cx);cy=sy(cy);rx*=K;ry*=K;var cells=[],ca=Math.cos(ang||0),sa=Math.sin(ang||0),m=Math.max(rx,ry)+2,big=Math.max(rx,ry)>=3.5,rg=big?o.rag:0;
-    for(var y=Math.floor(cy-m);y<=Math.ceil(cy+m);y++)for(var x=Math.floor(cx-m);x<=Math.ceil(cx+m);x++){var dx=x+0.5-cx,dy=y+0.5-cy,u=(dx*ca+dy*sa)/rx,v=(-dx*sa+dy*ca)/ry,lim=1+(rg?(hsh(x,y,5)-0.5)*rg:0);if(u*u+v*v<=lim&&y<=GL&&x>=0&&x<W)cells.push([x,y,u,v,big])}return cells}
-  o.E=function(col,cx,cy,rx,ry,n,tn){paint(er(cx,cy,rx,ry,0),col,n,tn)};
-  o.ER=function(col,cx,cy,rx,ry,ang,n,tn){paint(er(cx,cy,rx,ry,ang),col,n,tn)};
-  o.T=function(col,x1,y1,x2,y2,x3,y3,n,tn){x1=sx(x1);x2=sx(x2);x3=sx(x3);y1=sy(y1);y2=sy(y2);y3=sy(y3);var cells=[],mnx=Math.min(x1,x2,x3),mxx=Math.max(x1,x2,x3),mny=Math.min(y1,y2,y3),mxy=Math.max(y1,y2,y3);
-    function sg(px,py,ax,ay,bx2,by2){return(px-bx2)*(ay-by2)-(ax-bx2)*(py-by2)}
-    for(var y=Math.floor(mny);y<=Math.ceil(mxy);y++)for(var x=Math.floor(mnx);x<=Math.ceil(mxx);x++){var px=x+0.5,py=y+0.5,d1=sg(px,py,x1,y1,x2,y2),d2=sg(px,py,x2,y2,x3,y3),d3=sg(px,py,x3,y3,x1,y1),neg=(d1<0)||(d2<0)||(d3<0),pos=(d1>0)||(d2>0)||(d3>0);
-      if(!(neg&&pos)&&y<=GL&&x>=0&&x<W)cells.push([x,y,(px-(mnx+mxx)/2)/((mxx-mnx)/2||1),(py-(mny+mxy)/2)/((mxy-mny)/2||1),true])}
-    paint(cells,col,n,tn)};
-  o.R=function(col,x,y,w,h,n,tn){x=Math.round(sx(x));y=Math.round(sy(y));w=Math.max(1,Math.round(w*K));h=Math.max(1,Math.round(h*K));var cells=[];for(var j=0;j<h;j++)for(var i=0;i<w;i++)if(y+j<=GL&&x+i>=0&&x+i<W)cells.push([x+i,y+j,(i+0.5)/w*2-1,(j+0.5)/h*2-1,w*h>=12]);paint(cells,col,n,tn)};
-  o.L=function(col,pts,r1,r2,n,tn){pts=pts.map(function(p){return [sx(p[0]),sy(p[1])]});r1*=K;r2*=K;var cells=[],seen={},mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9,all=[];
-    for(var i=0;i<pts.length-1;i++)for(var t=0;t<=1;t+=0.04){var k=(i+t)/(pts.length-1),x=pts[i][0]+(pts[i+1][0]-pts[i][0])*t,y=pts[i][1]+(pts[i+1][1]-pts[i][1])*t;all.push([x,y,r1+(r2-r1)*k])}
-    all.forEach(function(p){mnx=Math.min(mnx,p[0]-p[2]);mxx=Math.max(mxx,p[0]+p[2]);mny=Math.min(mny,p[1]-p[2]);mxy=Math.max(mxy,p[1]+p[2])});
-    all.forEach(function(p){for(var y=Math.floor(p[1]-p[2]);y<=Math.ceil(p[1]+p[2]);y++)for(var x=Math.floor(p[0]-p[2]);x<=Math.ceil(p[0]+p[2]);x++){if(y>GL||x<0||x>=W||Math.hypot(x+0.5-p[0],y+0.5-p[1])>p[2])continue;var key=y*1000+x;if(seen[key])continue;seen[key]=1;cells.push([x,y,(x+0.5-(mnx+mxx)/2)/((mxx-mnx)/2||1),(y+0.5-(mny+mxy)/2)/((mxy-mny)/2||1),true])}});
-    paint(cells,col,n,tn)};
-  var PB=K>=1.5?2:1;
-  o.P=function(x,y,c){x=Math.round(sx(x));y=Math.round(sy(y));for(var j=0;j<PB;j++)for(var i=0;i<PB;i++){var xx=x+i,yy=y+j;if(xx<0||yy<0||xx>=W||yy>=H)continue;g[yy*W+xx]=c;rl[yy*W+xx]='p'}};
-  o.rawIfEmpty=function(x,y,c){if(x<0||y<0||x>=W||y>=H||g[y*W+x])return;g[y*W+x]=c;rl[y*W+x]='p'};
-  o.raw=function(x,y,c){if(x<0||y<0||x>=W||y>=H)return;g[y*W+x]=c;rl[y*W+x]='p'};
-  o.tex=function(col,lite,dark){
-    for(var y=0;y<H;y++)for(var x=0;x<W;x++){if(rl[y*W+x]!==col||!g[y*W+x])continue;var r=hsh(x,y,31);
-      if(r<0.07)g[y*W+x]=mx(g[y*W+x],'#ffffff',lite||0.2);else if(r<0.2)g[y*W+x]=mx(g[y*W+x],'#102010',dark||0.2)}};
-  o.at=function(x,y){return g[Math.round(sy(y))*W+Math.round(sx(x))]};
-  o.canvas=function(){var c=document.createElement('canvas');c.width=W;c.height=H;var x2=c.getContext('2d');for(var y=0;y<H;y++)for(var x=0;x<W;x++){var q=g[y*W+x];if(q){x2.fillStyle=q;x2.fillRect(x,y,1,1)}}return c};
-  return o;
+  return c;
 }
-function plantSprite(A){
-  var tp=A.tpl,big=(tp==='oak'||tp==='pine'||tp==='willow'||tp==='baobab'||tp==='palm'||tp==='bonsai'),K=big?1.6:((tp==='daisy'||tp==='tulip'||tp==='rose'||tp==='sunflower'||tp==='iris'||tp==='orchid'||tp==='lavender')?1.5:1.35),
-      p=mkPainter(K,Math.round((SW-40*K)/2),Math.round(74-46*K),SW,SH),E=p.E,ER=p.ER,T=p.T,R=p.R,L=p.L,P=p.P,B=A.b,Lt=A.l,Ac=A.a,D=A.d,ov=A.ov;
-  p.rag=(tp==='oak'||tp==='bush'||tp==='willow'||tp==='succulent'||tp==='bonsai')?0.42:0;
-  function has(k){return ov.indexOf(k)>=0}
-  if(has('glow')){var gc=rgb(Lt);for(var gy=0;gy<SH;gy++)for(var gx=0;gx<SW;gx++){var gr=Math.hypot(gx-SW/2,(gy-SH*0.48)*0.95);if(gr<SW*0.5)p.raw(gx,gy,'rgba('+gc[0]+','+gc[1]+','+gc[2]+','+(0.17*(1-gr/(SW*0.5))).toFixed(3)+')')}}
-  function leaf(x,y,ang,len,w,col){ER(col||D,x+Math.cos(ang)*len*0.5,y+Math.sin(ang)*len*0.5,len*0.5,w,ang)}
-  function stemTo(x0,y0,x1,y1,w){L(D,[[x0,y0],[(x0+x1)/2+(x1-x0)*0.1,(y0+y1)/2],[x1,y1]],w,w*0.8,false)}
-  function scat(n,cx,cy,rx,ry,col,r,seed){for(var i=0;i<n;i++){var a=hsh(i,seed,3)*6.283,d=Math.sqrt(hsh(i,seed,7));E(col,cx+Math.cos(a)*rx*d,cy+Math.sin(a)*ry*d,r,r,true)}}
-  if(tp==='oak'||tp==='bonsai'){
-    var slim=has('slim'),bon=(tp==='bonsai'),cy0=bon?4:0;
-    if(bon){ /* pot */
-      L(D,[[20,30],[19,26],[22,21]],2,1.2,false);
-      E(B,20,19,10,6.5);E(B,12,23,5.8,4.5);E(B,29,22,6,4.8);E(B,22,13.5,6,4.4);p.tex(B);
-      E(Lt,15,16,4.2,2.6,true);E(Lt,25,11.5,3,2,true);
-      R('#c8683a',9,36,22,4,false);T('#b85a30',11,40,29,40,26,46,false);T('#b85a30',11,40,26,46,14,46,false);R('#5a3a24',11,34,18,2,true);
-      R(Ac?Ac:'#ffd24a',10,37,20,1,true);
-      if(has('petals')||Ac){for(var i=0;i<6;i++)P(13+i*3+(i%2),14+((i*5)%9),Ac)}
-    }else{
-      var tw=slim?2:2.8;
-      L(D,[[20,46],[20,36],[19.6,27]],tw,tw*0.72,false);E(D,20,45,tw*1.8,1.6,true);
-      if(slim){for(var k=0;k<6;k++)R(mx(D,'#101010',0.6),19-(k%2),30+k*2.6,2,1,true)}
-      var s=slim?0.78:1;
-      E(B,20,16,12.5*s,9.5*s);E(B,11,22,8.5*s,7*s);E(B,29,22,8.5*s,7*s);E(B,20,25,11*s,6.5*s);E(B,14,12,7*s,6*s);E(B,27,12.5,7*s,6*s);
-      p.tex(B);
-      E(Lt,14,10.5,6*s,3.8*s,true);E(Lt,9,19,4.2*s,2.8*s,true);E(Lt,24,7.5,4,2.4,true);E(Lt,19,17,3.4*s,2*s,true);E(mx(B,'#10301a',0.35),20,27,9*s,2.2*s,true);E(mx(B,'#10301a',0.35),31,24,3.5*s,2.6*s,true)
-      var pts=[[14,18],[24,15],[19,23],[28,21],[10,22],[17,10],[22,19]];
-      if(has('fruit')){pts.forEach(function(q){E(Ac,q[0],q[1],1.9,1.9,false)})}
-      if(has('petals')){pts.forEach(function(q){P(q[0],q[1],Ac);P(q[0]+1,q[1],Ac);P(q[0],q[1]+1,Ac)});[[12,32],[26,36],[30,41],[8,40]].forEach(function(q){P(q[0],q[1],B)})}
-      if(has('stars')){pts.forEach(function(q,i){var c=i%2?'#ffffff':Ac;P(q[0],q[1],c);P(q[0]-1,q[1],c);P(q[0]+1,q[1],c);P(q[0],q[1]-1,c);P(q[0],q[1]+1,c)})}
-      if(!has('fruit')&&!has('petals')&&!has('stars')&&!slim&&Ac&&A.rar<3){[[15,20],[26,14],[20,24]].forEach(function(q){P(q[0],q[1],Ac)})}
-    }
-  }else if(tp==='pine'){
-    L(D,[[20,46],[20,36]],2.4,1.9,false);
-    var tiers=[[20,22,3,38,37,38],[20,15,6,30,34,30],[20,8,9,22,31,22],[20,1.5,12,15,28,15]];
-    tiers.forEach(function(t){T(B,t[0],t[1],t[2],t[3],t[4],t[5],false)});
-    p.tex(B);
-    if(has('snow')){tiers.forEach(function(t){var w=(t[4]-t[2])/2;T(Lt,t[0],t[1]+0.5,t[0]-w*0.42,t[1]+(t[3]-t[1])*0.42,t[0]+w*0.42,t[1]+(t[3]-t[1])*0.42,true)});E(Lt,20,45,6,1.3,true)}
-    if(has('xmas')){[[20,4,Ac],[15,18,'#e8402a'],[25,17,'#4a9af0'],[12,29,'#ffd24a'],[28,28,'#e8402a'],[20,24,'#4a9af0'],[17,35,'#ffd24a'],[24,36,'#e8402a']].forEach(function(q){E(q[2],q[0],q[1],1.5,1.5,true);P(q[0]-1,q[1]-1,'#ffffff')})}
-    else if(Ac&&!has('snow')){[[17,25],[25,31],[15,33],[23,20]].forEach(function(q){P(q[0],q[1],Ac);P(q[0]+1,q[1],Ac)})}
-  }else if(tp==='bush'){
-    E(B,20,38,14,8);E(B,10,40,8,6);E(B,30,40,8,6);E(B,20,33,10.5,6.5);
-    p.tex(B);E(Lt,14,33,4.6,2.6,true);E(Lt,26,37,3,2,true);
-    var fl=has('hydra')?10:6;
-    for(var i=0;i<fl;i++){var a=hsh(i,5,9)*6.283,d=Math.sqrt(hsh(i,6,9));var fx=20+Math.cos(a)*d*13,fy=37+Math.sin(a)*d*6;
-      if(has('hydra')){E(Lt,fx,fy,2.6,2.2,true);E(B,fx+0.5,fy+0.6,2.2,1.8,true);P(fx-1,fy-1,'#ffffff')}else if(has('berries')){E(Ac,fx,fy,1.8,1.8,false);P(fx-1,fy-1,'#ffffff')}else{P(fx,fy,Ac);P(fx+1,fy,Ac);P(fx,fy+1,Ac);P(fx-1,fy,Lt)}}
-  }else if(tp==='willow'){
-    L(D,[[20,46],[20,34],[20,25]],3.6,2.6,false);E(D,20,45,6,1.6,true);
-    E(B,20,16,14,9);E(B,10,22,6,5);E(B,30,22,6,5);
-    for(var i=0;i<12;i++){var x=7+i*2.35,ln=12+hsh(i,3,5)*10;L(B,[[x,20],[x+(i%2?1:-1),20+ln*0.5],[x+(i%2?0.4:-0.6),20+ln]],1.3,0.7,true)}
-    p.tex(B);E(Lt,14,11,5,2.8,true);
-  }else if(tp==='palm'){
-    L(D,[[17,46],[19,36],[22,26],[23,18]],2.4,1.6,false);
-    for(var r=0;r<6;r++){var yy=42-r*4,xx=17+(46-yy)*0.14;R(mx(D,'#101010',0.4),Math.round(xx-2),yy,4,1,true)}
-    var fr=[[-17,2],[-13,-6],[-5,-11],[7,-9],[15,-2],[17,6]];
-    fr.forEach(function(f,i){L(B,[[23,17],[23+f[0]*0.55,17+f[1]*0.55-3],[23+f[0],17+f[1]+5]],2.6,0.9,false);if(i%2)L(Lt,[[23,16],[23+f[0]*0.5,16+f[1]*0.5-3.2]],0.9,0.6,true)});
-    E(Ac,21,19.5,2,2,false);E(Ac,25,19.5,2,2,false);
-  }else if(tp==='baobab'){
-    L(D,[[20,46],[20,33],[20,22]],8.4,5.2,false);E(D,20,45,10,2,true);
-    L(D,[[20,24],[10,17],[8,13]],2.2,1.8,false);L(D,[[20,24],[30,17],[32,13]],2.2,1.8,false);L(D,[[20,23],[20,15]],2.2,1.8,false);
-    E(B,8,11,6,4.6);E(B,20,8,7.5,5.4);E(B,32,11,6,4.6);p.tex(B);E(Lt,17,6,3.4,2,true);
-    for(var i=0;i<5;i++)R(mx(D,'#101010',0.35),16+i*2,26+(i%2)*6,1,5,true);
-  }else if(tp==='daisy'||tp==='tulip'||tp==='rose'||tp==='sunflower'||tp==='iris'||tp==='orchid'||tp==='lavender'){
-    var SL=mx(D,'#ffffff',0.32),SD=mx(D,'#101010',0.25);
-    function stm(x0,y0,x1,y1,bow,w){L(D,[[x0,y0],[(x0+x1)/2+bow,(y0+y1)/2],[x1,y1]],w||0.5,(w||0.5)*0.8,true)}
-    function lf(x,y,ang,len,w){var cx=x+Math.cos(ang)*len*0.5,cy=y+Math.sin(ang)*len*0.5;ER(D,cx,cy,len*0.5,w,ang,true);ER(SL,cx-Math.sin(ang)*w*0.3,cy+Math.cos(ang)*w*0.3,len*0.36,w*0.4,ang,true);L(SD,[[x,y],[x+Math.cos(ang)*len*0.92,y+Math.sin(ang)*len*0.92]],0.22,0.2,true)}
-    function dai(x,y,s){s*=1.3;for(var k=0;k<11;k++){var an=k/11*6.283;ER(k%2?Lt:B,x+Math.cos(an)*3.5*s,y+Math.sin(an)*3.5*s,2.7*s,0.95*s,an,true)}E(Ac,x,y,1.8*s,1.8*s,true);P(x-0.6*s,y-0.6*s,mx(Ac,'#ffffff',0.5))}
-    function tul(x,y,s){s*=1.3;E(B,x,y,3.1*s,3.9*s,true);T(B,x-3.1*s,y-1*s,x-2.6*s,y-5.6*s,x-0.5*s,y-2.4*s,true);T(B,x-1.5*s,y-3*s,x,y-6.8*s,x+1.5*s,y-3*s,true);T(B,x+3.1*s,y-1*s,x+2.6*s,y-5.6*s,x+0.5*s,y-2.4*s,true);E(Lt,x-1.2*s,y,0.9*s,2.4*s,true);L(mx(B,'#2a0a20',0.3),[[x,y-3*s],[x,y+3*s]],0.2,0.2,true)}
-    function ros(x,y,s){s*=1.3;ER(D,x-2.4*s,y+4.2*s,2.2*s,0.8*s,0.5,true);ER(D,x+2.4*s,y+4.2*s,2.2*s,0.8*s,-0.5,true);E(B,x,y,4*s,3.6*s,true);E(mx(B,'#1a0a20',0.25),x+0.3*s,y+0.5*s,2.9*s,2.5*s,true);E(B,x,y-0.2*s,1.9*s,1.5*s,true);E(mx(B,'#1a0a20',0.4),x+0.4*s,y+0.2*s,0.8*s,0.6*s,true);E(Lt,x-1.8*s,y-1.8*s,1.5*s,0.8*s,true);ER(B,x-3.4*s,y+1*s,1.6*s,2.4*s,0.4,true);ER(B,x+3.4*s,y+1*s,1.6*s,2.4*s,-0.4,true)}
-    function sun(x,y,s){s*=1.3;for(var k=0;k<18;k++){var an=k/18*6.283;ER(k%2?Lt:B,x+Math.cos(an)*6.6*s,y+Math.sin(an)*6.6*s,3.8*s,1.15*s,an,true)}for(var k=0;k<12;k++){var an=k/12*6.283+0.26;ER(mx(B,'#a05a10',0.25),x+Math.cos(an)*4.8*s,y+Math.sin(an)*4.8*s,2.4*s,1*s,an,true)}E(Ac,x,y,4.2*s,4.2*s,true);for(var k=0;k<22;k++){var an=k*2.4,r=Math.sqrt(k)*0.9*s;P(x+Math.cos(an)*r,y+Math.sin(an)*r,k%3?mx(Ac,'#ffffff',0.25):mx(Ac,'#000000',0.35))}}
-    function iri(x,y,s){s*=1.3;ER(B,x-3*s,y-1.5*s,1.5*s,3.4*s,-0.6,true);ER(B,x+3*s,y-1.5*s,1.5*s,3.4*s,0.6,true);ER(Lt,x,y-3.4*s,1.8*s,3.8*s,0,true);ER(B,x-2.6*s,y+2.8*s,1.9*s,3*s,0.5,true);ER(B,x+2.6*s,y+2.8*s,1.9*s,3*s,-0.5,true);E(Ac,x,y+0.8*s,0.9*s,2*s,true);L(mx(B,'#1a0a40',0.4),[[x-2.6*s,y+2*s],[x-2.4*s,y+5*s]],0.15,0.15,true);L(mx(B,'#1a0a40',0.4),[[x+2.6*s,y+2*s],[x+2.4*s,y+5*s]],0.15,0.15,true)}
-    function orc(x,y,s){s*=1.3;ER(B,x-3.6*s,y-0.8*s,3.4*s,2.6*s,-0.4,true);ER(B,x+3.6*s,y-0.8*s,3.4*s,2.6*s,0.4,true);ER(Lt,x,y-3.6*s,2.4*s,2.8*s,0,true);ER(B,x-2*s,y+2.4*s,1.8*s,2.6*s,0.5,true);ER(B,x+2*s,y+2.4*s,1.8*s,2.6*s,-0.5,true);E(Ac,x,y+0.4*s,1.5*s,1.5*s,true);P(x,y,'#ffffff')}
-    if(tp==='daisy'){
-      stm(20,47,10,27,-2);stm(20,47,31,30,2.5);stm(20,47,20,15,0.8,0.6);
-      lf(20,42,-0.9,8,1.2);lf(20,40,-2.2,8,1.2);lf(14,35,-2.3,5,0.8);lf(26,37,-0.6,5,0.8);
-      dai(10,27,0.8);dai(31,30,0.72);dai(20,15,1);
-    }else if(tp==='tulip'){
-      stm(20,47,11,28,-1.5);stm(20,47,30,30,1.5);stm(20,47,20,17,0.5,0.6);
-      lf(20,46,-1.15,17,1.5);lf(20,46,-1.98,17,1.5);lf(20,46,-0.7,11,1.1);lf(20,46,-2.45,11,1.1);
-      tul(11,28,0.8);tul(30,30,0.75);tul(20,17,1);
-    }else if(tp==='rose'){
-      stm(20,47,20,20,1,0.6);stm(20,47,30,31,2,0.5);stm(20,47,10,34,-2,0.5);
-      [[20,40,-0.7],[20,34,-2.4],[20,28,-0.7],[26,40,-0.5],[14,42,-2.6]].forEach(function(q){lf(q[0],q[1],q[2],6,1.5)});
-      P(20,36,SD);P(21,30,SD);P(20,44,SD);
-      ros(20,20,1);ros(30,31,0.7);ros(10,34,0.6);
-    }else if(tp==='sunflower'){
-      stm(20,47,20,17,0.8,0.9);stm(20,47,31,33,2,0.6);
-      lf(20,40,-0.55,10,3);lf(20,35,-2.6,10,3);lf(20,44,-2.0,8,2.2);lf(26,41,-0.5,6,2);
-      sun(31,33,0.45);sun(20,17,1);
-    }else if(tp==='iris'){
-      stm(20,47,20,17,0.5,0.6);stm(20,47,30,25,2,0.5);
-      lf(20,47,-1.35,26,1.4);lf(20,47,-1.8,24,1.4);lf(20,47,-1.0,18,1.2);lf(20,47,-2.15,18,1.2);
-      iri(30,25,0.8);iri(20,15,1);
-    }else if(tp==='orchid'){
-      stm(20,47,15,36,-1,0.6);L(D,[[15,36],[19,26],[27,19],[30,12]],0.5,0.4,true);
-      lf(20,47,-0.55,16,2.6);lf(20,47,-2.4,15,2.4);
-      orc(27,19,0.8);orc(20,25,0.75);orc(31,12,0.6);orc(15,33,0.55);
-    }else if(tp==='lavender'){
-      [[12,22],[16,14],[20,10],[24,15],[28,23]].forEach(function(q,qi){var x0=20+(q[0]-20)*0.35;L(D,[[x0,47],[(x0+q[0])/2,36],[q[0],q[1]+7]],0.45,0.4,true);
-        for(var j=0;j<9;j++){var yy=q[1]+8-j*1.1*1.5,w=1.6-j*0.1;E(j%2?B:Lt,q[0]+(j%2?0.6:-0.6),yy,Math.max(0.9,w),1.2,true)}
-        E(B,q[0],q[1]-1,0.9,1.4,true)});
-      lf(20,47,-1.2,10,0.9);lf(20,47,-1.95,10,0.9);lf(20,47,-0.7,8,0.8);lf(20,47,-2.45,8,0.8);
-    }
-  }else if(tp==='cactus'){
-    L(B,[[20,45],[20,16]],5.4,4.8,false);E(D,20,45,9,1.6,true);
-    L(B,[[20,36],[11.5,36],[11.5,26]],2.9,2.7,false);L(B,[[20,31],[28.5,31],[28.5,21]],2.9,2.7,false);
-    for(var i=0;i<5;i++){R(mx(B,'#102010',0.25),19+(i%2)*0.6,20+i*5,1,3,true)}
-    [[16,24],[24,38],[20,28],[11,30],[29,26],[17,40]].forEach(function(q){P(q[0],q[1],'#fff8d0')});
-    if(Ac){E(Ac,20,12.5,3,2.6,false);P(19,11,'#ffffff');if(has('flowers')){E(Ac,11.5,23,2.2,2,false);E(Ac,28.5,18,2.2,2,false)}}
-  }else if(tp==='mushroom'){
-    function shroom(x,y,s){
-      L(Lt,[[x,y+9*s],[x,y+1*s]],3.2*s,2.6*s,false);E(D,x,y+10*s,4.4*s,1.3*s,true);
-      E(B,x,y-1*s,11*s,8*s);R(mx(D,'#101010',0.1),Math.round(x-10*s),Math.round(y+2*s),Math.round(20*s),Math.max(1,Math.round(1.6*s)),true);E(B,x,y+1.2*s,10*s,2.6*s,true);
-      [[-5,-4,2],[2,-5.5,1.7],[6,-1,1.6],[-1,-1,1.3]].forEach(function(q){E(Ac,x+q[0]*s,y+q[1]*s,q[2]*s,q[2]*s*0.8,true)});
-    }
-    shroom(20,29,1);shroom(8,41,0.55);shroom(32,42,0.5);
-  }else if(tp==='fern'){
-    [[-17,16],[-12,24],[-5,31],[5,31],[12,24],[17,16]].forEach(function(f,fi){
-      var x1=20+f[0],y1=45-f[1],mxp=20+f[0]*0.45,myp=45-f[1]*1.2;
-      L(D,[[20,45],[mxp,myp],[x1,y1+2]],1.3,0.8,false);
-      for(var t=0.18;t<=0.98;t+=0.1){var u=t*t,px=20*(1-t)*(1-t)+2*mxp*t*(1-t)+x1*t*t,py=45*(1-t)*(1-t)+2*myp*t*(1-t)+(y1+2)*t*t,r=4.2*(1-t*0.6);
-        ER(fi%2?B:Lt,px-r*0.7,py+0.4,r,1.2,0.25,true);ER(fi%2?Lt:B,px+r*0.7,py+0.4,r,1.2,-0.25,true)}});
-  }else if(tp==='bamboo'){
-    [[11,-1,38],[20,0,44],[29,1,36]].forEach(function(s,si){var x=s[0],lean=s[1],top=46-s[2];
-      L(B,[[x,46],[x+lean*2,top+10],[x+lean*5,top]],2.4,2,false);
-      for(var j=0;j<Math.floor(s[2]/8);j++){var yy=44-j*8,xx=x+lean*(46-yy)/9;R(D,Math.round(xx-2),yy,4,1,true)}
-      for(var j=0;j<3;j++){var yy=top+6+j*7,xx=x+lean*(46-yy)/9;ER(Lt,xx+5,yy-1,4.6,1.3,-0.5,false);ER(B,xx-5,yy-3,4.2,1.2,0.5,false)}});
-  }else if(tp==='lotus'){
-    E(mx('#4a9ae0',B,0.12),20,41,18,5.6,false);E(mx('#8ad0f8','#ffffff',0.2),13,40,6,1,true);E(mx('#8ad0f8','#ffffff',0.2),27,43,5,1,true);
-    E(D,10,41.5,5.6,2.2,false);E(D,31,42,4.4,1.8,false);
-    for(var k=0;k<7;k++){var an=-1.57+(k-3)*0.38;ER(k%2?Lt:B,20+Math.sin((k-3)*0.38)*8,32-Math.cos((k-3)*0.38)*3,2.6,7.4,(k-3)*0.38+0.001)}
-    E(Ac,20,33,3,2.4,true);ER(B,20,29,2.6,6.2,0);P(19,25,Lt);
-    if(has('sparkle')){}
-  }else if(tp==='succulent'){
-    var n=12;
-    for(var ring=2;ring>=0;ring--){var cnt=ring===2?9:(ring===1?7:5),rr=(ring+1)*3.6,len=7.5-ring*1.5;
-      for(var k=0;k<cnt;k++){var an=k/cnt*6.283+ring*0.4,cx=20+Math.cos(an)*rr*1.2,cy=39+Math.sin(an)*rr*0.5-ring*3.6-(ring===2?0:0);ER(ring%2?Lt:B,cx,cy,len*0.5,2.4-ring*0.3,an+(Math.sin(an)<0?0:0))}}
-    E(Ac,20,31,2.4,2.4,false);
-    R('#c8683a',10,43,20,3,false);
-  }else if(tp==='crystal'){
-    [[20,42,9,32,0],[11,44,6.4,22,-0.18],[29,44,6.6,24,0.22]].forEach(function(c,ci){var x=c[0],yb=c[1],w=c[2]/2,h=c[3],lean=c[4]*h;
-      var col=ci===0?B:(ci===1?Lt:Ac);
-      R(col,Math.round(x-w),Math.round(yb-h+6),Math.round(w*2),Math.round(h-6),false);T(col,x-w,yb-h+6,x+w,yb-h+6,x+lean*0.2,yb-h,false);
-      R(mx(col,'#ffffff',0.45),Math.round(x-w+1),Math.round(yb-h+8),1,Math.round(h-12),true)});
+function glowAt(px,py,pz,seed,o,w){
+  var a=Math.min(Math.abs(nb(px*2.6+o+5,py*2.6,pz*2.6,seed+9)-0.5),Math.abs(nb(px*4.4+o+9,py*4.4,pz*4.4,seed+13)-0.5)*1.1);
+  return a<w?1-a/w:0;
+}
+function typeCol(T,px,py,pz,seed,stage){
+  var o=seed*0.37,col,n,n2,i,cr,cl;
+  switch(T.kind){
+    case 'terra':
+      n=nn(px*2.2+o,py*2.2,pz*2.2,seed);
+      var lat=Math.abs(py);
+      if(lat>0.86+(n-0.5)*0.12){col=rgb(T.cap);if(lat<0.9)col=mix(col,rgb(T.land[2]),0.4)}
+      else if(n>0.53){
+        var hh=(n-0.53)/0.47;
+        i=Math.min(3,Math.floor(hh*4));col=rgb(T.land[i]);
+        if(n<0.555)col=rgb('#d9c58a');
+        if(lat<0.35&&hh<0.4&&nn(px*5+o,py*5,pz*5,seed+6)>0.55)col=mix(col,rgb('#c9b06a'),0.55);
+        if(hh>0.72)col=mix(col,[138,130,120],0.7);
+        if(hh>0.9)col=[240,244,250];
+      }else if(n>0.46)col=rgb('#4fa3f0');
+      else{i=Math.min(2,Math.floor(n/0.46*3));col=rgb(T.ocean[i])}
+      if(stage>=2){cl=nn(px*2.8+o+3,py*5.2,pz*2.8,seed+4);if(cl>0.64)col=mix(col,[255,255,255],clamp((cl-0.64)/0.1,0,1)*0.85)}
+      break;
+    case 'lava':
+      n=nn(px*2+o,py*2,pz*2,seed);col=rgb(T.pal[Math.min(2,Math.floor(n*3))]);
+      cr=crater(px,py,pz,seed,2.6);
+      if(cr<0)col=mix(col,[12,6,6],0.5);else if(cr>0)col=mix(col,rgb(T.pal[2]),0.6);
+      n2=Math.abs(nb(px*3.2+o+5,py*3.2,pz*3.2,seed+9)-0.5);
+      if(n2<0.035){col=rgb(T.crack[n2<0.014?1:0]);EMIT=0.75}
+      else if(n2<0.05)col=mix(col,rgb(T.crack[0]),0.35);
+      if(n<0.2){col=rgb(T.crack[0]);EMIT=0.6}
+      break;
+    case 'ice':
+      n=nn(px*2.4+o,py*2.4,pz*2.4,seed);col=rgb(T.pal[Math.min(3,Math.floor(n*4))]);
+      cr=crater(px,py,pz,seed,3);
+      if(cr<0)col=mix(col,rgb(T.crack),0.45);else if(cr>0)col=mix(col,[255,255,255],0.5);
+      n2=Math.abs(nb(px*3+o+7,py*3,pz*3,seed+5)-0.5);
+      if(n2<0.02)col=rgb(T.crack);
+      break;
+    case 'desert':
+      n=nn(px*2.2+o,py*3.8,pz*2.2,seed);col=rgb(T.pal[Math.min(3,Math.floor(n*4))]);
+      cr=crater(px,py,pz,seed,3.4);
+      if(cr<0)col=mix(col,rgb(T.pal[0]),0.6);else if(cr>0)col=mix(col,rgb(T.pal[3]),0.55);
+      if(Math.abs(nb(px*3+o+2,py*3,pz*3,seed+8)-0.5)<0.018)col=mix(col,rgb(T.pal[0]),0.8);
+      break;
+    case 'bands':
+      var w0=nn(px*1.6+o,py*1.6,pz*1.6,seed)-0.5;
+      var v=py*5+w0*1.9+(nn(px*5+o,py*9,pz*5,seed+3)-0.5)*0.35;
+      var L=T.pal.length,fi=Math.floor(v*1.3);
+      i=((fi%L)+L)%L;col=rgb(T.pal[i]);
+      if(v*1.3-fi<0.1)col=mix(col,[255,240,220],0.18);
+      if(T.storm){
+        var ds=Math.sqrt((px-0.55)*(px-0.55)+(py-0.25)*(py-0.25)+(pz-0.8)*(pz-0.8));
+        if(ds<0.11)col=mix(rgb(T.storm),[255,200,150],0.35);
+        else if(ds<0.22)col=rgb(T.storm);
+        else if(ds<0.26)col=mix(col,[255,235,200],0.3);
+      }
+      break;
+    case 'ocean':
+      n=nn(px*2.4+o,py*2.4,pz*2.4,seed);col=rgb(T.pal[Math.min(3,Math.floor(n*4))]);
+      if(Math.abs(nb(px*6+o,py*14,pz*6,seed+11)-0.5)<0.03)col=mix(col,[200,230,255],0.3);
+      if(stage>=2){cl=nn(px*3+o+3,py*5,pz*3,seed+4);if(cl>0.66)col=mix(col,rgb(T.cloud),clamp((cl-0.66)/0.08,0,1)*0.9)}
+      break;
+    case 'swirl':
+      var w=nn(px*1.5+o,py*1.5,pz*1.5,seed+2);
+      n=nn(px*2+w*1.4,py*2-w*1.4+o,pz*2+w,seed);col=rgb(T.pal[Math.min(4,Math.floor(n*5))]);
+      cr=crater(px,py,pz,seed,3.6);
+      if(cr>0)col=mix(col,rgb(T.pal[4]),0.7);else if(cr<0)col=mix(col,rgb(T.pal[0]),0.5);
+      break;
+    case 'crystal':
+      n=nn(px*2.2+o,py*2.2,pz*2.2,seed);col=rgb(T.pal[Math.min(3,Math.floor(n*4))]);
+      cr=crater(px,py,pz,seed,2.8);
+      if(cr>0)col=mix(col,[255,255,255],0.75);else if(cr<0)col=mix(col,rgb(T.pal[0]),0.45);
+      n2=Math.abs(nb(px*3+o+4,py*3,pz*3,seed+6)-0.5);
+      if(n2<0.02)col=mix(col,[255,255,255],0.8);
+      break;
+    case 'obsidian':
+      n=nn(px*2.4+o,py*2.4,pz*2.4,seed);col=rgb(T.pal[Math.min(2,Math.floor(n*3))]);
+      cr=crater(px,py,pz,seed,3);if(cr>0)col=mix(col,rgb(T.pal[2]),0.8);
+      n2=Math.abs(nb(px*3+o+5,py*3,pz*3,seed+9)-0.5);
+      if(n2<0.03){col=rgb(T.crack[n2<0.012?1:0]);EMIT=0.7}
+      break;
+    case 'sun':
+      n=nn(px*4+o,py*4,pz*4,seed);col=rgb(T.pal[Math.min(3,Math.floor(n*4))]);
+      if(crater(px,py,pz,seed,2.4)<0)col=mix(col,[160,64,10],0.55);
+      break;
+    default:col=[200,200,200];
   }
-  if(tp==='oak'||tp==='willow'||tp==='palm'||tp==='baobab'||tp==='pine'||tp==='bonsai')p.tex(D,0.22,0.34);
-  if(tp!=='bonsai'&&tp!=='lotus'&&tp!=='crystal'){var gb=Math.round(74),gcs=['#3e8a3a','#58b050','#2e6a2c'];for(var gi=0;gi<22;gi++){var gxx=Math.round(SW/2+(hsh(gi,41,3)-0.5)*SW*0.62),hh2=1+Math.floor(hsh(gi,42,3)*3);for(var gj=0;gj<hh2;gj++)if(!p.at((gxx-p.bx||0),0)||true){var py2=gb-gj;if(py2>=0)p.rawIfEmpty(gxx,py2,gcs[(gi+gj)%3])}}}
-  if(has('sparkle')){for(var k=0;k<4;k++){var sx=3+Math.floor(hsh(k,1,5)*33),sy=2+Math.floor(hsh(k,2,9)*30);if(!p.at(sx,sy)){var sc=(k%2?'#ffffff':'#ffe9a0');P(sx,sy,sc);P(sx-1,sy,sc);P(sx+1,sy,sc);P(sx,sy-1,sc);P(sx,sy+1,sc)}}}
-  return p.canvas();
+  return col;
 }
-/* Pot + pousse qui grandit (stage 0..3) */
-function potSprite(E,stage,step){
-  var p=mkPainter(),Ee=p.E,ER=p.ER,T=p.T,R=p.R,L=p.L,P=p.P,c=E.c,sw=Math.sin(step*0.35)*[0,0.4,0.9,1.3][stage];
-  var gr='#4aa84a',gl='#7ad868',gd='#2e7a38',bud=c[3]||'#ff8ac8';
-  if(stage>=1){
-    var top=[34,29,21,13][stage],sx=20+sw;
-    L(gd,[[20,36],[20+sw*0.4,(36+top)/2],[sx,top]],stage>=2?1.5:1.2,1,false);
-    if(stage===1){ER(gr,16.5+sw*0.5,top+1,3.6,1.6,-0.5);ER(gl,23.5+sw*0.5,top+1,3.6,1.6,0.5)}
-    if(stage>=2){ER(gr,14+sw*0.3,31,5,2,-0.5);ER(gl,26+sw*0.3,29,5,2,0.5);ER(gr,16+sw*0.6,top+8,4.6,1.8,-0.55);ER(gl,24+sw*0.6,top+7,4.6,1.8,0.55)}
-    if(stage===2){ER(gr,17+sw,top+1,3.2,1.5,-0.9);ER(gl,23+sw,top+1,3.2,1.5,0.9);Ee(bud,sx,top-2,2,2.4,false)}
-    if(stage===3){ER(gr,13+sw*0.3,36-3,6,2.2,-0.45);ER(gl,27+sw*0.3,32,6,2.2,0.45);ER(gr,15+sw*0.5,top+13,5.4,2,-0.5);ER(gl,25+sw*0.5,top+12,5.4,2,0.5);
-      Ee(bud,sx,top-3,4.6,6,false);T(mx(bud,'#ffffff',0.2),sx-4.2,top-1,sx-3,top-7,sx-0.6,top-4,false);T(mx(bud,'#ffffff',0.2),sx+4.2,top-1,sx+3,top-7,sx+0.6,top-4,false);ER(gl,sx-3,top+2,2.6,1,0.6,true);ER(gl,sx+3,top+2,2.6,1,-0.6,true)}
+function surf(T,px,py,pz,seed,stage){
+  var o=seed*0.37;EMIT=0;
+  if(stage===0){
+    var c0=rockCol(T,px,py,pz,seed,o),g0=glowAt(px,py,pz,seed,o,0.06);
+    if(g0>0){c0=mix(c0,rgb(T.glow),0.45+0.55*g0);EMIT=0.35+0.5*g0}
+    return c0;
   }
-  Ee('#5a3a24',20,36,10.4,2.4,false);
-  if(stage===0){Ee('#8a5a38',20,34.6,2.6,1.4,true);P(20,34,c[1])}
-  R('#cf6e3e',9,36,22,4,false);R(c[3]||'#ffd24a',9,38,22,1,true);T('#b85a30',11,40,29,40,26,46,false);T('#b85a30',11,40,26,46,14,46,false);
-  R(mx('#cf6e3e','#ffffff',0.2),10,36,3,1,true);
-  return p.canvas();
+  if(stage===1){
+    var rk=rockCol(T,px,py,pz,seed,o),tc=desat(typeCol(T,px,py,pz,seed,1),0.25);
+    var tt=clamp((nn(px*2+o+20,py*2,pz*2,seed+30)-0.42)/0.14,0,1);
+    var c1=mix(rk,tc,tt),g1=glowAt(px,py,pz,seed,o,0.035)*(1-tt);
+    EMIT=0;
+    if(g1>0){c1=mix(c1,rgb(T.glow),0.5+0.5*g1);EMIT=0.3+0.4*g1}
+    return c1;
+  }
+  return typeCol(T,px,py,pz,seed,stage);
 }
-/* Sachet de graines (vignettes) */
-function packetSprite(E){
-  var p=mkPainter(),R=p.R,T=p.T,Ee=p.E,L=p.L,ER=p.ER,P=p.P,c=E.c;
-  var base=E.id==='simple'?'#e8dcc0':c[0];
-  R(base,8,9,24,36,false);
-  var zig=mx(base,'#000000',0.18);for(var i=0;i<12;i++)R(zig,8+i*2,9+(i%2),2,4-(i%2),true);
-  R(mx(base,'#000000',0.1),8,13,24,2,true);
-  R('#fbf6e8',11,19,18,19,false);
-  /* petit dessin de plante sur l'étiquette */
-  L('#3e8a3a',[[20,37],[20,29]],1,1,true);ER('#58b050',16.5,32,3.2,1.3,-0.5,true);ER('#58b050',23.5,31,3.2,1.3,0.5,true);
-  Ee(c[3]||'#ff8ac8',20,26.5,3.6,3.4,true);P(20,26,'#ffd24a');P(19,26,'#ffd24a');
-  R(mx(base,'#ffffff',0.4),11,40,18,1,true);R(mx(base,'#ffffff',0.4),13,42,14,1,true);
-  return p.canvas();
+
+var SPR=new Map(),NSTEP=32;
+function sprite(T,stage,seed,step,S,flat){
+  var key=T.id+'|'+stage+'|'+seed+'|'+step+'|'+S+'|'+(flat?1:0);
+  var c=SPR.get(key);if(c)return c;
+  if(SPR.size>1500)SPR.clear();
+  c=document.createElement('canvas');c.width=c.height=S;
+  var ctx=c.getContext('2d');var img=ctx.createImageData(S,S);var d=img.data;
+  LOD=S>=160?3:S>=96?2:1;
+  var f=S/32,half=S/2;
+  var R=[0.62,0.74,0.87,1][stage]*12*f*(T.ring?0.8:1);
+  var rot=step*Math.PI*2/NSTEP,cr=Math.cos(rot),sr=Math.sin(rot);
+  var tl=(T.ring||T.id==='sun')?0:0.34,ct=Math.cos(tl),st=Math.sin(tl);
+  var hasRing=!!T.ring&&stage>=2;
+  var rx=Math.min(half-1,R*1.62),ry=rx*0.3;
+  var atm=rgb(T.atm),noShade=!!(T.flat||flat),x,y,k;
+  for(y=0;y<S;y++){for(x=0;x<S;x++){
+    var dx=x+0.5-half,dy=y+0.5-half,dist=Math.sqrt(dx*dx+dy*dy);
+    var i4=(y*S+x)*4,inP=dist<=R;
+    if(inP){
+      var nx=dx/R,ny=dy/R,nz=Math.sqrt(Math.max(0,1-nx*nx-ny*ny));
+      var x1=nx*ct+ny*st,y1=-nx*st+ny*ct;
+      var px=x1*cr+nz*sr,pz=-x1*sr+nz*cr;
+      var col=surf(T,px,y1,pz,seed,stage);
+      if(stage>=2&&nz<0.3)col=mix(col,atm,0.32*(1-nz/0.3));
+      var fac=1;
+      if(!noShade){
+        var l=-0.55*nx-0.6*ny+0.58*nz+(BAY[(y&3)*4+(x&3)]-0.5)*0.24;
+        fac=l<0.1?0.36:l<0.34?0.58:l<0.62?0.82:l<0.92?1:1.14;
+        if(EMIT>0)fac=fac+(1.05-fac)*EMIT;
+      }
+      d[i4]=clamp(col[0]*fac,0,255);d[i4+1]=clamp(col[1]*fac,0,255);d[i4+2]=clamp(col[2]*fac,0,255);d[i4+3]=255;
+    }
+    if(hasRing){
+      var q=Math.sqrt((dx*dx)/(rx*rx)+(dy*dy)/(ry*ry));
+      if(q>=0.62&&q<=1&&!(q>0.8&&q<0.85)&&(dy>0||!inP)){
+        var band=Math.floor(q*16)%3;
+        var rc=rgb(T.ring[q<0.74?0:q<0.9?1:2]);
+        if(band===0)rc=mix(rc,[255,255,255],0.12);else if(band===1)rc=mix(rc,[20,20,40],0.12);
+        d[i4]=rc[0];d[i4+1]=rc[1];d[i4+2]=rc[2];d[i4+3]=255;
+      }
+    }
+    if(!inP&&stage>=2&&d[i4+3]===0&&dist<=R+1.1*f){
+      if(noShade){d[i4]=atm[0];d[i4+1]=atm[1];d[i4+2]=atm[2];d[i4+3]=80}
+      else{
+        var lit=(-0.55*dx-0.6*dy)/Math.max(dist,0.001);
+        if(lit>-0.15){d[i4]=atm[0];d[i4+1]=atm[1];d[i4+2]=atm[2];d[i4+3]=lit>0.5?200:110}
+      }
+    }
+  }}
+  function put(px2,py2,col2,a2){
+    if(px2<0||py2<0||px2>=S||py2>=S)return;
+    var ii=(py2*S+px2)*4;
+    if(d[ii+3]===0){d[ii]=col2[0];d[ii+1]=col2[1];d[ii+2]=col2[2];d[ii+3]=a2}
+  }
+  if(!noShade&&stage<=1){
+    var gl=rgb(T.glow);
+    for(k=0;k<(stage===0?10:6);k++){
+      var an=h3(k,seed,1,77)*Math.PI*2,rd=R+(3+h3(k,seed,2,78)*9)*f;
+      put(Math.round(half+Math.cos(an)*rd),Math.round(half+Math.sin(an)*rd),gl,210);
+    }
+  }
+  if(stage===3&&!noShade&&T.id!=='sun'){
+    var sp=[[0.1,0.18,1],[0.88,0.12,1],[0.9,0.84,0],[0.12,0.88,0]],wh=[255,244,200];
+    sp.forEach(function(s){
+      var sx=Math.floor(s[0]*S),sy=Math.floor(s[1]*S);
+      put(sx,sy,wh,235);
+      if(s[2]){put(sx-1,sy,wh,150);put(sx+1,sy,wh,150);put(sx,sy-1,wh,150);put(sx,sy+1,wh,150)}
+    });
+  }
+  ctx.putImageData(img,0,0);
+  SPR.set(key,c);
+  return c;
 }
-function fitS(cv,s){var k=Math.min(cv.width/s.width,cv.height/s.height);return k>=1?Math.floor(k):k}
-var PCACHE={};
-function animalCanvas(A,step){var c=PCACHE[A.id];if(c)return c;return PCACHE[A.id]=plantSprite(A)}
-function drawAnimal(cv,A,step){
-  var c=cv.getContext('2d'),s=animalCanvas(A),S=fitS(cv,s),ox=Math.floor((cv.width-s.width*S)/2),oy=Math.floor((cv.height-s.height*S)/2);
-  c.clearRect(0,0,cv.width,cv.height);c.imageSmoothingEnabled=false;c.drawImage(s,ox,oy,s.width*S,s.height*S);
+function drawSprite(canvas,T,stage,seed,step){
+  var ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(sprite(T,stage,seed,step,canvas.width),0,0);
 }
-function drawSeed(cv,E){
-  var s=packetSprite(E),c=cv.getContext('2d'),S=fitS(cv,s),ox=Math.floor((cv.width-s.width*S)/2),oy=Math.floor((cv.height-s.height*S)/2);
-  c.clearRect(0,0,cv.width,cv.height);c.imageSmoothingEnabled=false;c.drawImage(s,ox,oy,s.width*S,s.height*S);
+/* Masque d'ombre pour le système solaire : l'éclairage vient du soleil, vu avec une caméra inclinée */
+var MASK={},TMP={};
+function shadeMask(S,a){
+  var key=S+'|'+a;if(MASK[key])return MASK[key];
+  var c=document.createElement('canvas');c.width=c.height=S;
+  var ctx=c.getContext('2d'),img=ctx.createImageData(S,S),d=img.data;
+  var ang=a*Math.PI*2/24,sinT=0.5,cosT=Math.sqrt(0.75);
+  var Lx=-Math.cos(ang),Ly=sinT*Math.sin(ang),Lz=-cosT*Math.sin(ang);
+  var R=0.375*S,half=S/2,x,y;
+  for(y=0;y<S;y++)for(x=0;x<S;x++){
+    var dx=x+0.5-half,dy=y+0.5-half,dist=Math.sqrt(dx*dx+dy*dy);
+    if(dist>R+1.5)continue;
+    var nx=dx/R,nu=-dy/R,nz=Math.sqrt(Math.max(0,1-nx*nx-nu*nu));
+    var l=nx*Lx+nu*Ly+nz*Lz+(BAY[(y&3)*4+(x&3)]-0.5)*0.24;
+    var al=l<-0.05?0.86:l<0.1?0.62:l<0.26?0.38:l<0.4?0.16:0;
+    if(al>0){var i4=(y*S+x)*4;d[i4]=0;d[i4+1]=0;d[i4+2]=4;d[i4+3]=Math.round(al*255)}
+  }
+  ctx.putImageData(img,0,0);
+  MASK[key]=c;return c;
 }
-function drawPot(cv,E,stage,step){
-  var s=potSprite(E,Math.max(0,Math.min(3,stage|0)),step||0),c=cv.getContext('2d'),S=fitS(cv,s),ox=Math.floor((cv.width-s.width*S)/2),oy=Math.floor((cv.height-s.height*S)/2);
-  c.clearRect(0,0,cv.width,cv.height);c.imageSmoothingEnabled=false;c.drawImage(s,ox,oy,s.width*S,s.height*S);
+function litSprite(T,seed,step,S,a){
+  var tc=TMP[S];if(!tc){tc=TMP[S]=document.createElement('canvas');tc.width=tc.height=S}
+  var t=tc.getContext('2d');t.imageSmoothingEnabled=false;
+  t.globalCompositeOperation='source-over';t.clearRect(0,0,S,S);
+  t.drawImage(sprite(T,3,seed,step,S,true),0,0);
+  t.globalCompositeOperation='source-atop';
+  t.drawImage(shadeMask(S,a),0,0);
+  t.globalCompositeOperation='source-over';
+  return tc;
 }
+
+/* ---------- État et sauvegarde ---------- */
+function drawSeed(cv,T){drawSprite(cv,T,3,7,0)}
+function drawPot(cv,E,stage,step,seed){drawSprite(cv,E,Math.max(0,Math.min(3,stage|0)),seed||7,(((step|0)%NSTEP)+NSTEP)%NSTEP)}
+function drawAnimal(cv,A,step,seed){drawSprite(cv,typeById(A.id),3,seed||A.seed||7,(((step|0)%NSTEP)+NSTEP)%NSTEP)}
 function silhouette(cv,A){
   var c=cv.getContext('2d');drawAnimal(cv,A,0);c.globalCompositeOperation='source-in';c.fillStyle='#2c3138';c.fillRect(0,0,cv.width,cv.height);c.globalCompositeOperation='source-over';
 }
@@ -1051,7 +1039,7 @@ function nextColor(list){
 }
 function defaultSubjects(){var l=[];['Travail','Études','Lecture','Projet'].forEach(function(n){l.push({n:n,c:nextColor(l)})});return l}
 
-var APP_VERSION='3.2',lang='fr',LOC='fr-FR',ACC='#5fc4b8';
+var APP_VERSION='4.0',lang='fr',LOC='fr-FR',ACC='#5fc4b8';
 var ACCENTS={cyan:['#5fc4b8','#04201d','#2d7d74','Cyan'],jaune:['#e3b93c','#241a02','#8a6d14','Jaune'],bleu:['#5b9cf6','#06182f','#2c5aa0','Bleu'],violet:['#a78bfa','#1a0f3d','#5b45b0','Violet'],rose:['#f472b6','#3a0820','#a03a74','Rose'],vert:['#6fcf7f','#08240e','#3a7d46','Vert'],orange:['#fb923c','#2b1200','#a85a1c','Orange']};
 function applyAccent(id){
   var a=ACCENTS[id]||ACCENTS.cyan,r=document.documentElement.style;
@@ -1059,11 +1047,12 @@ function applyAccent(id){
   try{var m=document.querySelector('meta[name=theme-color]');}catch(e){}
 }
 
-var EN_DICT={"aujourd'hui": "today", "Choisis une graine": "Pick a seed", "Chaque graine utilisée donne une planète qui grandit avec ton focus, puis rejoint ton système solaire. La Terra est toujours disponible.": "Each seed you use grows into a planet as you focus, then joins your solar system. Terra is always available.", "Temps de focus pour la terminer": "Focus time to finish it", "Ou ton propre temps :": "Or your own time:", "Tirer de nouvelles graines": "Draw new seeds", "Fermer": "Close", "Durée en minutes": "Duration in minutes", "Longue pause (min)": "Long break (min)", "Longue pause après": "Long break after", "À chaque fin de phase, une alarme sonne et tu lances toi-même la pause ou le focus suivant. Chaque focus terminé est ajouté à ta graine.": "At the end of each phase an alarm rings and you start the next break or focus yourself. Each finished focus is added to your planet.", "Le chrono compte vers le haut, sans limite. Les minutes complètes sont ajoutées à ta graine quand tu termines.": "The stopwatch counts up with no limit. Full minutes are added to your planet when you finish.", "Matière (facultatif)": "Subject (optional)", "Ajouter": "Add", "Lancer le focus": "Start focus", "Lancer la pause": "Start break", "Lancer la longue pause": "Start long break", "Arrêter": "Stop", "Terminer et compter": "Finish and count", "Terminer": "Finish", "Changer de type de planète": "Change planet type", "Concentre-toi pour gagner des poussières d'étoiles et tirer de nouvelles graines.": "Focus to earn stardust and draw new seeds.", "Tirer": "Draw", "Probabilités": "Odds", "Mes planètes": "My planets", "7 derniers jours": "Last 7 days", "Régularité, 12 semaines": "Consistency, 12 weeks", "Termine ta première planète pour la voir tourner autour du soleil.": "Finish your first planet to see it orbit the sun.", "Touche une case pour voir le détail.": "Tap a square for details.", "Moins": "Less", "Plus": "More", "Temps par matière": "Time per subject", "Mes données": "My data", "Sauvegarde sur cet appareil.": "Saved on this device.", "Sauvegarde sur cet appareil uniquement.": "Saved on this device only.", "Sauvegarde sur cet appareil": "Saved on this device", "Copier": "Copy", "Importer": "Import", "Synchro GitHub": "GitHub sync", "Colle ton jeton GitHub (droit « gist ») pour synchroniser tes appareils.": "Paste your GitHub token (“gist” scope) to sync your devices.", "Activer": "Enable", "Désactiver": "Disable", "Tout effacer": "Erase everything", "Tirage": "Draw", "Système": "System", "Sons : oui": "Sounds: on", "Sons : non": "Sounds: off", "Plein écran": "Fullscreen", "Continuer": "Continue", "Planète terminée": "Planet finished", "Envoyer dans le système": "Send to the solar system", "Ouvrir le menu": "Open menu", "Poussières d'étoiles": "Stardust", "Poussières d’étoiles": "Stardust", "Temps de focus personnalisé en minutes": "Custom focus time in minutes", "Ta planète en cours": "Your current planet", "Retirer 5 minutes": "Remove 5 minutes", "Ajouter 5 minutes": "Add 5 minutes", "Ta durée en minutes": "Your duration in minutes", "Nombre de focus avant la longue pause": "Focus sessions before the long break", "Nom de la nouvelle matière": "New subject name", "Nom de la matière": "Subject name", "Tirage de graines": "Seed draw", "Système solaire": "Solar system", "Ton système solaire": "Your solar system", "Nom de la planète": "Planet name", "Statistiques": "Statistics", "Minutes de focus par jour sur les 7 derniers jours, par matière": "Focus minutes per day over the last 7 days, by subject", "Données exportées ou à importer": "Exported data or data to import", "Colle ici une sauvegarde pour l'importer.": "Paste a backup here to import it.", "Jeton GitHub (ghp_… ou github_pat_…)": "GitHub token (ghp_… or github_pat_…)", "Résultat du tirage": "Draw result", "Détails de la planète": "Planet details", "Géante": "Giant", "Annelée": "Ringed", "Abysse": "Abyss", "Corail": "Coral", "Néon": "Neon", "Obsidienne": "Obsidian", "Cristal": "Crystal", "Toxique": "Toxic", "Soleil": "Sun", "Givre": "Frost", "Commun": "Common", "Épique": "Epic", "Légendaire": "Legendary", "Travail": "Work", "Études": "Studies", "Lecture": "Reading", "Projet": "Project", "Planète": "Planet", "Synchronisé via GitHub : tu retrouves tout sur tes autres appareils.": "Synced via GitHub: everything is on your other devices.", "Synchronisé avec ton compte : tu retrouves tout sur tes autres appareils.": "Synced with your account: everything is on your other devices.", "Synchronisé via GitHub": "Synced via GitHub", "Synchronisé avec ton compte": "Synced with your account", "Synchronisation en échec": "Sync failed", "La synchronisation a échoué. Tes données restent sur cet appareil et seront renvoyées au prochain changement.": "Sync failed. Your data stays on this device and will be resent at the next change.", "Synchro GitHub : connexion…": "GitHub sync: connecting…", "Synchro GitHub active : données récupérées.": "GitHub sync active: data retrieved.", "Synchro GitHub active.": "GitHub sync active.", "Jeton refusé (401) : recopie-le en entier, sans espace.": "Token refused (401): copy it in full, with no spaces.", "Droit manquant (": "Missing permission (", ") : crée un jeton « classic » avec la case gist cochée.": "): create a “classic” token with the gist box ticked.", "GitHub a répondu une erreur (": "GitHub returned an error (", "Connexion à GitHub bloquée (": "GitHub connection blocked (", "). Ouvre l'appli depuis son adresse github.io, pas depuis Claude.": "). Open the app from its github.io address, not from Claude.", "Colle d'abord ton jeton.": "Paste your token first.", "Synchro GitHub désactivée (les données restent sur cet appareil).": "GitHub sync disabled (data stays on this device).", " sur ": " of ", "Prochain stade dans ": "Next stage in ", "Encore ": "Still ", "Embryon": "Embryo", "Jeune planète": "Young planet", "Planète mûre": "Mature planet", "Terminée le": "Finished on", "Terminée": "Finished", "Épique ou mieux garanti dans ": "Epic or better guaranteed in ", " tirage(s) · Légendaire dans ": " draw(s) · Legendary in ", "Il te manque ": "You're missing ", " poussières d'étoiles. Chaque minute de focus t'en rapporte une.": " stardust. Each focus minute earns you one.", "NOUVEAU": "NEW", "Graines en stock : ": "Seeds in stock: ", "Meilleure rareté : ": "Best rarity: ", " nouvelle(s) planète(s)": " new planet(s)", " chacun": " each", "Un tirage coûte ": "One draw costs ", " poussières d'étoiles (×10 pour ": " stardust (×10 for ", "). Un sachet donne une plante au hasard parmi celles qu\'il contient : tu le perds en le plantant, les doublons servent à en planter plusieurs.": "). A seed gives one planet: you lose it when planting, and duplicates let you grow several.", "Garanties : au moins un Épique tous les 10 tirages, un Légendaire tous les 40 au plus. La Terra n'est pas dans le tirage et reste illimitée.": "Guarantees: at least one Epic every 10 draws, one Legendary every 40 at most. Terra is not in the draw and stays unlimited.", "illimitée": "unlimited", "Planter une graine ": "Plant a seed ", " : aucune graine, va au tirage": ": no seed, go to the draw", "Pas de graine ": "No seed ", "de ce type": "of this type", ". Tente un tirage.": ". Try a draw.", "Minuteur · ": "Timer · ", "Pomodoro · ": "Pomodoro · ", "Lancer le minuteur": "Start timer", "Lancer le pomodoro": "Start pomodoro", "Lancer le chrono": "Start stopwatch", "Minuteur": "Timer", "Chrono": "Stopwatch", "Reprendre": "Resume", "Lancer le focus n°": "Start focus #", "Arrêter le pomodoro": "Stop pomodoro", "En cours : ": "Running: ", "Reste concentré, la planète grandit.": "Stay focused, the planet is growing.", "Focus n°": "Focus #", "Longue pause, souffle un peu.": "Long break, catch your breath.", "Pause, souffle un peu.": "Break, catch your breath.", " focus terminés": " focus finished", " focus terminé": " focus finished", "Les minutes complètes sont comptées à la fin (1 min minimum).": "Full minutes are counted at the end (1 min minimum).", "Pause terminée. Lance le focus quand tu es prêt.": "Break over. Start the focus when you're ready.", "Focus terminé ! Souffle, puis lance la pause quand tu veux. ": "Focus done! Take a breath, then start the break when you like. ", "Supprimer la matière ": "Delete subject ", "Matière ": "Subject ", "+ Ajouter": "+ Add", "Ajouter une matière": "Add a subject", "Terminé": "Done", "Modifier": "Edit", "Notification multimédia : active": "Media notification: active", "Notification multimédia : bloquée par le navigateur": "Media notification: blocked by the browser", "Notification multimédia : démarre avec une session": "Media notification: starts with a session", "Pause terminée · lance le focus": "Break over · start the focus", "Focus terminé · lance la pause": "Focus done · start the break", "Pause terminée": "Break over", "Focus terminé": "Focus done", "Ouvre Pousse pour lancer la suite": "Open Hatchy to start the next one", "Pousse · en pause": "Pousse · paused", "Reprends quand tu es prêt": "Resume when you're ready", "Pousse · chrono en cours": "Pousse · stopwatch running", "Lancé à ": "Started at ", "Pousse · focus en cours": "Pousse · focus running", "Pousse · pause en cours": "Pousse · break running", "Fin à ": "Ends at ", " écoulées": " elapsed", " restantes": " left", "Longue pause": "Long break", "Confirmer l'effacement": "Confirm erasing", "Confirmer": "Confirm", "Temps écoulé !": "Time's up!", "Ton minuteur s'est terminé pendant ton absence : ": "Your timer ended while you were away: ", " min ajoutées à ta graine.": " min added to your planet.", "Pendant ton absence, ": "While you were away, ", " min de focus ont été comptées.": " focus min were counted.", "Ton pomodoro a continué pendant ton absence.": "Your pomodoro kept going while you were away.", "Pause terminée. Lance le focus quand tu veux.": "Break over. Start the focus whenever you like.", "Focus terminé. Lance ta pause quand tu veux.": "Focus done. Start your break whenever you like.", "Dernier focus terminé, plante prête.": "Last focus done, egg ready.", " poussières d'étoiles · ": " stardust · ", " de focus. Bonus : +": " of focus. Bonus: +", " poussières d'étoiles. Donne-lui un nom.": " stardust. Give it a name.", " poussières d'étoiles": " stardust", "Réserve": "Reserve", " · terminée le ": " · finished on ", "Temps total": "Total time", "Séances": "Sessions", "Jours de travail": "Days worked", "Période": "Period", "Journal de travail": "Work log", "Pas de journal pour cette planète : elle a été terminée avant l'ajout du suivi. Les prochaines garderont chaque séance.": "No log for this planet: it was finished before tracking was added. Future ones will keep every session.", "Aujourd'hui": "Today", "30 jours": "30 days", "7 jours": "7 days", "Tout": "All", " jours": " days", " jour": " day", "Série en cours": "Current streak", "Planètes terminées": "Finished planets", "Sans matière": "No subject", "aucun focus": "no focus", "Aucune session sur cette période. Choisis une matière avant de lancer le focus pour voir où passe ton temps.": "No session in this period. Pick a subject before starting a focus to see where your time goes.", "Meilleur jour": "Best day", "Session la plus longue": "Longest session", "Moyenne par jour actif": "Average per active day", "Données effacées.": "Data erased.", "Sauvegarde copiée.": "Backup copied.", "Texte sélectionné : copie-le à la main.": "Text selected: copy it manually.", "Données importées.": "Data imported.", "Import impossible : colle d'abord une sauvegarde copiée depuis Pousse.": "Import failed: paste a backup copied from Pousse first.", "Paramètres": "Settings", "Langue": "Language", "Couleur d'accentuation": "Accent color", "Son et affichage": "Sound and display", "À propos": "About", "Cyan": "Cyan", "Jaune": "Yellow", "Bleu": "Blue", "Violet": "Purple", "Rose": "Pink", "Vert": "Green", "Orange": "Orange", "Rouge": "Red", "Lundi": "Monday", " min": " min", " tirages": " draws", "NEW": "NEW", "Planètes": "Planets"};EN_DICT['Cendre']='Ash';EN_DICT['Lagon']='Lagoon';EN_DICT['Brume']='Mist';EN_DICT['Ambre']='Amber';EN_DICT['Glacier']='Glacier';EN_DICT['Rouille']='Rust';EN_DICT['Braise']='Ember';EN_DICT['Tempête']='Storm';EN_DICT['Jade']='Jade';EN_DICT['Basalte']='Basalt';EN_DICT['Aurore']='Aurora';EN_DICT['Opale']='Opal';EN_DICT['Nébuleuse']='Nebula';EN_DICT['Soufre']='Sulfur';EN_DICT['Lune']='Moon';EN_DICT['Éclipse']='Eclipse';EN_DICT['Améthyste']='Amethyst';EN_DICT['Titan']='Titan';EN_DICT['Quasar']='Quasar';EN_DICT['Émeraude']='Emerald';EN_DICT['Solaire']='Solar';EN_DICT['Cosmos']='Cosmos';EN_DICT['Perle']='Pearl';EN_DICT['Planètes pour un focus de ']='Planets for a focus of ';EN_DICT[' : chaque durée a les siennes.']=': each duration has its own.';EN_DICT['moins d\'1 h']='under 1 h';EN_DICT['1 h à 2 h']='1 h to 2 h';EN_DICT['2 h à 3 h']='2 h to 3 h';EN_DICT['3 h à 5 h']='3 h to 5 h';EN_DICT['5 h et plus']='5 h and more';
-EN_DICT[' min gardées sur ta graine · +']=' min kept on your egg · +';EN_DICT['Moins d\'1 min : rien à garder.']='Under 1 min: nothing to keep.';EN_DICT["Choisis une graine"]="Pick an egg";EN_DICT["Chaque graine pousse pendant ton focus, puis devient une plante pour ton jardin. La graine simple est toujours disponible."]="Each egg incubates while you focus, then hatches into an animal for your zoo. The plain egg is always available.";EN_DICT["Temps de focus pour la faire pousser"]="Focus time to hatch it";EN_DICT["Tirer de nouvelles graines"]="Draw new eggs";EN_DICT["Annuler"]="Cancel";EN_DICT["Ta graine en cours"]="Your current egg";EN_DICT["Changer de graine"]="Change egg";EN_DICT["Ajouter une graine à la file"]="Add an egg to the queue";EN_DICT["Planter une graine"]="Plant an egg";EN_DICT["Chaque focus terminé est ajouté à ta graine."]="Each finished focus is added to your egg.";EN_DICT["Les minutes complètes sont ajoutées à ta graine quand tu termines."]="Full minutes are added to your egg when you finish.";EN_DICT["Tirage de graines"]="Egg draw";EN_DICT["Concentre-toi pour gagner des poussières d'étoiles et tirer de nouvelles graines."]="Focus to earn stardust and draw new eggs.";EN_DICT["Jardin"]="Jardin";EN_DICT["Ton jardin"]="Your zoo";EN_DICT["Plante ta première graine pour remplir le jardin."]="Hatch your first egg to fill the zoo.";EN_DICT["Décorer le jardin"]="Decorate the zoo";EN_DICT["Terminer la déco"]="Finish decorating";EN_DICT["Mon jardin"]="My zoo";EN_DICT["Sol"]="Ground";EN_DICT["Boutique"]="Shop";EN_DICT["Herbier"]="Bestiary";EN_DICT["Prairie"]="Meadow";EN_DICT["Désert"]="Desert";EN_DICT["Neige"]="Snow";EN_DICT["Nuit"]="Night";EN_DICT["Ta plante pousse !"]="An egg is hatching!";EN_DICT["Touche la plante pour accélérer."]="Tap the egg to speed up.";EN_DICT["Ajouter au jardin"]="Add to the zoo";EN_DICT["Nom de la plante"]="Animal name";EN_DICT["Détails de la plante"]="Animal details";EN_DICT["Plantes poussées"]="Hatched animals";EN_DICT["Fleurie le"]="Hatched on";EN_DICT["Venue de"]="Came from";EN_DICT["Temps de pousse"]="Incubation time";EN_DICT["Pas de journal pour cette plante."]="No log for this animal.";EN_DICT["Aucune graine"]="No egg";EN_DICT["Prochaine graine"]="Next egg";EN_DICT["Intact"]="Intact";EN_DICT["Fissuré"]="Cracked";EN_DICT["Jeune pousse"]="About to hatch";EN_DICT["Prête à fleurir"]="Ready to hatch";EN_DICT["Minutes gardées pour la prochaine graine"]="Minutes kept for the next egg";EN_DICT["Une plante est prête à fleurir"]="An egg is ready to hatch";EN_DICT[" plantes sont prêtes à fleurir"]=" eggs are ready to hatch";EN_DICT["Faire fleurir"]="Hatch";EN_DICT["Arrête la session pour les faire fleurir."]="Stop the session to hatch them.";EN_DICT["File :"]="Queue:";EN_DICT["Reste concentré, ta graine pousse."]="Stay focused, your egg is warming up.";EN_DICT["Graines en stock : "]="Eggs in stock: ";EN_DICT[" nouvelle(s) graine(s)"]=" new egg(s)";EN_DICT[" min ajoutées à ta graine."]=" min added to your egg.";EN_DICT["Graines pour un focus de "]="Eggs for a focus of ";EN_DICT[" : chaque durée a les siens."]=": each duration has its own.";EN_DICT["Planter une graine "]="Plant an egg ";EN_DICT[" : aucune graine, va au tirage"]=": no egg, go to the draw";EN_DICT["Pas d'œuf "]="No egg ";EN_DICT["Tente un tirage."]="Try a draw.";EN_DICT["Œuf simple"]="Plain egg";EN_DICT["Œuf des champs"]="Field egg";EN_DICT["Œuf de mare"]="Pond egg";EN_DICT["Œuf de sable"]="Sand egg";EN_DICT["Œuf de nid"]="Nest egg";EN_DICT["Œuf de forêt"]="Forest egg";EN_DICT["Œuf de glace"]="Ice egg";EN_DICT["Œuf de jungle"]="Jungle egg";EN_DICT["Œuf de brume"]="Mist egg";EN_DICT["Œuf de lagon"]="Lagoon egg";EN_DICT["Œuf de volcan"]="Volcano egg";EN_DICT["Œuf doré"]="Golden egg";EN_DICT["Œuf de lune"]="Moon egg";EN_DICT["Œuf de cristal"]="Crystal egg";EN_DICT["Œuf d'abysse"]="Abyss egg";EN_DICT["Œuf galactique"]="Galactic egg";EN_DICT["Œuf de phénix"]="Phoenix egg";EN_DICT["Œuf ancien"]="Ancient egg";EN_DICT["Œuf cosmique"]="Cosmic egg";EN_DICT["Œuf mythique"]="Mythic egg";EN_DICT["Œuf infini"]="Infinite egg";EN_DICT["Poussin"]="Chick";EN_DICT["Perroquet"]="Parrot";EN_DICT["Corbeau"]="Raven";EN_DICT["Flamant"]="Flamingo";EN_DICT["Phénix"]="Phoenix";EN_DICT["Chat roux"]="Ginger cat";EN_DICT["Chat noir"]="Black cat";EN_DICT["Siamois"]="Siamese";EN_DICT["Tigre"]="Tiger";EN_DICT["Chat galaxie"]="Galaxy cat";EN_DICT["Chien brun"]="Brown dog";EN_DICT["Dalmatien"]="Dalmatian";EN_DICT["Renard"]="Fox";EN_DICT["Loup"]="Wolf";EN_DICT["Loup de feu"]="Fire wolf";EN_DICT["Loup lunaire"]="Moon wolf";EN_DICT["Lapin blanc"]="White rabbit";EN_DICT["Lapin brun"]="Brown rabbit";EN_DICT["Lapin des neiges"]="Snow rabbit";EN_DICT["Lapin d'or"]="Golden rabbit";EN_DICT["Lapin lunaire"]="Moon rabbit";EN_DICT["Ours brun"]="Brown bear";EN_DICT["Panda"]="Panda";EN_DICT["Ours polaire"]="Polar bear";EN_DICT["Koala"]="Koala";EN_DICT["Ours étoilé"]="Star bear";EN_DICT["Grenouille"]="Frog";EN_DICT["Rainette"]="Tree frog";EN_DICT["Crapaud"]="Toad";EN_DICT["Grenouille dorée"]="Golden frog";EN_DICT["Grenouille cristal"]="Crystal frog";EN_DICT["Poisson rouge"]="Goldfish";EN_DICT["Poisson bleu"]="Blue fish";EN_DICT["Poisson-lune"]="Moonfish";EN_DICT["Koï"]="Koi";EN_DICT["Poisson étoilé"]="Star fish";EN_DICT["Pingouin"]="Penguin";EN_DICT["Hibou"]="Owl";EN_DICT["Chouette des neiges"]="Snowy owl";EN_DICT["Hibou nocturne"]="Night owl";EN_DICT["Manchot empereur"]="Emperor penguin";EN_DICT["Lézard"]="Lizard";EN_DICT["Dino bleu"]="Blue dino";EN_DICT["Drake rouge"]="Red drake";EN_DICT["Dragon d'or"]="Golden dragon";EN_DICT["Dragon de glace"]="Ice dragon";EN_DICT["Slime vert"]="Green slime";EN_DICT["Slime rose"]="Pink slime";EN_DICT["Slime bleu"]="Blue slime";EN_DICT["Slime magma"]="Magma slime";EN_DICT["Slime galaxie"]="Galaxy slime";EN_DICT["Tortue"]="Turtle";EN_DICT["Tortue de mer"]="Sea turtle";EN_DICT["Tortue dorée"]="Golden turtle";EN_DICT["Tortue cristal"]="Crystal turtle";EN_DICT["Apparence"]="Appearance";EN_DICT["Thème de l'appli"]="App theme";EN_DICT["Sombre"]="Dark";EN_DICT["Clair"]="Light";EN_DICT["Ciel du jardin"]="Zoo sky";EN_DICT["Ciel"]="Sky";EN_DICT["Jour"]="Day";EN_DICT["Auto"]="Auto";EN_DICT['Plein écran auto : oui']='Auto fullscreen: on';EN_DICT['Plein écran auto : non']='Auto fullscreen: off';
+var EN_DICT={"aujourd'hui": "today", "Choisis une graine": "Pick a seed", "Chaque graine utilisée donne une planète qui grandit avec ton focus, puis rejoint ton système solaire. La Terra est toujours disponible.": "Each seed you use grows into a planet as you focus, then joins your solar system. Terra is always available.", "Temps de focus pour la terminer": "Focus time to finish it", "Ou ton propre temps :": "Or your own time:", "Tirer de nouvelles graines": "Draw new seeds", "Fermer": "Close", "Durée en minutes": "Duration in minutes", "Longue pause (min)": "Long break (min)", "Longue pause après": "Long break after", "À chaque fin de phase, une alarme sonne et tu lances toi-même la pause ou le focus suivant. Chaque focus terminé est ajouté à ta planète.": "At the end of each phase an alarm rings and you start the next break or focus yourself. Each finished focus is added to your planet.", "Le chrono compte vers le haut, sans limite. Les minutes complètes sont ajoutées à ta planète quand tu termines.": "The stopwatch counts up with no limit. Full minutes are added to your planet when you finish.", "Matière (facultatif)": "Subject (optional)", "Ajouter": "Add", "Lancer le focus": "Start focus", "Lancer la pause": "Start break", "Lancer la longue pause": "Start long break", "Arrêter": "Stop", "Terminer et compter": "Finish and count", "Terminer": "Finish", "Changer de type de planète": "Change planet type", "Concentre-toi pour gagner des poussières d'étoiles et tirer de nouvelles graines.": "Focus to earn stardust and draw new seeds.", "Tirer": "Draw", "Probabilités": "Odds", "Mes planètes": "My planets", "7 derniers jours": "Last 7 days", "Régularité, 12 semaines": "Consistency, 12 weeks", "Termine ta première planète pour la voir tourner autour du soleil.": "Finish your first planet to see it orbit the sun.", "Touche une case pour voir le détail.": "Tap a square for details.", "Moins": "Less", "Plus": "More", "Temps par matière": "Time per subject", "Mes données": "My data", "Sauvegarde sur cet appareil.": "Saved on this device.", "Sauvegarde sur cet appareil uniquement.": "Saved on this device only.", "Sauvegarde sur cet appareil": "Saved on this device", "Copier": "Copy", "Importer": "Import", "Synchro GitHub": "GitHub sync", "Colle ton jeton GitHub (droit « gist ») pour synchroniser tes appareils.": "Paste your GitHub token (“gist” scope) to sync your devices.", "Activer": "Enable", "Désactiver": "Disable", "Tout effacer": "Erase everything", "Tirage": "Draw", "Système": "System", "Sons : oui": "Sounds: on", "Sons : non": "Sounds: off", "Plein écran": "Fullscreen", "Continuer": "Continue", "Planète terminée": "Planet finished", "Envoyer dans le système": "Send to the solar system", "Ouvrir le menu": "Open menu", "Poussières d'étoiles": "Stardust", "Poussières d’étoiles": "Stardust", "Temps de focus personnalisé en minutes": "Custom focus time in minutes", "Ta planète en cours": "Your current planet", "Retirer 5 minutes": "Remove 5 minutes", "Ajouter 5 minutes": "Add 5 minutes", "Ta durée en minutes": "Your duration in minutes", "Nombre de focus avant la longue pause": "Focus sessions before the long break", "Nom de la nouvelle matière": "New subject name", "Nom de la matière": "Subject name", "Tirage de graines": "Seed draw", "Système solaire": "Solar system", "Ton système solaire": "Your solar system", "Nom de la planète": "Planet name", "Statistiques": "Statistics", "Minutes de focus par jour sur les 7 derniers jours, par matière": "Focus minutes per day over the last 7 days, by subject", "Données exportées ou à importer": "Exported data or data to import", "Colle ici une sauvegarde pour l'importer.": "Paste a backup here to import it.", "Jeton GitHub (ghp_… ou github_pat_…)": "GitHub token (ghp_… or github_pat_…)", "Résultat du tirage": "Draw result", "Détails de la planète": "Planet details", "Géante": "Giant", "Annelée": "Ringed", "Abysse": "Abyss", "Corail": "Coral", "Néon": "Neon", "Obsidienne": "Obsidian", "Cristal": "Crystal", "Toxique": "Toxic", "Soleil": "Sun", "Givre": "Frost", "Commun": "Common", "Épique": "Epic", "Légendaire": "Legendary", "Travail": "Work", "Études": "Studies", "Lecture": "Reading", "Projet": "Project", "Planète": "Planet", "Synchronisé via GitHub : tu retrouves tout sur tes autres appareils.": "Synced via GitHub: everything is on your other devices.", "Synchronisé avec ton compte : tu retrouves tout sur tes autres appareils.": "Synced with your account: everything is on your other devices.", "Synchronisé via GitHub": "Synced via GitHub", "Synchronisé avec ton compte": "Synced with your account", "Synchronisation en échec": "Sync failed", "La synchronisation a échoué. Tes données restent sur cet appareil et seront renvoyées au prochain changement.": "Sync failed. Your data stays on this device and will be resent at the next change.", "Synchro GitHub : connexion…": "GitHub sync: connecting…", "Synchro GitHub active : données récupérées.": "GitHub sync active: data retrieved.", "Synchro GitHub active.": "GitHub sync active.", "Jeton refusé (401) : recopie-le en entier, sans espace.": "Token refused (401): copy it in full, with no spaces.", "Droit manquant (": "Missing permission (", ") : crée un jeton « classic » avec la case gist cochée.": "): create a “classic” token with the gist box ticked.", "GitHub a répondu une erreur (": "GitHub returned an error (", "Connexion à GitHub bloquée (": "GitHub connection blocked (", "). Ouvre l'appli depuis son adresse github.io, pas depuis Claude.": "). Open the app from its github.io address, not from Claude.", "Colle d'abord ton jeton.": "Paste your token first.", "Synchro GitHub désactivée (les données restent sur cet appareil).": "GitHub sync disabled (data stays on this device).", " sur ": " of ", "Prochain stade dans ": "Next stage in ", "Encore ": "Still ", "Embryon": "Embryo", "Jeune planète": "Young planet", "Planète mûre": "Mature planet", "Terminée le": "Finished on", "Terminée": "Finished", "Épique ou mieux garanti dans ": "Epic or better guaranteed in ", " tirage(s) · Légendaire dans ": " draw(s) · Legendary in ", "Il te manque ": "You're missing ", " poussières d'étoiles. Chaque minute de focus t'en rapporte une.": " stardust. Each focus minute earns you one.", "NOUVEAU": "NEW", "Graines en stock : ": "Seeds in stock: ", "Meilleure rareté : ": "Best rarity: ", " nouvelle(s) planète(s)": " new planet(s)", " chacun": " each", "Un tirage coûte ": "One draw costs ", " poussières d'étoiles (×10 pour ": " stardust (×10 for ", "). Une graine donne une planète : tu la perds en la plantant, les doublons servent à en faire pousser plusieurs.": "). A seed gives one planet: you lose it when planting, and duplicates let you grow several.", "Garanties : au moins un Épique tous les 10 tirages, un Légendaire tous les 40 au plus. La Terra n'est pas dans le tirage et reste illimitée.": "Guarantees: at least one Epic every 10 draws, one Legendary every 40 at most. Terra is not in the draw and stays unlimited.", "illimitée": "unlimited", "Planter une graine ": "Plant a seed ", " : aucune graine, va au tirage": ": no seed, go to the draw", "Pas de graine ": "No seed ", "de ce type": "of this type", ". Tente un tirage.": ". Try a draw.", "Minuteur · ": "Timer · ", "Pomodoro · ": "Pomodoro · ", "Lancer le minuteur": "Start timer", "Lancer le pomodoro": "Start pomodoro", "Lancer le chrono": "Start stopwatch", "Minuteur": "Timer", "Chrono": "Stopwatch", "Reprendre": "Resume", "Lancer le focus n°": "Start focus #", "Arrêter le pomodoro": "Stop pomodoro", "En cours : ": "Running: ", "Reste concentré, la planète grandit.": "Stay focused, the planet is growing.", "Focus n°": "Focus #", "Longue pause, souffle un peu.": "Long break, catch your breath.", "Pause, souffle un peu.": "Break, catch your breath.", " focus terminés": " focus finished", " focus terminé": " focus finished", "Les minutes complètes sont comptées à la fin (1 min minimum).": "Full minutes are counted at the end (1 min minimum).", "Pause terminée. Lance le focus quand tu es prêt.": "Break over. Start the focus when you're ready.", "Focus terminé ! Souffle, puis lance la pause quand tu veux. ": "Focus done! Take a breath, then start the break when you like. ", "Supprimer la matière ": "Delete subject ", "Matière ": "Subject ", "+ Ajouter": "+ Add", "Ajouter une matière": "Add a subject", "Terminé": "Done", "Modifier": "Edit", "Notification multimédia : active": "Media notification: active", "Notification multimédia : bloquée par le navigateur": "Media notification: blocked by the browser", "Notification multimédia : démarre avec une session": "Media notification: starts with a session", "Pause terminée · lance le focus": "Break over · start the focus", "Focus terminé · lance la pause": "Focus done · start the break", "Pause terminée": "Break over", "Focus terminé": "Focus done", "Ouvre Orbite pour lancer la suite": "Open Hatchy to start the next one", "Orbite · en pause": "Orbite · paused", "Reprends quand tu es prêt": "Resume when you're ready", "Orbite · chrono en cours": "Orbite · stopwatch running", "Lancé à ": "Started at ", "Orbite · focus en cours": "Orbite · focus running", "Orbite · pause en cours": "Orbite · break running", "Fin à ": "Ends at ", " écoulées": " elapsed", " restantes": " left", "Longue pause": "Long break", "Confirmer l'effacement": "Confirm erasing", "Confirmer": "Confirm", "Temps écoulé !": "Time's up!", "Ton minuteur s'est terminé pendant ton absence : ": "Your timer ended while you were away: ", " min ajoutées à ta planète.": " min added to your planet.", "Pendant ton absence, ": "While you were away, ", " min de focus ont été comptées.": " focus min were counted.", "Ton pomodoro a continué pendant ton absence.": "Your pomodoro kept going while you were away.", "Pause terminée. Lance le focus quand tu veux.": "Break over. Start the focus whenever you like.", "Focus terminé. Lance ta pause quand tu veux.": "Focus done. Start your break whenever you like.", "Dernier focus terminé, planète prête.": "Last focus done, egg ready.", " poussières d'étoiles · ": " stardust · ", " de focus. Bonus : +": " of focus. Bonus: +", " poussières d'étoiles. Donne-lui un nom.": " stardust. Give it a name.", " poussières d'étoiles": " stardust", "Réserve": "Reserve", " · terminée le ": " · finished on ", "Temps total": "Total time", "Séances": "Sessions", "Jours de travail": "Days worked", "Période": "Period", "Journal de travail": "Work log", "Pas de journal pour cette planète : elle a été terminée avant l'ajout du suivi. Les prochaines garderont chaque séance.": "No log for this planet: it was finished before tracking was added. Future ones will keep every session.", "Aujourd'hui": "Today", "30 jours": "30 days", "7 jours": "7 days", "Tout": "All", " jours": " days", " jour": " day", "Série en cours": "Current streak", "Planètes terminées": "Finished planets", "Sans matière": "No subject", "aucun focus": "no focus", "Aucune session sur cette période. Choisis une matière avant de lancer le focus pour voir où passe ton temps.": "No session in this period. Pick a subject before starting a focus to see where your time goes.", "Meilleur jour": "Best day", "Session la plus longue": "Longest session", "Moyenne par jour actif": "Average per active day", "Données effacées.": "Data erased.", "Sauvegarde copiée.": "Backup copied.", "Texte sélectionné : copie-le à la main.": "Text selected: copy it manually.", "Données importées.": "Data imported.", "Import impossible : colle d'abord une sauvegarde copiée depuis Orbite.": "Import failed: paste a backup copied from Orbite first.", "Paramètres": "Settings", "Langue": "Language", "Couleur d'accentuation": "Accent color", "Son et affichage": "Sound and display", "À propos": "About", "Cyan": "Cyan", "Jaune": "Yellow", "Bleu": "Blue", "Violet": "Purple", "Rose": "Pink", "Vert": "Green", "Orange": "Orange", "Rouge": "Red", "Lundi": "Monday", " min": " min", " tirages": " draws", "NEW": "NEW", "Planètes": "Planets"};EN_DICT['Cendre']='Ash';EN_DICT['Lagon']='Lagoon';EN_DICT['Brume']='Mist';EN_DICT['Ambre']='Amber';EN_DICT['Glacier']='Glacier';EN_DICT['Rouille']='Rust';EN_DICT['Braise']='Ember';EN_DICT['Tempête']='Storm';EN_DICT['Jade']='Jade';EN_DICT['Basalte']='Basalt';EN_DICT['Aurore']='Aurora';EN_DICT['Opale']='Opal';EN_DICT['Nébuleuse']='Nebula';EN_DICT['Soufre']='Sulfur';EN_DICT['Lune']='Moon';EN_DICT['Éclipse']='Eclipse';EN_DICT['Améthyste']='Amethyst';EN_DICT['Titan']='Titan';EN_DICT['Quasar']='Quasar';EN_DICT['Émeraude']='Emerald';EN_DICT['Solaire']='Solar';EN_DICT['Cosmos']='Cosmos';EN_DICT['Perle']='Pearl';EN_DICT['Planètes pour un focus de ']='Planets for a focus of ';EN_DICT[' : chaque durée a les siennes.']=': each duration has its own.';EN_DICT['moins d\'1 h']='under 1 h';EN_DICT['1 h à 2 h']='1 h to 2 h';EN_DICT['2 h à 3 h']='2 h to 3 h';EN_DICT['3 h à 5 h']='3 h to 5 h';EN_DICT['5 h et plus']='5 h and more';
+EN_DICT[' min gardées sur ta planète · +']=' min kept on your egg · +';EN_DICT['Moins d\'1 min : rien à garder.']='Under 1 min: nothing to keep.';EN_DICT["Choisis une graine"]="Pick an egg";EN_DICT["Chaque graine donne une planète qui grandit avec ton focus, puis rejoint ton système solaire. La Terra est toujours disponible."]="Each egg incubates while you focus, then hatches into an animal for your zoo. The plain egg is always available.";EN_DICT["Temps de focus pour la terminer"]="Focus time to hatch it";EN_DICT["Tirer de nouvelles graines"]="Draw new eggs";EN_DICT["Annuler"]="Cancel";EN_DICT["Ta planète en cours"]="Your current egg";EN_DICT["Changer de type de planète"]="Change egg";EN_DICT["Ajouter une graine à la file"]="Add an egg to the queue";EN_DICT["Planter une graine"]="Plant an egg";EN_DICT["Chaque focus terminé est ajouté à ta planète."]="Each finished focus is added to your egg.";EN_DICT["Les minutes complètes sont ajoutées à ta planète quand tu termines."]="Full minutes are added to your egg when you finish.";EN_DICT["Tirage de graines"]="Egg draw";EN_DICT["Concentre-toi pour gagner des poussières d'étoiles et tirer de nouvelles graines."]="Focus to earn stardust and draw new eggs.";EN_DICT["Système"]="Système";EN_DICT["Ton système solaire"]="Your zoo";EN_DICT["Termine ta première planète pour la voir tourner autour du soleil."]="Hatch your first egg to fill the zoo.";EN_DICT["Décorer le jardin"]="Decorate the zoo";EN_DICT["Terminer la déco"]="Finish decorating";EN_DICT["Mon système"]="My zoo";EN_DICT["Sol"]="Ground";EN_DICT["Boutique"]="Shop";EN_DICT["Catalogue"]="Bestiary";EN_DICT["Prairie"]="Meadow";EN_DICT["Désert"]="Desert";EN_DICT["Neige"]="Snow";EN_DICT["Nuit"]="Night";EN_DICT["Planète terminée !"]="An egg is hatching!";EN_DICT["Touche la planète pour accélérer."]="Tap the egg to speed up.";EN_DICT["Envoyer dans le système"]="Add to the zoo";EN_DICT["Nom de la planète"]="Animal name";EN_DICT["Détails de la planète"]="Animal details";EN_DICT["Planètes terminées"]="Hatched animals";EN_DICT["Fleurie le"]="Hatched on";EN_DICT["Venue de"]="Came from";EN_DICT["Temps de pousse"]="Incubation time";EN_DICT["Pas de journal pour cette planète."]="No log for this animal.";EN_DICT["Aucune planète"]="No egg";EN_DICT["Prochaine planète"]="Next egg";EN_DICT["Intact"]="Intact";EN_DICT["Fissuré"]="Cracked";EN_DICT["Planète mûre"]="About to hatch";EN_DICT["Terminée"]="Ready to hatch";EN_DICT["Minutes gardées pour la prochaine planète"]="Minutes kept for the next egg";EN_DICT["Une planète est terminée"]="An egg is ready to hatch";EN_DICT[" planètes sont terminées"]=" eggs are ready to hatch";EN_DICT["Voir la planète"]="Hatch";EN_DICT["Arrête la session pour les voir."]="Stop the session to hatch them.";EN_DICT["File :"]="Queue:";EN_DICT["Reste concentré, la planète grandit."]="Stay focused, your egg is warming up.";EN_DICT["Graines en stock : "]="Eggs in stock: ";EN_DICT[" nouvelle(s) planète(s)"]=" new egg(s)";EN_DICT[" min ajoutées à ta planète."]=" min added to your egg.";EN_DICT["Planètes pour un focus de "]="Eggs for a focus of ";EN_DICT[" : chaque durée a les siens."]=": each duration has its own.";EN_DICT["Planter une graine "]="Plant an egg ";EN_DICT[" : aucune graine, va au tirage"]=": no egg, go to the draw";EN_DICT["Pas d'œuf "]="No egg ";EN_DICT["Tente un tirage."]="Try a draw.";EN_DICT["Œuf simple"]="Plain egg";EN_DICT["Œuf des champs"]="Field egg";EN_DICT["Œuf de mare"]="Pond egg";EN_DICT["Œuf de sable"]="Sand egg";EN_DICT["Œuf de nid"]="Nest egg";EN_DICT["Œuf de forêt"]="Forest egg";EN_DICT["Œuf de glace"]="Ice egg";EN_DICT["Œuf de jungle"]="Jungle egg";EN_DICT["Œuf de brume"]="Mist egg";EN_DICT["Œuf de lagon"]="Lagoon egg";EN_DICT["Œuf de volcan"]="Volcano egg";EN_DICT["Œuf doré"]="Golden egg";EN_DICT["Œuf de lune"]="Moon egg";EN_DICT["Œuf de cristal"]="Crystal egg";EN_DICT["Œuf d'abysse"]="Abyss egg";EN_DICT["Œuf galactique"]="Galactic egg";EN_DICT["Œuf de phénix"]="Phoenix egg";EN_DICT["Œuf ancien"]="Ancient egg";EN_DICT["Œuf cosmique"]="Cosmic egg";EN_DICT["Œuf mythique"]="Mythic egg";EN_DICT["Œuf infini"]="Infinite egg";EN_DICT["Poussin"]="Chick";EN_DICT["Perroquet"]="Parrot";EN_DICT["Corbeau"]="Raven";EN_DICT["Flamant"]="Flamingo";EN_DICT["Phénix"]="Phoenix";EN_DICT["Chat roux"]="Ginger cat";EN_DICT["Chat noir"]="Black cat";EN_DICT["Siamois"]="Siamese";EN_DICT["Tigre"]="Tiger";EN_DICT["Chat galaxie"]="Galaxy cat";EN_DICT["Chien brun"]="Brown dog";EN_DICT["Dalmatien"]="Dalmatian";EN_DICT["Renard"]="Fox";EN_DICT["Loup"]="Wolf";EN_DICT["Loup de feu"]="Fire wolf";EN_DICT["Loup lunaire"]="Moon wolf";EN_DICT["Lapin blanc"]="White rabbit";EN_DICT["Lapin brun"]="Brown rabbit";EN_DICT["Lapin des neiges"]="Snow rabbit";EN_DICT["Lapin d'or"]="Golden rabbit";EN_DICT["Lapin lunaire"]="Moon rabbit";EN_DICT["Ours brun"]="Brown bear";EN_DICT["Panda"]="Panda";EN_DICT["Ours polaire"]="Polar bear";EN_DICT["Koala"]="Koala";EN_DICT["Ours étoilé"]="Star bear";EN_DICT["Grenouille"]="Frog";EN_DICT["Rainette"]="Tree frog";EN_DICT["Crapaud"]="Toad";EN_DICT["Grenouille dorée"]="Golden frog";EN_DICT["Grenouille cristal"]="Crystal frog";EN_DICT["Poisson rouge"]="Goldfish";EN_DICT["Poisson bleu"]="Blue fish";EN_DICT["Poisson-lune"]="Moonfish";EN_DICT["Koï"]="Koi";EN_DICT["Poisson étoilé"]="Star fish";EN_DICT["Pingouin"]="Penguin";EN_DICT["Hibou"]="Owl";EN_DICT["Chouette des neiges"]="Snowy owl";EN_DICT["Hibou nocturne"]="Night owl";EN_DICT["Manchot empereur"]="Emperor penguin";EN_DICT["Lézard"]="Lizard";EN_DICT["Dino bleu"]="Blue dino";EN_DICT["Drake rouge"]="Red drake";EN_DICT["Dragon d'or"]="Golden dragon";EN_DICT["Dragon de glace"]="Ice dragon";EN_DICT["Slime vert"]="Green slime";EN_DICT["Slime rose"]="Pink slime";EN_DICT["Slime bleu"]="Blue slime";EN_DICT["Slime magma"]="Magma slime";EN_DICT["Slime galaxie"]="Galaxy slime";EN_DICT["Tortue"]="Turtle";EN_DICT["Tortue de mer"]="Sea turtle";EN_DICT["Tortue dorée"]="Golden turtle";EN_DICT["Tortue cristal"]="Crystal turtle";EN_DICT["Apparence"]="Appearance";EN_DICT["Thème de l'appli"]="App theme";EN_DICT["Sombre"]="Dark";EN_DICT["Clair"]="Light";EN_DICT["Ciel du système"]="Zoo sky";EN_DICT["Ciel"]="Sky";EN_DICT["Jour"]="Day";EN_DICT["Auto"]="Auto";EN_DICT['Plein écran auto : oui']='Auto fullscreen: on';EN_DICT['Plein écran auto : non']='Auto fullscreen: off';
 EN_DICT['Passer la pause']='Skip break';EN_DICT['Passer la longue pause']='Skip long break';
-EN_DICT['Ta planète a grandi ! Ouvre Pousse pour choisir une autre graine.']='Your planet has grown! Open Hatchy to pick another seed.';
-EN_DICT['Choisis une graine']='Pick a seed';EN_DICT['Chaque graine pousse pendant ton focus, puis devient une plante pour ton jardin. La graine simple est toujours disponible.']='Each seed grows while you focus, then becomes a plant for your garden. The plain seed is always available.';EN_DICT['Temps de focus pour la faire pousser']='Focus time to grow it';EN_DICT['Tirer de nouvelles graines']='Draw new seeds';EN_DICT['Ta graine en cours']='Your current seed';EN_DICT['Changer de graine']='Change seed';EN_DICT['Ajouter une graine à la file']='Add a seed to the queue';EN_DICT['Planter une graine']='Plant a seed';EN_DICT['Chaque focus terminé est ajouté à ta graine.']='Each finished focus is added to your seed.';EN_DICT['Les minutes complètes sont ajoutées à ta graine quand tu termines.']='Full minutes are added to your seed when you finish.';EN_DICT['Tirage de graines']='Seed draw';EN_DICT["Concentre-toi pour gagner des poussières d'étoiles et tirer de nouvelles graines."]='Focus to earn stardust and draw new seeds.';EN_DICT['Jardin']='Garden';EN_DICT['Ton jardin']='Your garden';EN_DICT['Mon jardin']='My garden';EN_DICT['Plante ta première graine pour remplir le jardin.']='Plant your first seed to fill the garden.';EN_DICT['Décorer le jardin']='Decorate the garden';EN_DICT['Herbier']='Herbarium';EN_DICT['Ta plante pousse !']='Your plant is growing!';EN_DICT['Touche la plante pour accélérer.']='Tap the plant to speed up.';EN_DICT['Ajouter au jardin']='Add to the garden';EN_DICT['Nom de la plante']='Plant name';EN_DICT['Détails de la plante']='Plant details';EN_DICT['Plantes poussées']='Plants grown';EN_DICT['Fleurie le']='Bloomed on';EN_DICT['Venue de']='Grown from';EN_DICT['Temps de pousse']='Growing time';EN_DICT['Pas de journal pour cette plante.']='No log for this plant.';EN_DICT['Aucune graine']='No seed';EN_DICT['Prochaine graine']='Next seed';EN_DICT['Graine']='Seed';EN_DICT['Germination']='Sprouting';EN_DICT['Jeune pousse']='Seedling';EN_DICT['Prête à fleurir']='Ready to bloom';EN_DICT['Minutes gardées pour la prochaine graine']='Minutes kept for the next seed';EN_DICT['Une plante est prête à fleurir']='A plant is ready to bloom';EN_DICT[' plantes sont prêtes à fleurir']=' plants are ready to bloom';EN_DICT['Faire fleurir']='Make it bloom';EN_DICT['Arrête la session pour les faire fleurir.']='Stop the session to make them bloom.';EN_DICT['Reste concentré, ta graine pousse.']='Stay focused, your seed is growing.';EN_DICT['Graines en stock : ']='Seeds in stock: ';EN_DICT[' nouvelle(s) graine(s)']=' new seed(s)';EN_DICT[' min ajoutées à ta graine.']=' min added to your seed.';EN_DICT[' min gardées sur ta graine · +']=' min kept on your seed · +';EN_DICT['Graines pour un focus de ']='Seeds for a focus of ';EN_DICT['Ciel du jardin']='Garden sky';EN_DICT['Dernier focus terminé, plante prête.']='Last focus finished, plant ready.';
+EN_DICT['Ta planète a grandi ! Ouvre Orbite pour choisir une autre graine.']='Your planet has grown! Open Hatchy to pick another seed.';
+EN_DICT['Choisis une graine']='Pick a seed';EN_DICT['Chaque graine donne une planète qui grandit avec ton focus, puis rejoint ton système solaire. La Terra est toujours disponible.']='Each seed grows while you focus, then becomes a plant for your garden. The plain seed is always available.';EN_DICT['Temps de focus pour la terminer']='Focus time to grow it';EN_DICT['Tirer de nouvelles graines']='Draw new seeds';EN_DICT['Ta planète en cours']='Your current seed';EN_DICT['Changer de type de planète']='Change seed';EN_DICT['Ajouter une graine à la file']='Add a seed to the queue';EN_DICT['Planter une graine']='Plant a seed';EN_DICT['Chaque focus terminé est ajouté à ta planète.']='Each finished focus is added to your seed.';EN_DICT['Les minutes complètes sont ajoutées à ta planète quand tu termines.']='Full minutes are added to your seed when you finish.';EN_DICT['Tirage de graines']='Seed draw';EN_DICT["Concentre-toi pour gagner des poussières d'étoiles et tirer de nouvelles graines."]='Focus to earn stardust and draw new seeds.';EN_DICT['Système']='Garden';EN_DICT['Ton système solaire']='Your garden';EN_DICT['Mon système']='My garden';EN_DICT['Termine ta première planète pour la voir tourner autour du soleil.']='Plant your first seed to fill the garden.';EN_DICT['Décorer le jardin']='Decorate the garden';EN_DICT['Catalogue']='Herbarium';EN_DICT['Planète terminée !']='Your plant is growing!';EN_DICT['Touche la planète pour accélérer.']='Tap the plant to speed up.';EN_DICT['Envoyer dans le système']='Add to the garden';EN_DICT['Nom de la planète']='Plant name';EN_DICT['Détails de la planète']='Plant details';EN_DICT['Planètes terminées']='Plants grown';EN_DICT['Fleurie le']='Bloomed on';EN_DICT['Venue de']='Grown from';EN_DICT['Temps de pousse']='Growing time';EN_DICT['Pas de journal pour cette planète.']='No log for this plant.';EN_DICT['Aucune planète']='No seed';EN_DICT['Prochaine planète']='Next seed';EN_DICT['Graine']='Seed';EN_DICT['Germination']='Sprouting';EN_DICT['Planète mûre']='Seedling';EN_DICT['Terminée']='Ready to bloom';EN_DICT['Minutes gardées pour la prochaine planète']='Minutes kept for the next seed';EN_DICT['Une planète est terminée']='A plant is ready to bloom';EN_DICT[' planètes sont terminées']=' plants are ready to bloom';EN_DICT['Voir la planète']='Make it bloom';EN_DICT['Arrête la session pour les voir.']='Stop the session to make them bloom.';EN_DICT['Reste concentré, la planète grandit.']='Stay focused, your seed is growing.';EN_DICT['Graines en stock : ']='Seeds in stock: ';EN_DICT[' nouvelle(s) planète(s)']=' new seed(s)';EN_DICT[' min ajoutées à ta planète.']=' min added to your seed.';EN_DICT[' min gardées sur ta planète · +']=' min kept on your seed · +';EN_DICT['Planètes pour un focus de ']='Seeds for a focus of ';EN_DICT['Ciel du système']='Garden sky';EN_DICT['Dernier focus terminé, planète prête.']='Last focus finished, plant ready.';
+EN_DICT['Chaque graine donne une planète qui grandit avec ton focus, puis rejoint ton système solaire. La Terra est toujours disponible.']='Each seed you use grows into a planet as you focus, then joins your solar system. Terra is always available.';EN_DICT['Temps de focus pour la terminer']='Focus time to finish it';EN_DICT['Ta planète en cours']='Your current planet';EN_DICT['Changer de type de planète']='Change planet type';EN_DICT['Chaque focus terminé est ajouté à ta planète.']='Each finished focus is added to your planet.';EN_DICT['Les minutes complètes sont ajoutées à ta planète quand tu termines.']='Full minutes are added to your planet when you finish.';EN_DICT[' min gardées sur ta planète · +']=' min kept on your planet · +';EN_DICT[' min ajoutées à ta planète.']=' min added to your planet.';EN_DICT['Système']='System';EN_DICT['Ton système solaire']='Your solar system';EN_DICT['Mon système']='My system';EN_DICT['Termine ta première planète pour la voir tourner autour du soleil.']='Finish your first planet to see it orbit the sun.';EN_DICT['Catalogue']='Catalog';EN_DICT['Planète terminée !']='Planet finished!';EN_DICT['Touche la planète pour accélérer.']='Tap the planet to speed up.';EN_DICT['Envoyer dans le système']='Send to the solar system';EN_DICT['Nom de la planète']='Planet name';EN_DICT['Détails de la planète']='Planet details';EN_DICT['Planètes terminées']='Finished planets';EN_DICT['Terminée le']='Finished on';EN_DICT['Temps total']='Total time';EN_DICT['Pas de journal pour cette planète.']='No log for this planet.';EN_DICT['Aucune planète']='No planet';EN_DICT['Prochaine planète']='Next planet';EN_DICT['Embryon']='Embryo';EN_DICT['Jeune planète']='Young planet';EN_DICT['Planète mûre']='Mature planet';EN_DICT['Terminée']='Finished';EN_DICT['Minutes gardées pour la prochaine planète']='Minutes kept for the next planet';EN_DICT['Une planète est terminée']='A planet is finished';EN_DICT[' planètes sont terminées']=' planets are finished';EN_DICT['Voir la planète']='See the planet';EN_DICT['Arrête la session pour les voir.']='Stop the session to see them.';EN_DICT['Reste concentré, la planète grandit.']='Stay focused, the planet is growing.';EN_DICT['Planètes pour un focus de ']='Planets for a focus of ';EN_DICT[' nouvelle(s) planète(s)']=' new planet(s)';EN_DICT['Dernier focus terminé, planète prête.']='Last focus finished, planet ready.';EN_DICT['Ciel du système']='System sky';EN_DICT['Nouvelle planète !']='New planet!';EN_DICT['Une graine donne une planète : tu la perds en la plantant, les doublons servent à en faire pousser plusieurs.']='A seed gives one planet: you lose it when planting, and duplicates let you grow several.';EN_DICT["La Terra n'est pas dans le tirage et reste illimitée."]='Terra is not in the draw and stays unlimited.';EN_DICT['Planètes ']='Planets ';
 EN_DICT['LÉGENDAIRE']='LEGENDARY';EN_DICT['ÉPIQUE']='EPIC';EN_DICT['COMMUN']='COMMON';
 var EN_KEYS=Object.keys(EN_DICT).sort(function(a,b){return b.length-a.length});
 var EN_RE=new RegExp(EN_KEYS.map(function(k){var e=k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return (/^[A-Za-zÀ-ÿ]/.test(k)?'(?<![A-Za-zÀ-ÿ])':'')+e}).join('|'),'g');
@@ -1121,10 +1110,10 @@ function applyLang(l){
   lang=(l==='en')?'en':'fr';LOC=lang==='en'?'en-GB':'fr-FR';
   document.documentElement.lang=lang;
   trTree(document.body);
-  try{document.title='Pousse'}catch(e){}
+  try{document.title='Orbite'}catch(e){}
 }
 function normLog(l){return Array.isArray(l)?l.filter(function(x){return x&&typeof x.t==='number'&&typeof x.m==='number'}).slice(-400).map(function(x){return {t:x.t,m:x.m,g:String(x.g||'').slice(0,30)}}):[]}
-function defaults(){return {v:3,subjects:defaultSubjects(),coins:0,sfx:true,unlocked:['simple'],seeds:{},queue:[],ready:[],zoo:[],decor:[],stock:{},theme:'prairie',themes:['prairie'],seen:[],pity:{e:0,l:0},dur:25,mode:'timer',pomo:{work:25,brk:5,long:15,every:4},goalPref:120,lastTag:'',current:null,sessions:[],carry:0,lang:(/^en/i.test(navigator.language||'')?'en':'fr'),accent:'cyan',appTheme:'dark',sky:'day',afs:!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700),updatedAt:0}}
+function defaults(){return {v:4,subjects:defaultSubjects(),coins:0,sfx:true,unlocked:['terra'],seeds:{},queue:[],ready:[],zoo:[],decor:[],stock:{},theme:'prairie',themes:['prairie'],seen:[],pity:{e:0,l:0},dur:25,mode:'timer',pomo:{work:25,brk:5,long:15,every:4},goalPref:120,lastTag:'',current:null,sessions:[],carry:0,lang:(/^en/i.test(navigator.language||'')?'en':'fr'),accent:'cyan',appTheme:'dark',sky:'day',afs:!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700),updatedAt:0}}
 function normalize(o){
   var s=defaults();if(!o||typeof o!=='object')return s;
   if(typeof o.dur==='number')s.dur=clamp(Math.round(o.dur),1,600);
@@ -1141,13 +1130,13 @@ function normalize(o){
   if(o.appTheme==='light'||o.appTheme==='dark')s.appTheme=o.appTheme;
   if(['day','night','auto'].indexOf(o.sky)>=0)s.sky=o.sky;
   if(typeof o.accent==='string'&&ACCENTS[o.accent])s.accent=o.accent;
-  var old=!(o.v>=3);
+  var old=!(o.v>=4);
   function okType(t){return typeof t==='string'&&TYPES.some(function(T){return T.id===t})}
   if(!old&&o.current&&typeof o.current==='object'&&okType(o.current.type)){
     s.current={type:o.current.type,seed:o.current.seed|0||1,minutes:Math.max(0,+o.current.minutes||0),goal:Math.max(10,+o.current.goal||120),log:normLog(o.current.log)};
   }
   if(!old){
-    if(Array.isArray(o.zoo))s.zoo=o.zoo.filter(function(a){return a&&typeof a.id==='string'&&ANI.some(function(x){return x.id===a.a})}).map(function(a){return {id:a.id,name:String(a.name||'Pixel').slice(0,20),a:a.a,e:okType(a.e)?a.e:'simple',seed:a.seed|0||1,goal:+a.goal||60,minutes:+a.minutes||0,doneAt:+a.doneAt||0,log:normLog(a.log),fx:(typeof a.fx==='number'?clamp(a.fx,0,1):undefined),fy:(typeof a.fy==='number'?clamp(a.fy,0,1):undefined)}});
+    if(Array.isArray(o.zoo))s.zoo=o.zoo.filter(function(a){return a&&typeof a.id==='string'&&ANI.some(function(x){return x.id===a.a})}).map(function(a){return {id:a.id,name:String(a.name||'Pixel').slice(0,20),a:a.a,e:okType(a.e)?a.e:'terra',seed:a.seed|0||1,goal:+a.goal||60,minutes:+a.minutes||0,doneAt:+a.doneAt||0,log:normLog(a.log),fx:(typeof a.fx==='number'?clamp(a.fx,0,1):undefined),fy:(typeof a.fy==='number'?clamp(a.fy,0,1):undefined)}});
     if(Array.isArray(o.queue))s.queue=o.queue.filter(function(q){return q&&okType(q.type)}).slice(0,4).map(function(q){return {type:q.type,seed:q.seed|0||1,goal:Math.max(10,+q.goal||60)}});
     if(Array.isArray(o.ready))s.ready=o.ready.filter(function(q){return q&&okType(q.type)}).map(function(q){return {id:String(q.id||uid()),type:q.type,seed:q.seed|0||1,goal:Math.max(10,+q.goal||60),minutes:+q.minutes||0,log:normLog(q.log),doneAt:+q.doneAt||0}});
     if(Array.isArray(o.decor))s.decor=o.decor.filter(function(d){return d&&DECBY[d.k]&&typeof d.fx==='number'&&typeof d.fy==='number'}).slice(0,200).map(function(d){return {k:d.k,fx:clamp(d.fx,0,1),fy:clamp(d.fy,0,1)}});
@@ -1161,12 +1150,12 @@ function normalize(o){
   var sum=0;s.sessions.forEach(function(x){sum+=x.m});
   s.coins=(typeof o.coins==='number'&&o.coins>=0)?Math.round(o.coins):sum;
   s.sfx=o.sfx!==false;
-  var un=['simple'];
+  var un=['terra'];
   function addU(id){if(typeof id==='string'&&TYPES.some(function(T){return T.id===id})&&un.indexOf(id)<0)un.push(id)}
   var sd={};
   if(old){}
-  else if(o.seeds&&typeof o.seeds==='object'){TYPES.forEach(function(T){var n=Math.round(+o.seeds[T.id]);if(n>0&&T.id!=='simple')sd[T.id]=Math.min(n,999)})}
-  else if(Array.isArray(o.unlocked)){o.unlocked.forEach(function(id){if(id!=='simple'&&TYPES.some(function(T){return T.id===id}))sd[id]=1})}
+  else if(o.seeds&&typeof o.seeds==='object'){TYPES.forEach(function(T){var n=Math.round(+o.seeds[T.id]);if(n>0&&T.id!=='terra')sd[T.id]=Math.min(n,999)})}
+  else if(Array.isArray(o.unlocked)){o.unlocked.forEach(function(id){if(id!=='terra'&&TYPES.some(function(T){return T.id===id}))sd[id]=1})}
   s.seeds=sd;
   if(!old&&Array.isArray(o.unlocked))o.unlocked.forEach(addU);
   Object.keys(sd).forEach(addU);
@@ -1316,7 +1305,7 @@ function renderSettings(){
     b.addEventListener('click',function(){state.accent=id;save();applyAccent(id);renderSettings();if(view==='sys')drawZoo()});
     sw.appendChild(b);
   });
-  $('ver').textContent='Pousse v'+APP_VERSION;$('verS').textContent='Pousse v'+APP_VERSION;
+  $('ver').textContent='Orbite v'+APP_VERSION;$('verS').textContent='Orbite v'+APP_VERSION;
 }
 
 /* ---------- Utilitaires de date et de format ---------- */
@@ -1354,7 +1343,7 @@ function liveUpdate(){
   var left=Math.max(0,Math.ceil(c.goal*(st<2?[0.2,0.5][st]:1)-lm));
   $('pLeft').textContent=st<2?'Prochain stade dans '+fmtMin(left):'Encore '+fmtMin(left);
 }
-var STAGE_NAMES=['Graine','Germination','Jeune pousse','Prête à fleurir'];
+var STAGE_NAMES=['Embryon','Jeune planète','Planète mûre','Terminée'];
 function todayMin(){var k=dayKey(Date.now()),t=0;state.sessions.forEach(function(s){if(dayKey(s.t)===k)t+=s.m});return t}
 
 /* ---------- Vues ---------- */
@@ -1390,7 +1379,7 @@ function dAniDraw(){
   var cv=$('dAni');if(!cv)return;
   if(!$('drawer').classList.contains('open')&&!(window.matchMedia&&matchMedia('(min-width:1000px) and (pointer:fine)').matches))return;
   var t=Date.now(),pop=logoPop&&t<logoPop;
-  drawPot(cv,{c:['#f4a0c0','#ffd0e0','#c0607a','#ff8ac8']},3,pop?Math.floor(t/60):Math.floor(t/220));
+  drawPot(cv,TYPES[0],3,Math.floor(t/(pop?60:170)),3);
 }
 $('dAni').addEventListener('click',function(){logoPop=Date.now()+700;sfx('tap')});
 (function(){var q=5,sh=[];for(var i=0;i<70;i++){q=(q*16807)%2147483647;var x=q%1000/10;q=(q*16807)%2147483647;var y=q%1000/10;sh.push(x.toFixed(1)+'vw '+y.toFixed(1)+'vh 0 0 rgba(205,212,222,'+(i%4?0.28:0.75)+')')}$('bgStars').style.boxShadow=sh.join(',')})();
@@ -1417,7 +1406,7 @@ function renderGacha(){
   $('gPity').textContent='Épique ou mieux garanti dans '+Math.max(1,10-state.pity.e)+' tirage(s) · Légendaire dans '+Math.max(1,40-state.pity.l);
   var pool=TYPES.filter(function(T){return T.rar>=0}).sort(function(a,b){return b.rar-a.rar});
   var got=pool.filter(function(T){return state.unlocked.indexOf(T.id)>=0}).length;
-  $('gCount').textContent='Graines '+got+'/'+pool.length;
+  $('gCount').textContent='Planètes '+got+'/'+pool.length;
   renderDex();
   var c=$('gColl');c.textContent='';
   pool.forEach(function(T){
@@ -1427,7 +1416,7 @@ function renderGacha(){
   });
 }
 function renderDex(){
-  var seen=state.seen.length;$('dexLbl').textContent='Herbier '+seen+'/'+ANI.length;
+  var seen=state.seen.length;$('dexLbl').textContent='Catalogue '+seen+'/'+ANI.length;
   var d=$('dex');d.textContent='';
   ANI.slice().sort(function(a,b){return b.rar-a.rar}).forEach(function(A){
     var have=state.seen.indexOf(A.id)>=0,n=state.zoo.filter(function(x){return x.a===A.id}).length;
@@ -1474,7 +1463,7 @@ function showResults(res,best){
       g.appendChild(h('div',{'class':'cell',style:'--rc:'+RC[r.T.rar],title:r.T.name},[cv,h('span',{text:r.T.name}),r.isNew?h('span',{'class':'new',text:'NEW'}):null]));
     });
     var news=res.filter(function(r){return r.isNew}).length;
-    gOpen([h('h2',{text:'Résultat du tirage'}),g,h('p',{'class':'sub',text:'Meilleure rareté : '+RN[best]+(news?(' · '+news+' nouvelle(s) graine(s)'):'')})]);
+    gOpen([h('h2',{text:'Résultat du tirage'}),g,h('p',{'class':'sub',text:'Meilleure rareté : '+RN[best]+(news?(' · '+news+' nouvelle(s) planète(s)'):'')})]);
   }
 }
 $('gPull1').addEventListener('click',function(){doPull(1)});
@@ -1488,7 +1477,7 @@ $('gProb').addEventListener('click',function(){
   });
   gOpen([h('h2',{text:'Probabilités'}),t,
     h('p',{'class':'sub',text:'Un tirage coûte '+GCOST+' poussières d\'étoiles (×10 pour '+G10+'). Une graine donne une planète : tu la perds en la plantant, les doublons servent à en faire pousser plusieurs.'}),
-    h('p',{'class':'sub',text:'Garanties : au moins un Épique tous les 10 tirages, un Légendaire tous les 40 au plus. La graine simple n\'est pas dans le tirage et reste illimitée.'})]);
+    h('p',{'class':'sub',text:'Garanties : au moins un Épique tous les 10 tirages, un Légendaire tous les 40 au plus. La Terra n\'est pas dans le tirage et reste illimitée.'})]);
 });
 
 /* ---------- Focus ---------- */
@@ -1506,7 +1495,7 @@ var GOALS=[[30,'30 min'],[60,'1 h'],[120,'2 h'],[180,'3 h'],[300,'5 h']];
 function runState(){return !run?'idle':(run.wait?'wait':(run.rem!=null?'paused':'running'))}
 
 function plantEgg(T){
-  var base=T.id==='simple',n=base?1:(state.seeds[T.id]||0);
+  var base=T.id==='terra',n=base?1:(state.seeds[T.id]||0);
   if(n<1){toast('Pas de graine '+(state.unlocked.indexOf(T.id)>=0?T.name:'de ce type')+'. Tente un tirage.');setView('gacha');return}
   if(!base)state.seeds[T.id]=n-1;
   var seed=1+Math.floor(Math.random()*9000);
@@ -1525,13 +1514,13 @@ function renderPicker(){
   $('pickCancel').hidden=!pickMode;
   var tp=$('types');tp.textContent='';
   var tr=tierOf(state.goalPref);
-  var order=TYPES.filter(function(T){return T.id!=='simple'&&T.tier===tr}).sort(function(x,y){return y.rar-x.rar});
+  var order=TYPES.filter(function(T){return T.id!=='terra'&&T.tier===tr}).sort(function(x,y){return y.rar-x.rar});
   var own=order.filter(function(T){return (state.seeds[T.id]||0)>0}),oth=order.filter(function(T){return !(state.seeds[T.id]>0)});
-  order=[typeById('simple')].concat(own,oth);
+  order=[typeById('terra')].concat(own,oth);
   var oh=$('tierHint');if(oh)oh.remove();
-  tp.parentNode.insertBefore(h('p',{'class':'sub',id:'tierHint',text:'Graines pour un focus de '+TIERN[tr]+' : chaque durée a les siens.'}),tp);
+  tp.parentNode.insertBefore(h('p',{'class':'sub',id:'tierHint',text:'Planètes pour un focus de '+TIERN[tr]+' : chaque durée a les siens.'}),tp);
   order.forEach(function(T){
-    var base=T.id==='simple',n=base?1:(state.seeds[T.id]||0),have=state.unlocked.indexOf(T.id)>=0;
+    var base=T.id==='terra',n=base?1:(state.seeds[T.id]||0),have=state.unlocked.indexOf(T.id)>=0;
     var cv=h('canvas',{width:'96',height:'96','aria-hidden':'true'});
     drawSeed(cv,T);
     var kids=[cv,h('span',{text:have?T.name:'???'}),h('span',{'class':'rar',text:base?'BASE':RN[T.rar].toUpperCase()})];
@@ -1548,17 +1537,17 @@ function renderReady(){
   var n=state.ready.length,P=$('rdyP'),A=$('rdyA'),Q=$('qRow');
   [P,A].forEach(function(box,i){
     box.textContent='';box.hidden=!n;if(!n)return;
-    var row=h('div',{'class':'rrow'});state.ready.slice(0,8).forEach(function(e){var cv=h('canvas',{width:'36',height:'44','aria-hidden':'true'});drawPot(cv,typeById(e.type),3,0);row.appendChild(cv)});
-    box.appendChild(row);box.appendChild(h('span',{text:n>1?n+' plantes sont prêtes à fleurir':'Une plante est prête à fleurir'}));
-    if(!run){var b=h('button',{'class':'btn sm',text:'Faire fleurir'});b.addEventListener('click',hatchNext);box.appendChild(b)}
-    else box.appendChild(h('small',{'class':'sub',text:'Arrête la session pour les faire fleurir.'}));
+    var row=h('div',{'class':'rrow'});state.ready.slice(0,8).forEach(function(e){var cv=h('canvas',{width:'40',height:'40','aria-hidden':'true'});drawPot(cv,typeById(e.type),3,0);row.appendChild(cv)});
+    box.appendChild(row);box.appendChild(h('span',{text:n>1?n+' planètes sont terminées':'Une planète est terminée'}));
+    if(!run){var b=h('button',{'class':'btn sm',text:'Voir la planète'});b.addEventListener('click',hatchNext);box.appendChild(b)}
+    else box.appendChild(h('small',{'class':'sub',text:'Arrête la session pour les voir.'}));
   });
   Q.textContent='';Q.hidden=!state.queue.length;
   if(state.queue.length){
     Q.appendChild(h('span',{text:'File :'}));
     state.queue.forEach(function(q,i){
-      var cv=h('canvas',{width:'27',height:'33',title:'Retirer de la file'});drawSeed(cv,typeById(q.type));
-      cv.addEventListener('click',function(){var x=state.queue.splice(i,1)[0];if(x&&x.type!=='simple')state.seeds[x.type]=(state.seeds[x.type]||0)+1;save();renderFocus()});
+      var cv=h('canvas',{width:'30',height:'30',title:'Retirer de la file'});drawSeed(cv,typeById(q.type));
+      cv.addEventListener('click',function(){var x=state.queue.splice(i,1)[0];if(x&&x.type!=='terra')state.seeds[x.type]=(state.seeds[x.type]||0)+1;save();renderFocus()});
       Q.appendChild(cv);
     });
   }
@@ -1569,21 +1558,21 @@ function updateClock(ms){
   var s=Math.max(0,up?Math.floor(ms/1000):Math.ceil(ms/1000));
   var t=pad(Math.floor(s/60))+':'+pad(s%60);
   $('clock').textContent=t;
-  document.title=(runState()==='idle'?'Pousse':t+' · Pousse');
+  document.title=(runState()==='idle'?'Orbite':t+' · Orbite');
   mediaTick(t);
 }
 function renderFocus(){
   var cur=state.current,act=showAct();
   $('picker').hidden=act;$('active').hidden=!act;
-  if(!act){setOpen=false;renderPicker();updateClock(idleMs());document.title='Pousse';updImm();return}
+  if(!act){setOpen=false;renderPicker();updateClock(idleMs());document.title='Orbite';updImm();return}
   updImm();
   var T=cur?typeById(cur.type):TYPES[0],lm=liveMin(),st=cur?stageOf({minutes:lm,goal:cur.goal}):0;lastStage=st;
-  $('pType').textContent=cur?T.name:'Aucune graine';$('pStage').textContent=cur?STAGE_NAMES[st]:'Prochaine graine';
+  $('pType').textContent=cur?T.name:'Aucune planète';$('pStage').textContent=cur?STAGE_NAMES[st]:'Prochaine planète';
   var pct=cur?clamp(lm/cur.goal,0,1):0;
   $('barFill').style.width=(pct*100)+'%';
   $('pMin').textContent=cur?fmtMin(Math.floor(lm))+' sur '+fmtMin(cur.goal):'';
   var left=cur?Math.max(0,Math.ceil(cur.goal*(st<2?[0.2,0.5][st]:1)-lm)):0;
-  $('pLeft').textContent=cur?(st<2?'Prochain stade dans '+fmtMin(left):'Encore '+fmtMin(left)):'Minutes gardées pour la prochaine graine';
+  $('pLeft').textContent=cur?(st<2?'Prochain stade dans '+fmtMin(left):'Encore '+fmtMin(left)):'Minutes gardées pour la prochaine planète';
   $('changeType').hidden=!(cur&&cur.minutes===0&&runState()==='idle');
   $('addQueue').hidden=state.queue.length>=4;$('addQueue').textContent=cur?'Ajouter une graine à la file':'Planter une graine';
   renderReady();
@@ -1611,7 +1600,7 @@ function renderFocus(){
     $('skipBrk').hidden=!onBrk;$('skipBrk').textContent=run.phase==='long'?'Passer la longue pause':'Passer la pause';
     $('finish').hidden=rm==='timer';
     $('finish').textContent=rm==='stopwatch'?'Terminer et compter':'Arrêter le pomodoro';
-    var note=run.tag?('En cours : '+run.tag):'Reste concentré, ta graine pousse.';
+    var note=run.tag?('En cours : '+run.tag):'Reste concentré, la planète grandit.';
     if(rm==='pomo')note=(run.phase==='work'?'Focus n°'+(run.cycle+1)+(run.tag?' · '+run.tag:''):run.phase==='long'?'Longue pause, souffle un peu.':'Pause, souffle un peu.')+' · '+run.cycle+' focus terminé'+(run.cycle>1?'s':'');
     if(rm==='stopwatch')note=(run.tag?run.tag+' · ':'')+'Les minutes complètes sont comptées à la fin (1 min minimum).';
     if(rs==='wait')note=run.phase==='work'?'Pause terminée. Lance le focus quand tu es prêt.':'Focus terminé ! Souffle, puis lance la pause quand tu veux. '+run.cycle+' focus terminé'+(run.cycle>1?'s':'')+'.';
@@ -1628,10 +1617,17 @@ function renderFocus(){
   syncAudio();
   paintPlanet();
 }
+var warmKey='',warmTok=0;
+function warmFrames(){
+  var cur=state.current;if(!cur||reduce)return;
+  var st=liveStage(),k=cur.type+'|'+st+'|'+cur.seed;if(k===warmKey)return;warmKey=k;
+  var tok=++warmTok,i=0,T=typeById(cur.type),S=$('planet').width;
+  (function nx(){if(tok!==warmTok||i>=NSTEP)return;sprite(T,st,cur.seed,i++,S);setTimeout(nx,30)})();
+}
 function paintPlanet(){
   var cv=$('planet'),cur=state.current;
-  if(!cur){var c2=cv.getContext('2d');c2.clearRect(0,0,cv.width,cv.height);c2.globalAlpha=0.22;drawPot(cv,TYPES[0],0,0);c2.globalAlpha=1;return}
-  drawPot(cv,typeById(cur.type),liveStage(),focusStep);
+  if(!cur){var c2=cv.getContext('2d');c2.clearRect(0,0,cv.width,cv.height);c2.globalAlpha=0.22;drawPot(cv,TYPES[0],3,0);c2.globalAlpha=1;return}
+  drawPot(cv,typeById(cur.type),liveStage(),focusStep,cur.seed);warmFrames();
 }
 $('durMinus').addEventListener('click',function(){state.dur=clamp(state.dur-5,1,600);save();renderFocus()});
 $('durPlus').addEventListener('click',function(){state.dur=clamp(state.dur+5,1,600);save();renderFocus()});
@@ -1646,7 +1642,7 @@ numField('pWork',function(){return state.pomo.work},function(v){state.pomo.work=
 numField('pBrk',function(){return state.pomo.brk},function(v){state.pomo.brk=v},1,60);
 numField('pLong',function(){return state.pomo.long},function(v){state.pomo.long=v},1,120);
 numField('pEvery',function(){return state.pomo.every},function(v){state.pomo.every=v},2,10);
-$('changeType').addEventListener('click',function(){if(state.current&&state.current.minutes===0&&runState()==='idle'){if(state.current.type!=='simple')state.seeds[state.current.type]=(state.seeds[state.current.type]||0)+1;state.current=null;var q=state.queue.shift();if(q)state.current={type:q.type,seed:q.seed,minutes:0,goal:q.goal,log:[]};save();renderFocus()}});
+$('changeType').addEventListener('click',function(){if(state.current&&state.current.minutes===0&&runState()==='idle'){if(state.current.type!=='terra')state.seeds[state.current.type]=(state.seeds[state.current.type]||0)+1;state.current=null;var q=state.queue.shift();if(q)state.current={type:q.type,seed:q.seed,minutes:0,goal:q.goal,log:[]};save();renderFocus()}});
 $('goalIn').addEventListener('change',function(){
   var v=parseInt($('goalIn').value,10);if(isNaN(v))v=state.goalPref;
   state.goalPref=clamp(v,10,6000);save();renderPicker();
@@ -1828,10 +1824,10 @@ function liveNote(){
     var key='',title='',body='';
     if(run){
       var rs=runState(),md=run.mode||'timer',tg=run.tag?' · '+run.tag:'';
-      if(rs==='wait'){title=run.phase==='work'?'Pause terminée':'Focus terminé';body='Ouvre Pousse pour lancer la suite'+tg}
-      else if(rs==='paused'){title='Pousse · en pause';body='Reprends quand tu es prêt'+tg}
-      else if(md==='stopwatch'){title='Pousse · chrono en cours';body='Lancé à '+hhmm(run.startAt||Date.now())+tg}
-      else{title='Pousse · '+(md==='pomo'&&run.phase!=='work'?'pause':'focus')+' en cours';body='Fin à '+hhmm(run.endAt)+tg}
+      if(rs==='wait'){title=run.phase==='work'?'Pause terminée':'Focus terminé';body='Ouvre Orbite pour lancer la suite'+tg}
+      else if(rs==='paused'){title='Orbite · en pause';body='Reprends quand tu es prêt'+tg}
+      else if(md==='stopwatch'){title='Orbite · chrono en cours';body='Lancé à '+hhmm(run.startAt||Date.now())+tg}
+      else{title='Orbite · '+(md==='pomo'&&run.phase!=='work'?'pause':'focus')+' en cours';body='Fin à '+hhmm(run.endAt)+tg}
       key=title+'|'+body;
     }
     if(key===lnKey)return;lnKey=key;
@@ -1848,7 +1844,7 @@ function mediaTick(t){
     var rs=runState(),md=run.mode||'timer',title;
     if(rs==='wait')title=run.phase==='work'?'Pause terminée · lance le focus':'Focus terminé · lance la pause';
     else title=md==='stopwatch'?t+' écoulées':t+' restantes';
-    var tag='Pousse'+(run.tag?' · '+run.tag:'');
+    var tag='Orbite'+(run.tag?' · '+run.tag:'');
     var album=md==='pomo'?(run.phase==='work'?'Focus n°'+(run.cycle+1):run.phase==='long'?'Longue pause':'Pause'):(md==='timer'?'Minuteur':'Chrono');
     var key=title+'|'+album+'|'+rs;
     if(key===lastMS)return;lastMS=key;
@@ -1922,7 +1918,7 @@ function stopAndKeep(){
     m=Math.floor(el+1e-6)-(r.cr||0);
   }
   run=null;saveRun();dropWake();
-  if(m>=1){var ge=credit(m,r.tag);beep();toast(m+' min gardées sur ta graine · +'+ge+' poussières d\'étoiles');renderAll();checkComplete()}
+  if(m>=1){var ge=credit(m,r.tag);beep();toast(m+' min gardées sur ta planète · +'+ge+' poussières d\'étoiles');renderAll();checkComplete()}
   else{if(!state.ready.length)toast('Moins d\'1 min : rien à garder.');renderFocus()}
   hatchNext();
 }
@@ -1948,7 +1944,7 @@ function credit(m,tag,ts){
 function notify(msg){
   ring();try{if(navigator.vibrate)navigator.vibrate([300,150,300,150,300])}catch(e){}
   try{if(window.Notification&&Notification.permission==='granted'){var o={body:tr(msg||'Temps écoulé !'),tag:'orbite-end',renotify:true,icon:'icon.png',vibrate:[300,150,300]};
-    if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification('Pousse',o)}).catch(function(){try{new Notification('Pousse',o)}catch(e){}});else new Notification('Pousse',o)}}catch(e){}
+    if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification('Orbite',o)}).catch(function(){try{new Notification('Orbite',o)}catch(e){}});else new Notification('Orbite',o)}}catch(e){}
 }
 var toastTimer=null;
 function toast(msg){
@@ -1971,10 +1967,10 @@ function phaseEnd(){
     saveRun();if(!run)dropWake();
   }
   if(late>8000){
-    toast(md==='timer'?('Ton minuteur s\'est terminé pendant ton absence : '+got+' min ajoutées à ta graine.'):(got?('Pendant ton absence, '+got+' min de focus ont été comptées.'):'Ton pomodoro a continué pendant ton absence.'));
+    toast(md==='timer'?('Ton minuteur s\'est terminé pendant ton absence : '+got+' min ajoutées à ta planète.'):(got?('Pendant ton absence, '+got+' min de focus ont été comptées.'):'Ton pomodoro a continué pendant ton absence.'));
     try{if(navigator.vibrate)navigator.vibrate(150)}catch(e){}
   }else{
-    var msg=md==='timer'?'Temps écoulé !':(run?(run.phase==='work'?'Pause terminée. Lance le focus quand tu veux.':'Focus terminé. Lance ta pause quand tu veux.'):'Dernier focus terminé, plante prête.');
+    var msg=md==='timer'?'Temps écoulé !':(run?(run.phase==='work'?'Pause terminée. Lance le focus quand tu veux.':'Focus terminé. Lance ta pause quand tu veux.'):'Dernier focus terminé, planète prête.');
     notify(msg);toast(earned?('+'+earned+' poussières d\'étoiles · '+msg):msg);
   }
   renderAll();checkComplete();if(!run)hatchNext();
@@ -2025,17 +2021,17 @@ function completeEgg(){
   var over=Math.max(0,c.minutes-c.goal);
   state.ready.push({id:uid(),type:c.type,seed:c.seed,goal:c.goal,minutes:c.goal,log:c.log||[],doneAt:Date.now()});
   var nx=state.queue.shift();
-  if(!nx&&run)nx={type:'simple',seed:1+Math.floor(Math.random()*9000),goal:state.goalPref};
+  if(!nx&&run)nx={type:'terra',seed:1+Math.floor(Math.random()*9000),goal:state.goalPref};
   state.current=nx?{type:nx.type,seed:nx.seed,minutes:over,goal:nx.goal,log:[]}:null;
   if(!nx)state.carry=(state.carry||0)+over;
   return true;
 }
 function announceReady(){
-  var n=state.ready.length,msg=n>1?n+' plantes sont prêtes à fleurir !':'Une plante est prête à fleurir !';
+  var n=state.ready.length,msg=n>1?n+' planètes sont terminées !':'Une planète est terminée !';
   sfx('egg');toast(msg);
   try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
   if(document.hidden){
-    try{if(window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification('Pousse',{body:tr(msg+' Arrête ta session pour les faire fleurir.'),tag:'orbite-grow',renotify:true,icon:'icon.png',vibrate:[200,100,200]})})}catch(e){}
+    try{if(window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification('Orbite',{body:tr(msg+' Arrête ta session pour les voir.'),tag:'orbite-grow',renotify:true,icon:'icon.png',vibrate:[200,100,200]})})}catch(e){}
   }
 }
 function checkComplete(){
@@ -2049,8 +2045,8 @@ function hatchNext(){
   var e=state.ready[0],E=typeById(e.type),A=rollAnimal(E);
   hatch={e:e,E:E,A:A,t0:performance.now(),isNew:state.seen.indexOf(A.id)<0,done:false,s1:0,s2:0,s3:0,parts:[]};
   for(var i=0;i<26;i++)hatch.parts.push({a:Math.random()*6.283,v:0.7+Math.random()*1.6,c:i%3?A.b:(i%2?A.l:'#ffffff')});
-  $('mTitle').textContent='Ta plante pousse !';$('mTitle').style.color='';
-  $('mSub').textContent='Touche la plante pour accélérer.';
+  $('mTitle').textContent='Planète terminée !';$('mTitle').style.color='';
+  $('mSub').textContent='Touche la planète pour accélérer.';
   $('mName').hidden=true;$('mOk').hidden=true;
   $('modal').hidden=false;
   clearInterval(hatchTmr);hatchTmr=setInterval(hatchFrame,70);hatchFrame();
@@ -2060,16 +2056,16 @@ function hatchFrame(){
   var t=(performance.now()-H.t0)/1000,cv=$('mCanvas'),c=cv.getContext('2d'),step=Math.floor(t*14);
   c.clearRect(0,0,cv.width,cv.height);
   if(t<2.2){
-    drawPot(cv,H.E,t<0.8?2:3,t>1.5?step*2:step);
+    drawPot(cv,H.E,t<0.9?2:3,step,H.e.seed);
     if(t>0.8&&!H.s1){H.s1=1;sfx('crack')}
     if(t>1.5&&!H.s2){H.s2=1;sfx('crack')}
     if(t>1.9&&!H.s3){H.s3=1;sfx('crack')}
   }else if(t<2.55){
     if(!H.sh){H.sh=1;sfx('hatch')}
-    drawPot(cv,H.E,3,step);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(255,255,255,'+Math.min(1,(t-2.2)/0.33)+')';c.fillRect(0,0,cv.width,cv.height);c.globalCompositeOperation='source-over';
+    drawPot(cv,H.E,3,step,H.e.seed);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(255,255,255,'+Math.min(1,(t-2.2)/0.33)+')';c.fillRect(0,0,cv.width,cv.height);c.globalCompositeOperation='source-over';
   }else{
     var dt=t-2.55;
-    drawAnimal(cv,H.A,step);
+    drawPot(cv,H.E,3,step,H.e.seed);
     var S=Math.max(4,Math.floor(cv.width/30)),cx=cv.width/2,cy=cv.height/2;
     if(dt<1.2)H.parts.forEach(function(p){var r=dt*p.v*cv.width*0.42;c.globalAlpha=Math.max(0,1-dt/1.2);c.fillStyle=p.c;c.fillRect(Math.round(cx+Math.cos(p.a)*r),Math.round(cy+Math.sin(p.a)*r),S,S)});
     c.globalAlpha=1;
@@ -2078,8 +2074,8 @@ function hatchFrame(){
       H.done=true;
       var bonus=Math.round(H.e.goal*0.25);
       $('mTitle').textContent=H.A.name;$('mTitle').style.color=RC[H.A.rar];
-      $('mSub').textContent=RN[H.A.rar]+(H.isNew?' · Nouvelle espèce !':'')+' · Bonus : +'+bonus+' poussières d\'étoiles. Donne-lui un nom.';
-      $('mName').value=genName();$('mName').hidden=false;$('mOk').hidden=false;$('mOk').textContent='Ajouter au jardin';
+      $('mSub').textContent=RN[H.A.rar]+(H.isNew?' · Nouvelle planète !':'')+' · Bonus : +'+bonus+' poussières d\'étoiles. Donne-lui un nom.';
+      $('mName').value=genName();$('mName').hidden=false;$('mOk').hidden=false;$('mOk').textContent='Envoyer dans le système';
       sfx('reveal',H.A.rar);
     }
   }
@@ -2088,7 +2084,7 @@ $('mCanvas').addEventListener('click',function(){if(hatch&&!hatch.done&&(perform
 $('mOk').addEventListener('click',function(){
   var H=hatch;if(!H||!H.done)return;
   var a={id:uid(),name:$('mName').value.trim().slice(0,20)||genName(),a:H.A.id,e:H.E.id,seed:H.e.seed,goal:H.e.goal,minutes:H.e.minutes,log:H.e.log||[],doneAt:Date.now()};
-  state.zoo.push(a);if(state.seen.indexOf(H.A.id)<0)state.seen.push(H.A.id);
+  a.orb=null;state.zoo.push(a);zooSync();if(state.seen.indexOf(H.A.id)<0)state.seen.push(H.A.id);
   state.coins+=Math.round(H.e.goal*0.25);
   state.ready.shift();hatch=null;clearInterval(hatchTmr);selId=a.id;save();
   if(state.ready.length){renderAll();hatchNext()}
@@ -2126,96 +2122,60 @@ function decThumb(D){
 }
 function zooSync(){
   var ch=false;
-  state.zoo.forEach(function(a){
-    if(typeof a.fx!=='number'||typeof a.fy!=='number'){
-      var bw=zBox.cw||600,bh=zBox.ch||360,best=null,bd=-1,x0=(zBox.x0||0);
-      for(var t=0;t<60;t++){
-        var fx=Math.max(x0+0.07,0.07)+Math.random()*(0.9-Math.max(x0+0.07,0.07)),fy=zBox.ymin+0.04+Math.random()*(zBox.ymax-zBox.ymin-0.04),dm=1e9;
-        state.zoo.forEach(function(o){if(o===a||typeof o.fx!=='number')return;dm=Math.min(dm,Math.hypot((o.fx-fx)*bw,(o.fy-fy)*bh*1.6))});
-        state.decor.forEach(function(o){dm=Math.min(dm,Math.hypot((o.fx-fx)*bw,(o.fy-fy)*bh*1.6))});
-        if(dm>bd){bd=dm;best=[fx,fy]}
-      }
-      a.fx=best[0];a.fy=best[1];ch=true;
-    }
-    if(!ZA[a.id])ZA[a.id]={ph:Math.random()*6.283};
-  });
+  state.zoo.forEach(function(a){if(a.orb==null){var cnt=[0,0,0,0,0,0,0,0];state.zoo.forEach(function(o){if(o.orb!=null)cnt[o.orb]++});var bi=0;for(var i=1;i<8;i++)if(cnt[i]<cnt[bi])bi=i;a.orb=bi;ch=true}if(!ZA[a.id])ZA[a.id]={ph:0}});
   if(ch)save();
 }
 var zBox={ymin:0.4,ymax:0.9,SC:3,W:200,H:120,cw:600,ch:360,x0:0};
 function zooStep(){zTick++;zooSync()}
 function skyNight(){var m=state.sky;if(m==='night')return true;if(m==='auto'){var hh=new Date().getHours();return hh<7||hh>=19}return false}
 var DESKQ=window.matchMedia?matchMedia('(min-width:1000px) and (min-height:600px) and (hover:hover) and (pointer:fine)'):{matches:false};
+var OT=[[0.34,-0.42],[0.5,0.55],[0.28,0.12],[0.55,-0.9],[0.4,0.95],[0.3,-0.2],[0.52,0.3],[0.36,-0.65]];
+var STARS=[];(function(){var s=7;for(var i=0;i<90;i++){s=(s*16807)%2147483647;var a=s/2147483647;s=(s*16807)%2147483647;var b=s/2147483647;s=(s*16807)%2147483647;STARS.push([a,b,s/2147483647])}})();
+var hits=[],t0=performance.now();
 function drawZoo(cv){
   cv=cv||$('sys');if(!cv)return;
-  var cw=cv.clientWidth,ch=cv.clientHeight;if(cw<20||ch<20)return;
-  var SC=Math.max(2,Math.round(cw/470)),W=Math.ceil(cw/SC),H=Math.ceil(ch/SC);
-  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
-  var c=cv.getContext('2d'),T=THEMES[state.theme]||THEMES.prairie,hz=Math.floor(H*0.27),night=skyNight(),sk=night?['#141a3a','#232c5a']:T.sky,g0=night?mixc(T.g[0],'#0a1034',0.55):T.g[0],g1=night?mixc(T.g[1],'#0a1034',0.55):T.g[1],tf=night?mixc(T.tuft,'#0a1034',0.5):T.tuft,fc=night?mixc(T.fence,'#0a1034',0.5):T.fence;
-  var imm=document.body.classList.contains('imm'),x0=(imm&&DESKQ.matches&&$('drawer'))?Math.min(0.4,$('drawer').offsetWidth/cw):0;
-  zBox={ymin:Math.min(0.7,(hz+28)/H),ymax:Math.max(0.55,1-((imm?(DESKQ.matches?215:230):12)/SC)/H),SC:SC,W:W,H:H,cw:cw,ch:ch,x0:x0};
-  c.imageSmoothingEnabled=false;
-  /* ciel en bandes */
-  for(var i=0;i<6;i++){c.fillStyle=mixc(sk[0],sk[1],i/5);var y0=Math.floor(hz*i/6);c.fillRect(0,y0,W,Math.floor(hz*(i+1)/6)-y0+1)}
-  if(night){
-    for(i=0;i<60;i++){var sx=Math.floor(hsh(i,1,7)*W),sy=Math.floor(hsh(i,2,7)*hz*0.85),tw=((i+Math.floor(zTick/9))%6===0);c.fillStyle=tw?'#ffffff':(i%4?'#7a86b8':'#aab4e0');c.fillRect(sx,sy,(i%9===0)?2:1,(i%9===0)?2:1)}
-    var mcx=W-44,mcy=24;
-    for(var my=-18;my<=18;my++)for(var mxx=-18;mxx<=18;mxx++){
-      var r1=Math.hypot(mxx,my),r2=Math.hypot(mxx-5,my+3);
-      if(r1<=10&&r2>8.6){c.fillStyle=(mxx+my<-2)?'#fff8d8':'#f0e6a8';c.fillRect(mcx+mxx,mcy+my,1,1)}
-      else if(r1>10&&r1<=17&&r2>8.6){var ga=(0.09*(17-r1)/7);c.fillStyle='rgba(240,232,170,'+ga.toFixed(3)+')';c.fillRect(mcx+mxx,mcy+my,1,1)}
-    }
-    c.fillStyle='#cfc58a';c.fillRect(mcx-8,mcy+1,2,2);c.fillRect(mcx-6,mcy+6,2,2)}
-  else{
-    for(var k=0;k<3;k++){var cx=Math.floor(((zTick*0.25+k*W/2.4)%(W+90)))-45,cy=8+k*14;
-      c.fillStyle='rgba(255,255,255,0.88)';c.fillRect(cx+2,cy+4,44,8);c.fillRect(cx+8,cy,26,6);c.fillRect(cx+18,cy+2,22,8);c.fillRect(cx,cy+8,48,4);
-      c.fillStyle='rgba(170,200,230,0.55)';c.fillRect(cx+2,cy+10,44,2)}
-  }
-  /* collines lointaines */
-  var hc=mixc(g0,sk[1],night?0.35:0.5);
-  for(var hx=0;hx<W;hx++){var hh=Math.floor(7+3.2*Math.sin(hx/27)+2*Math.sin(hx/9+1.3));c.fillStyle=hc;c.fillRect(hx,hz-hh,1,hh+2)}
-  /* sol en damier + dégradé de profondeur */
-  for(var y=hz;y<H;y+=16)for(var x=0;x<W;x+=16){c.fillStyle=(((x+y)>>4)%2)?g0:g1;c.fillRect(x,y,16,16)}
-  for(i=0;i<6;i++){c.fillStyle='rgba(255,255,255,'+(0.12-i*0.02).toFixed(3)+')';c.fillRect(0,hz+i*5,W,5)}
-  var d0=Math.floor(H*0.72);for(i=0;i<5;i++){c.fillStyle='rgba(0,0,0,'+(0.03*(i+1)).toFixed(3)+')';var yy=d0+Math.floor((H-d0)*i/5);c.fillRect(0,yy,W,H-yy)}
-  /* herbes, fleurs, cailloux */
-  c.fillStyle=tf;
-  for(i=0;i<Math.floor(W*H/380);i++){var tx=Math.floor(hsh(i,3,11)*W),ty=hz+8+Math.floor(hsh(i,5,11)*(H-hz-10));c.fillRect(tx,ty,1,3);c.fillRect(tx-1,ty+1,1,2);c.fillRect(tx+1,ty+1,1,2)}
-  var FP=['#ffffff','#ffd24a','#f08aa8','#b89aff'];
-  for(i=0;i<Math.floor(W*H/2400);i++){var fx2=Math.floor(hsh(i,7,13)*W),fy2=hz+10+Math.floor(hsh(i,9,13)*(H-hz-14));
-    if(T.p===0){c.fillStyle=mixc(g0,'#2e7a2c',0.4);c.fillRect(fx2,fy2+2,1,3);c.fillStyle=night?mixc(FP[i%4],'#0a1034',0.45):FP[i%4];c.fillRect(fx2-1,fy2,3,1);c.fillRect(fx2,fy2-1,1,3);c.fillStyle='#ffd24a';c.fillRect(fx2,fy2,1,1)}
-    else{c.fillStyle=mixc(g0,'#000000',0.22);c.fillRect(fx2,fy2,3,2);c.fillStyle=mixc(g0,'#ffffff',0.3);c.fillRect(fx2,fy2,3,1)}}
-  /* barrière */
-  var fl=mixc(fc,'#ffffff',0.25),fd=mixc(fc,'#000000',0.3);
-  c.fillStyle='rgba(0,0,0,0.2)';c.fillRect(0,hz+9,W,2);
-  [hz-4,hz+3].forEach(function(ry){c.fillStyle=fc;c.fillRect(0,ry,W,3);c.fillStyle=fl;c.fillRect(0,ry,W,1);c.fillStyle=fd;c.fillRect(0,ry+2,W,1)});
-  for(var px2=3;px2<W;px2+=28){c.fillStyle=fc;c.fillRect(px2,hz-11,4,20);c.fillStyle=fl;c.fillRect(px2,hz-11,1,20);c.fillRect(px2,hz-11,4,1);c.fillStyle=fd;c.fillRect(px2+3,hz-10,1,19)}
-  var items=[];
-  state.decor.forEach(function(d){var D=DECBY[d.k];if(!D)return;items.push({y:d.fy,f:function(){var dc=decCanvas(D),bx=Math.round(d.fx*W),by=Math.round(d.fy*H);
-    if(D.id!=='mare'&&D.id!=='fleurs'&&D.id!=='barriere'){c.fillStyle='rgba(0,0,0,0.2)';c.fillRect(bx-Math.floor(dc.width*0.36),by-1,Math.floor(dc.width*0.72),3)}
-    c.drawImage(dc,bx-Math.floor(dc.width/2),by-dc.height+2)}})});
-  if(cv.id==='sys')state.zoo.forEach(function(a){
-    var z=ZA[a.id];if(!z||typeof a.fx!=='number')return;var A=aniById(a.a);
-    items.push({y:a.fy,f:function(){
-      var s2=animalCanvas(A),sw=s2.width,sh=s2.height,px=Math.round(a.fx*W-sw/2),py=Math.round(a.fy*H-(sh-3)),big=(A.tpl==='oak'||A.tpl==='pine'||A.tpl==='willow'||A.tpl==='baobab'||A.tpl==='palm'||A.tpl==='bamboo'||A.tpl==='bonsai')?1.3:0.8;
-      c.fillStyle='rgba(0,0,0,0.22)';c.fillRect(px+Math.round(sw*0.2),py+sh-3,Math.round(sw*0.6),2);c.fillRect(px+Math.round(sw*0.15),py+sh-2,Math.round(sw*0.7),1);
-      var tt=zTick*0.22+z.ph,gh=sh-3;
-      for(var ry=0;ry<gh;ry+=2){var k=(gh-ry)/gh,off=Math.round(Math.sin(tt+ry*0.05)*big*k*k*1.6);c.drawImage(s2,0,ry,sw,2,px+off,py+ry,sw,2)}
-      c.drawImage(s2,0,gh,sw,3,px,py+gh,sw,3);
-    }});
+  var wc=cv.clientWidth,hc=cv.clientHeight;if(wc<20||hc<20)return;
+  var dpr=clamp(Math.round(window.devicePixelRatio||1),1,3),W=Math.round(wc*dpr),Hh=Math.round(hc*dpr);
+  if(cv.width!==W||cv.height!==Hh){cv.width=W;cv.height=Hh}
+  var ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.imageSmoothingEnabled=false;
+  var night=skyNight(),t=(performance.now()-t0)/1000;
+  var gr=ctx.createLinearGradient(0,0,0,hc);if(night){gr.addColorStop(0,'#05050b');gr.addColorStop(1,'#10102a')}else{gr.addColorStop(0,'#1d2c63');gr.addColorStop(1,'#4a6cb4')}
+  ctx.fillStyle=gr;ctx.fillRect(0,0,wc,hc);
+  var SU=Math.max(1,Math.round(Math.min(wc/760,hc/520)*2)/2);
+  STARS.forEach(function(s,i){var a=(night?0.25:0.12)+0.6*s[2]*(night?1:0.5);if((i+Math.floor(t*1.2+i))%7===0)a*=0.4;ctx.fillStyle='rgba(236,236,250,'+a.toFixed(2)+')';var k=Math.max(1,Math.round(SU/1.5))*(i%9===0?2:1);ctx.fillRect(Math.round(s[0]*wc),Math.round(s[1]*hc),k,k)});
+  var imm=document.body.classList.contains('imm'),x0=(imm&&DESKQ.matches&&$('drawer'))?$('drawer').offsetWidth:0,pad=imm?(DESKQ.matches?200:230):0;
+  var big=wc>=480,SZ=(big?[34,40,46]:[24,28,32]).map(function(v){return Math.round(v*SU)}),sunS=Math.round((big?76:56)*SU),TILT=0.85;
+  var c=x0+(wc-x0)/2,cy=(hc-pad)/2+(imm?8:0),rMax=Math.min((wc-x0)/2-30*SU,(cy-30*SU)/TILT),r0=Math.max(sunS*0.62,0.2*rMax),gap=(rMax-r0)/7;
+  ctx.strokeStyle='rgba(190,190,215,0.34)';ctx.lineWidth=Math.max(1,Math.round(SU/1.5));ctx.setLineDash([2*SU,5*SU]);
+  for(var o=0;o<8;o++){ctx.beginPath();ctx.ellipse(c,cy,r0+gap*o,(r0+gap*o)*OT[o][0],OT[o][1],0,Math.PI*2);ctx.stroke()}
+  ctx.setLineDash([]);
+  var g=ctx.createRadialGradient(c,cy,4,c,cy,sunS*1.15);g.addColorStop(0,'rgba(255,190,80,0.30)');g.addColorStop(1,'rgba(255,190,80,0)');ctx.fillStyle=g;ctx.fillRect(0,0,wc,hc);
+  var items=[{z:0,sun:true}];
+  state.zoo.forEach(function(p){
+    var ob=p.orb==null?0:p.orb,rad=r0+gap*ob,a0=((p.seed|0)*2.399963)%(Math.PI*2),ot=OT[ob];
+    var ang=a0+(reduce?0:t*0.16/(1+ob*0.55)),ca=Math.cos(ang)*rad,sa=Math.sin(ang)*rad*ot[0],cR=Math.cos(ot[1]),sR=Math.sin(ot[1]);
+    var ox=ca*cR-sa*sR,oy=ca*sR+sa*cR;
+    items.push({z:oy/rad,p:p,ang:Math.atan2(oy/0.5,ox),x:c+ox,y:cy+oy});
   });
-  items.sort(function(a,b){return a.y-b.y}).forEach(function(i){i.f()});
-  if(night){c.fillStyle='rgba(10,16,64,0.2)';c.fillRect(0,hz,W,H-hz)}
-  if(decoMode&&cv.id==='sys'){c.fillStyle='rgba(255,255,255,0.06)';for(var gx=0;gx<W;gx+=32)c.fillRect(gx,hz,1,H-hz)}
+  items.sort(function(a,b){return a.z-b.z});
+  hits=[];
+  items.forEach(function(it){
+    if(it.sun){var sun=sprite(SUN,3,11,reduce?0:Math.floor(t*1.0)%NSTEP,sunS,true);ctx.drawImage(sun,Math.round(c-sunS/2),Math.round(cy-sunS/2));return}
+    var p=it.p,lvl=it.z<-0.34?0:it.z>0.34?2:1,S=SZ[lvl],step=reduce?0:Math.floor(t*1.4/(1+((p.seed|0)%5)*0.3))%NSTEP;
+    var an=Math.round((((it.ang%(Math.PI*2))+Math.PI*2)%(Math.PI*2))/(Math.PI*2)*24)%24;
+    ctx.drawImage(litSprite(typeById(p.a),p.seed|0||1,step,S,an),Math.round(it.x-S/2),Math.round(it.y-S/2));
+    hits.push({id:p.id,x:it.x,y:it.y,r:S*0.55});
+  });
 }
 function renderSystem(){
   zooSync();
   var n=state.zoo.length;
   $('sysEmpty').hidden=n>0||decoMode;
   $('plistLbl').hidden=n===0;
-  $('decoBtn').textContent=decoMode?'Terminer la déco':'Décorer le jardin';
+  decoMode=false;$('decoBtn').hidden=true;
   var pl=$('plist');pl.textContent='';
   state.zoo.slice().sort(function(a,b){return b.doneAt-a.doneAt}).forEach(function(a){
-    var A=aniById(a.a),cv=h('canvas',{width:'96',height:'96','aria-hidden':'true'});drawAnimal(cv,A,0);
+    var A=aniById(a.a),cv=h('canvas',{width:'96',height:'96','aria-hidden':'true'});drawAnimal(cv,A,0,a.seed);
     var b=h('button',{'class':'pitem',style:'border-color:'+RC[A.rar]},[cv,h('span',{text:a.name}),h('small',{text:A.name})]);
     b.addEventListener('click',function(){openZoom(a)});
     pl.appendChild(b);
@@ -2261,7 +2221,7 @@ function renderDeco(){
 }
 $('decoBtn').addEventListener('click',function(){decoMode=!decoMode;decoSel=null;sfx(decoMode?'open':'close');renderSystem();drawZoo()});
 $('sys').addEventListener('click',function(e){
-  var r=this.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,SC=r.width/this.width,W=r.width,H=r.height;
+  var r=this.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,SC=1,W=r.width,H=r.height;
   if(decoMode){
     for(var i=state.decor.length-1;i>=0;i--){
       var d=state.decor[i],D=DECBY[d.k],bx=d.fx*W,by=d.fy*H,dcv=decCanvas(D),w=dcv.width*SC,hh=dcv.height*SC;
@@ -2276,7 +2236,7 @@ $('sys').addEventListener('click',function(e){
     return;
   }
   var best=null,bd=1e9;
-  state.zoo.forEach(function(a){if(typeof a.fx!=='number')return;var ax=a.fx*W,ay=a.fy*H-18*SC,d=Math.hypot(ax-px,ay-py);if(d<22*SC&&d<bd){bd=d;best=a}});
+  hits.forEach(function(q){var d=Math.hypot(q.x-px,q.y-py);if(d<q.r+8&&d<bd){bd=d;for(var i=0;i<state.zoo.length;i++)if(state.zoo[i].id===q.id)best=state.zoo[i]}});
   if(best)openZoom(best);
 });
 
@@ -2288,13 +2248,13 @@ function openZoom(a){
   var cv=h('canvas',{width:'160',height:'160','aria-hidden':'true',id:'zC'});
   box.appendChild(h('div',{'class':'rname',style:'color:'+RC[A.rar]+';font-family:var(--font-display);font-size:calc(11px*var(--u))',text:RN[A.rar]+' · '+A.name}));
   box.appendChild(cv);
-  var nm=h('input',{maxlength:'20','aria-label':'Nom de la plante',value:a.name});
+  var nm=h('input',{maxlength:'20','aria-label':'Nom de la planète',value:a.name});
   nm.addEventListener('change',function(){a.name=nm.value.trim().slice(0,20)||a.name;nm.value=a.name;save();if(view==='sys')renderSystem()});
   box.appendChild(nm);
   var log=(a.log||[]).slice().sort(function(x,y){return x.t-y.t});
   var days={},order=[];
   log.forEach(function(x){var k=dayKey(x.t);if(!days[k]){days[k]={t:x.t,m:0,g:{}};order.push(k)}days[k].m+=x.m;if(x.g)days[k].g[x.g]=1});
-  var rows=[['Fleurie le',fmtDate(a.doneAt)],['Venue de',E.name],['Temps de pousse',fmtMin(a.minutes)]];
+  var rows=[['Terminée le',fmtDate(a.doneAt)],['Temps total',fmtMin(a.minutes)+' / '+fmtMin(a.goal)]];
   if(log.length){rows.push(['Séances',String(log.length)]);rows.push(['Jours de travail',String(order.length)]);rows.push(['Période',fmtDate(log[0].t)+' → '+fmtDate(log[log.length-1].t)])}
   var info=h('div',{'class':'zlist',style:'max-height:none'});
   rows.forEach(function(r){info.appendChild(h('div',{'class':'zrow'},[h('span',{text:r[0]}),h('b',{text:r[1]})]))});
@@ -2307,10 +2267,10 @@ function openZoom(a){
       lst.appendChild(h('div',{'class':'zrow'},[h('span',{text:dayLabel(d.t)+(gs?' · '+gs:'')}),h('b',{text:fmtMin(d.m)})]));
     });
     box.appendChild(lst);
-  }else box.appendChild(h('p',{'class':'sub',text:"Pas de journal pour cette plante."}));
+  }else box.appendChild(h('p',{'class':'sub',text:"Pas de journal pour cette planète."}));
   var cl=h('button',{'class':'btn block',id:'zClose',text:'Fermer'});cl.addEventListener('click',closeZoom);box.appendChild(cl);
   var z=$('zoom');z.hidden=false;z.classList.remove('zin');void z.offsetWidth;z.classList.add('zin');
-  drawAnimal(cv,A,0);sfx('open');
+  drawAnimal(cv,A,0,a.seed);sfx('open');
 }
 function closeZoom(){zoomP=null;$('zoom').hidden=true;sfx('close')}
 $('zoom').addEventListener('click',function(e){if(e.target===this)closeZoom()});
@@ -2333,7 +2293,7 @@ function renderStats(){
   var d=new Date(today);if(!by[tk])d=addDays(d,-1);
   var streak=0;while((by[dayKey(d)]||0)>0){streak++;d=addDays(d,-1)}
   var tiles=$('tiles');tiles.textContent='';
-  [[fmtMin(by[tk]||0),'Aujourd\'hui'],[fmtMin(week),'7 derniers jours'],[fmtMin(total),'Total'],[streak+(streak>1?' jours':' jour'),'Série en cours'],[String(state.sessions.length),'Sessions'],[String(state.zoo.length),'Plantes poussées']].forEach(function(t){
+  [[fmtMin(by[tk]||0),'Aujourd\'hui'],[fmtMin(week),'7 derniers jours'],[fmtMin(total),'Total'],[streak+(streak>1?' jours':' jour'),'Série en cours'],[String(state.sessions.length),'Sessions'],[String(state.zoo.length),'Planètes terminées']].forEach(function(t){
     tiles.appendChild(h('div',{'class':'tile'},[h('div',{'class':'v',text:t[0]}),h('div',{'class':'k',text:t[1]})]));
   });
   /* histogramme empilé par matière */
@@ -2426,7 +2386,7 @@ $('importBtn').addEventListener('click',function(){
     var o=JSON.parse($('dataBox').value);
     if(!o||!Array.isArray(o.sessions)||!(Array.isArray(o.zoo)||Array.isArray(o.planets)))throw new Error('format');
     state=normalize(o);selId=null;save();renderAll();$('dataMsg').textContent='Données importées.';
-  }catch(e){$('dataMsg').textContent='Import impossible : colle d\'abord une sauvegarde copiée depuis Pousse.'}
+  }catch(e){$('dataMsg').textContent='Import impossible : colle d\'abord une sauvegarde copiée depuis Orbite.'}
 });
 
 /* ---------- Boucle d'animation ---------- */
@@ -2436,7 +2396,7 @@ function loop(){
     if(view==='sys'){zooStep();drawZoo()}
     else{zooStep();drawZoo($('fz'))}
     dAniDraw();
-    if(zoomP&&!reduce){zStep++;var zc=$('zC');if(zc)drawAnimal(zc,aniById(zoomP.a),zStep)}
+    if(zoomP&&!reduce){zStep++;var zc=$('zC');if(zc)drawAnimal(zc,aniById(zoomP.a),zStep,zoomP.seed)}
   }
 }
 setInterval(loop,110);
@@ -2467,7 +2427,7 @@ setCloud('local');
 checkComplete();
 tick();
 applyAccent(state.accent);curAcc=state.accent;applyLang(state.lang);startTr();
-$('ver').textContent='Pousse v'+APP_VERSION;
+$('ver').textContent='Orbite v'+APP_VERSION;
 initCloud();
 if(ghCfg())ghStart();
 })();
