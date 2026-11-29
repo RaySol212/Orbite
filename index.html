@@ -877,7 +877,7 @@ function nextColor(list){
 }
 function defaultSubjects(){var l=[];['Travail','Études','Lecture','Projet'].forEach(function(n){l.push({n:n,c:nextColor(l)})});return l}
 
-var APP_VERSION='1.9',lang='fr',LOC='fr-FR',ACC='#5fc4b8';
+var APP_VERSION='1.9.3',lang='fr',LOC='fr-FR',ACC='#5fc4b8';
 var ACCENTS={cyan:['#5fc4b8','#04201d','#2d7d74','Cyan'],jaune:['#e3b93c','#241a02','#8a6d14','Jaune'],bleu:['#5b9cf6','#06182f','#2c5aa0','Bleu'],violet:['#a78bfa','#1a0f3d','#5b45b0','Violet'],rose:['#f472b6','#3a0820','#a03a74','Rose'],vert:['#6fcf7f','#08240e','#3a7d46','Vert'],orange:['#fb923c','#2b1200','#a85a1c','Orange']};
 function applyAccent(id){
   var a=ACCENTS[id]||ACCENTS.cyan,r=document.documentElement.style;
