@@ -1,7 +1,7 @@
-<p align="center"><img src="icon.png" width="160" alt="Hatchy"></p>
+<p align="center"><img src="icon.png" width="160" alt="Pousse"></p>
 
-# Hatchy
+# Pousse
 
-Appli de focus en pixel art : tes minutes de concentration font grandir des œufs qui éclosent en animaux pour ton zoo.
+Appli de focus en pixel art : tes minutes de concentration font grandir des graines qui poussent en plantes, arbres et fleurs pour ton jardin.
 
 **Ouvrir l'appli :** https://raysol212.github.io/Hatchy/
