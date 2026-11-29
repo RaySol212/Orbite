@@ -348,10 +348,18 @@ body.imm #pPanel .sub{font-size:calc(11px*var(--u))}
 body.imm #decoBtn{display:block;margin:0 auto calc(6px*var(--u))}
 #sys{image-rendering:pixelated}
 /* zoo en fond du focus */
-#fz,#fzs{display:none}
-body.fbg #fz,body.fbg #fzs{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#fz,#fzs{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+#fz{image-rendering:pixelated}
+#fzs{background:color-mix(in srgb,var(--bg) 66%,transparent)}
+body.fbg #fzs{background:linear-gradient(rgba(12,14,20,.55),rgba(12,14,20,.22) 32%,rgba(12,14,20,.4) 62%,rgba(12,14,20,.88))}
+body.imm:not(.fbg) #fz,body.imm:not(.fbg) #fzs{display:none}
+body{background:transparent}
+body>header,body>main{position:relative;z-index:1}
+body.imm header{position:absolute}
 body.fbg #v-focus{position:relative}
-body.fbg #fzs{z-index:1;pointer-events:none;background:linear-gradient(rgba(12,14,20,.55),rgba(12,14,20,.22) 32%,rgba(12,14,20,.4) 62%,rgba(12,14,20,.88))}
+.card,.tile,.type,.cell,.pitem,.gstage{background:color-mix(in srgb,var(--panel) 46%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(5px)}
+.sheet,nav{background:color-mix(in srgb,var(--panel) 60%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.chip,.btn.ghost{background:color-mix(in srgb,var(--panel2) 55%,transparent)}
 body.imm #v-focus #active:not([hidden]){position:relative;z-index:2}
 body.imm #v-focus,body.imm header{--text:#ececf2;--muted:#c9cfd8;--panel:#272d33;--panel2:#303740;--line:#434b55;--ovl:rgba(31,36,40,.92);color:#ececf2}
 body.imm #v-focus .card,body.imm #v-focus .btn.ghost{box-shadow:calc(4px*var(--u)) calc(4px*var(--u)) 0 #000}
@@ -379,14 +387,13 @@ body.imm #active .clock,body.imm #active .pname,body.imm #active .prog-txt{text-
 @keyframes bpulse{50%{transform:scale(1.18)}}
 @media (prefers-reduced-motion:reduce){.drawer.open button,.dhead .brand span,.bdg,.drawer button[aria-selected="true"] svg{animation:none}}
 /* menu translucide */
-.drawer{background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 62%,transparent) 55%,color-mix(in srgb,var(--panel2) 62%,transparent));-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
-.drawer button[data-v]{background:color-mix(in srgb,var(--panel2) 52%,transparent)}
-.drawer button[aria-selected="true"]{background:color-mix(in srgb,var(--panel) 66%,transparent)}
+.drawer{background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 40%,transparent) 55%,color-mix(in srgb,var(--panel2) 40%,transparent));-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.drawer button[data-v]{background:color-mix(in srgb,var(--panel2) 36%,transparent)}
+.drawer button[aria-selected="true"]{background:color-mix(in srgb,var(--panel) 50%,transparent)}
 @media (min-width:1000px) and (min-height:600px) and (hover:hover) and (pointer:fine){
   body.imm{padding-left:0}
   body.imm main{padding-left:var(--sb)}
   body.imm #v-sys .syswrap{position:absolute;top:0;right:0;bottom:0;left:calc(-1*var(--sb))}
-  body.fbg #fz,body.fbg #fzs{left:calc(-1*var(--sb))}
 }
 /* menu v3 : boutons de jeu pixel */
 .drawer{padding-left:0;padding-right:0}
@@ -405,6 +412,7 @@ body.imm #active .clock,body.imm #active .pname,body.imm #active .prog-txt{text-
 </head>
 <body>
 <div class="bgstars" id="bgStars" aria-hidden="true"></div>
+<canvas id="fz" aria-hidden="true"></canvas><div id="fzs" aria-hidden="true"></div>
 <header>
   <button class="menu" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 8 8" width="26" height="26" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M0 1h8v1h-8zM0 3.5h8v1h-8zM0 6h8v1h-8z"/></svg></button>
   <div class="brand">HATCHY</div>
@@ -414,7 +422,6 @@ body.imm #active .clock,body.imm #active .pname,body.imm #active .prog-txt{text-
 <main id="main">
   <!-- FOCUS -->
   <section id="v-focus" class="wrap" aria-label="Focus">
-    <canvas id="fz" aria-hidden="true"></canvas><div id="fzs" aria-hidden="true"></div>
     <div id="picker" class="stack" hidden>
       <div id="rdyP" class="rdy" hidden></div>
       <div>
@@ -1108,7 +1115,7 @@ function nextColor(list){
 }
 function defaultSubjects(){var l=[];['Travail','Études','Lecture','Projet'].forEach(function(n){l.push({n:n,c:nextColor(l)})});return l}
 
-var APP_VERSION='2.4',lang='fr',LOC='fr-FR',ACC='#5fc4b8';
+var APP_VERSION='2.5',lang='fr',LOC='fr-FR',ACC='#5fc4b8';
 var ACCENTS={cyan:['#5fc4b8','#04201d','#2d7d74','Cyan'],jaune:['#e3b93c','#241a02','#8a6d14','Jaune'],bleu:['#5b9cf6','#06182f','#2c5aa0','Bleu'],violet:['#a78bfa','#1a0f3d','#5b45b0','Violet'],rose:['#f472b6','#3a0820','#a03a74','Rose'],vert:['#6fcf7f','#08240e','#3a7d46','Vert'],orange:['#fb923c','#2b1200','#a85a1c','Orange']};
 function applyAccent(id){
   var a=ACCENTS[id]||ACCENTS.cyan,r=document.documentElement.style;
@@ -2219,10 +2226,13 @@ function drawZoo(cv){
   for(var i=0;i<6;i++){c.fillStyle=mixc(sk[0],sk[1],i/5);var y0=Math.floor(hz*i/6);c.fillRect(0,y0,W,Math.floor(hz*(i+1)/6)-y0+1)}
   if(night){
     for(i=0;i<60;i++){var sx=Math.floor(hsh(i,1,7)*W),sy=Math.floor(hsh(i,2,7)*hz*0.85),tw=((i+Math.floor(zTick/9))%6===0);c.fillStyle=tw?'#ffffff':(i%4?'#7a86b8':'#aab4e0');c.fillRect(sx,sy,(i%9===0)?2:1,(i%9===0)?2:1)}
-    var mx0=W-56,my0=10;
-    c.fillStyle='rgba(244,238,192,0.12)';c.fillRect(mx0-4,my0-2,24,22);
-    c.fillStyle='#f4eec0';['....XXXX....','..XXXXXX....','.XXXXXX.....','.XXXXX......','XXXXXX......','XXXXXX......','XXXXXX......','XXXXXX......','.XXXXX......','.XXXXXX.....','..XXXXXX....','....XXXX....'].forEach(function(r,ry){for(var rx=0;rx<12;rx++)if(r[rx]==='X')c.fillRect(mx0+rx,my0+ry,1,1)});
-    c.fillStyle='#d8d098';c.fillRect(mx0+2,my0+4,2,2);c.fillRect(mx0+1,my0+8,2,2)}
+    var mcx=W-44,mcy=24;
+    for(var my=-18;my<=18;my++)for(var mxx=-18;mxx<=18;mxx++){
+      var r1=Math.hypot(mxx,my),r2=Math.hypot(mxx-5,my+3);
+      if(r1<=10&&r2>8.6){c.fillStyle=(mxx+my<-2)?'#fff8d8':'#f0e6a8';c.fillRect(mcx+mxx,mcy+my,1,1)}
+      else if(r1>10&&r1<=17&&r2>8.6){var ga=(0.09*(17-r1)/7);c.fillStyle='rgba(240,232,170,'+ga.toFixed(3)+')';c.fillRect(mcx+mxx,mcy+my,1,1)}
+    }
+    c.fillStyle='#cfc58a';c.fillRect(mcx-8,mcy+1,2,2);c.fillRect(mcx-6,mcy+6,2,2)}
   else{
     for(var k=0;k<3;k++){var cx=Math.floor(((zTick*0.25+k*W/2.4)%(W+90)))-45,cy=8+k*14;
       c.fillStyle='rgba(255,255,255,0.88)';c.fillRect(cx+2,cy+4,44,8);c.fillRect(cx+8,cy,26,6);c.fillRect(cx+18,cy+2,22,8);c.fillRect(cx,cy+8,48,4);
@@ -2490,7 +2500,7 @@ function loop(){
   if(!document.hidden){
     if(view==='focus'&&showAct()&&runState()==='running'&&!reduce){focusStep++;paintPlanet()}
     if(view==='sys'){zooStep();drawZoo()}
-    else if(view==='focus'&&showAct()){zooStep();drawZoo($('fz'))}
+    else{zooStep();drawZoo($('fz'))}
     dAniDraw();
     if(zoomP&&!reduce){zStep++;var zc=$('zC');if(zc)drawAnimal(zc,aniById(zoomP.a),zStep)}
   }
