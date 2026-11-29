@@ -968,7 +968,7 @@ function ghStart(){
       if(remote&&remote.updatedAt===state.updatedAt){setCloud('ok');ghStatus('Synchro GitHub active.');return}
     }
     pushCloud();ghStatus('Synchro GitHub active.');
-  }).catch(function(e){setCloud('err');ghStatus(String(e.message)==='gh401'?'Jeton refusé : vérifie qu\'il est valide et qu\'il a le droit « gist ».':'Synchro GitHub impossible pour le moment (réseau ou jeton).')});
+  }).catch(function(e){setCloud('err');var m=String(e&&e.message||e);ghStatus(m==='gh401'?'Jeton refusé (401) : recopie-le en entier, sans espace.':(m==='gh403'||m==='gh404')?'Droit manquant ('+m.slice(2)+') : crée un jeton « classic » avec la case gist cochée.':/^gh/.test(m)?'GitHub a répondu une erreur ('+m.slice(2)+').':'Connexion à GitHub bloquée ('+m.slice(0,60)+'). Ouvre l\'appli depuis son adresse github.io, pas depuis Claude.')});
 }
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&ghActive&&!run)ghStart()});
 $('ghOn').addEventListener('click',function(){
