@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Orbite</title>
-<meta name="theme-color" content="#121214">
+<meta name="theme-color" content="#1f2428">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -30,7 +30,8 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;background:#1f2428}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 body{height:100dvh}
 body{
   background:var(--bg);color:var(--text);font:calc(14px*var(--u))/1.6 var(--font-body);
@@ -511,6 +512,7 @@ body.imm #sysEmpty{position:absolute;left:calc(16px*var(--u));right:calc(16px*va
   <button role="tab" id="t-stats" aria-selected="false" data-v="stats"><svg viewBox="0 0 8 8" width="22" height="22" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M0 5h2v3h-2zM3 2h2v6h-2zM6 4h2v4h-2z"/></svg>Stats</button>
   <div class="sub" id="audioSt" style="padding:0 20px;font-size:11px;order:1"></div>
   <button id="sfxBtn" style="margin-top:auto;font-size:13px">Sons : oui</button>
+  <button id="fsBtn" style="font-size:13px">Plein écran</button>
 </aside>
 
 <div class="toast" id="toast" role="status" hidden></div>
@@ -1415,6 +1417,10 @@ document.addEventListener('click',function(e){
   if(id==='mOk'){sfx('ok');return}
   if(b.closest('#drawer')&&b.getAttribute('data-v')){sfx('nav');return}
   sfx('tap');
+});
+$('fsBtn').addEventListener('click',function(){
+  try{var d=document,e=d.documentElement;if(d.fullscreenElement){d.exitFullscreen()}else if(e.requestFullscreen){e.requestFullscreen({navigationUI:'hide'}).catch(function(){})}}catch(x){}
+  drawer(false);
 });
 function updSfx(){$('sfxBtn').textContent='Sons : '+(state.sfx===false?'non':'oui')}
 $('sfxBtn').addEventListener('click',function(){state.sfx=state.sfx===false;save();updSfx();sfx('ok')});
