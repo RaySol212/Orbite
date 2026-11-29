@@ -864,8 +864,12 @@ function typeCol(T,px,py,pz,seed,stage){
       if(n2<0.03){col=rgb(T.crack[n2<0.012?1:0]);EMIT=0.7}
       break;
     case 'sun':
-      n=nn(px*4+o,py*4,pz*4,seed);col=rgb(T.pal[Math.min(3,Math.floor(n*4))]);
-      if(crater(px,py,pz,seed,2.4)<0)col=mix(col,[160,64,10],0.55);
+      var gr=nn(px*9+o,py*9,pz*9,seed),gm=nn(px*3.2+o+7,py*3.2,pz*3.2,seed+3),gv=gr*0.6+gm*0.4;
+      col=rgb(T.pal[Math.min(3,Math.floor(gv*4.2))]);
+      if(gr>0.66)col=mix(col,[255,244,190],0.55);
+      if(gr<0.3)col=mix(col,[214,92,14],0.5);
+      var sp=nb(px*2.2+o+13,py*2.2,pz*2.2,seed+21);
+      if(sp<0.2)col=mix(col,[110,40,6],0.75);else if(sp<0.25)col=mix(col,[190,70,10],0.5);
       break;
     default:col=[200,200,200];
   }
@@ -1039,7 +1043,7 @@ function nextColor(list){
 }
 function defaultSubjects(){var l=[];['Travail','Études','Lecture','Projet'].forEach(function(n){l.push({n:n,c:nextColor(l)})});return l}
 
-var APP_VERSION='4.2',lang='fr',LOC='fr-FR',ACC='#5fc4b8';
+var APP_VERSION='4.3',lang='fr',LOC='fr-FR',ACC='#5fc4b8';
 var ACCENTS={cyan:['#5fc4b8','#04201d','#2d7d74','Cyan'],jaune:['#e3b93c','#241a02','#8a6d14','Jaune'],bleu:['#5b9cf6','#06182f','#2c5aa0','Bleu'],violet:['#a78bfa','#1a0f3d','#5b45b0','Violet'],rose:['#f472b6','#3a0820','#a03a74','Rose'],vert:['#6fcf7f','#08240e','#3a7d46','Vert'],orange:['#fb923c','#2b1200','#a85a1c','Orange']};
 function applyAccent(id){
   var a=ACCENTS[id]||ACCENTS.cyan,r=document.documentElement.style;
@@ -2147,7 +2151,7 @@ var BGC={key:'',cv:null};
 function spaceBg(wc,hc,night){
   var k=wc+'x'+hc+night;if(BGC.key===k)return BGC.cv;
   var K=3,w=Math.ceil(wc/K),hh=Math.ceil(hc/K),c=document.createElement('canvas');c.width=w;c.height=hh;
-  var x=c.getContext('2d'),im=x.createImageData(w,hh),d=im.data,P=night?[[110,40,170],[20,110,150],[170,40,110]]:[[250,190,230],[170,220,255],[255,230,200]],MA=night?0.5:0.28;
+  var x=c.getContext('2d'),im=x.createImageData(w,hh),d=im.data,P=night?[[22,60,110],[18,100,130],[40,70,130]]:[[190,215,245],[160,215,240],[225,235,250]],MA=night?0.34:0.2;
   for(var j=0;j<hh;j++)for(var i=0;i<w;i++){
     var u=i/w,v=j/hh,diag=Math.exp(-Math.pow((u-0.15-v*0.75)*2.1,2)),n1=fbm(i/30,j/30),n2=fbm(i/38+40,j/38+17),n3=fbm(i/22+90,j/22+33);
     var val=Math.max(0,(n1*(0.55+0.9*diag)-0.5))*2.2,a=Math.min(1,val),bay=BAY[(j&3)*4+(i&3)];
