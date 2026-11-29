@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Orbite</title>
+<title>Couvée</title>
 <meta name="theme-color" content="#1f2428">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -28,10 +28,16 @@
   --bad:#ff6b6b;
   --font-display:"Silkscreen",ui-monospace,Menlo,Consolas,monospace;
   --font-body:"Silkscreen",ui-monospace,Menlo,Consolas,monospace;
+  --ovl:rgba(31,36,40,.92);
   color-scheme:dark;
 }
+:root[data-theme="light"]{--bg:#f1ece0;--panel:#fffcf4;--panel2:#e9e2d0;--line:#c9bfa6;--text:#2a2d33;--muted:#6e7078;--ovl:rgba(241,236,224,.92);color-scheme:light}
+[data-theme="light"] .card{box-shadow:calc(4px*var(--u)) calc(4px*var(--u)) 0 #c9bfa6}
+[data-theme="light"] .btn.ghost{box-shadow:0 calc(4px*var(--u)) 0 #c9bfa6}
+[data-theme="light"] .btn.ghost:active{box-shadow:0 calc(1px*var(--u)) 0 #c9bfa6}
+[data-theme="light"] .scrim{background:rgba(40,36,28,.45)}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;background:#1f2428}
+html,body{height:100%;margin:0;background:var(--bg)}
 body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 body{height:100dvh}
 body{
@@ -283,7 +289,7 @@ body.imm #changeType{align-self:center;padding:calc(2px*var(--u))}
 body.imm .syswrap{position:absolute;inset:0;border:0;box-shadow:none;background:transparent}
 body.imm #sys{width:100%;height:100%;aspect-ratio:auto}
 body.imm #v-sys:not([hidden]){display:block;position:relative;height:100%}
-body.imm #v-sys>div:last-child{position:absolute;left:0;right:0;bottom:0;padding:calc(26px*var(--u)) calc(12px*var(--u)) calc(calc(10px*var(--u)) + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(31,36,40,.92) 40%)}
+body.imm #v-sys>div:last-child{position:absolute;left:0;right:0;bottom:0;padding:calc(26px*var(--u)) calc(12px*var(--u)) calc(calc(10px*var(--u)) + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--ovl) 40%)}
 body.imm #plistLbl{display:none}
 body.imm .plist{display:flex;gap:calc(8px*var(--u));overflow-x:auto;padding-bottom:calc(4px*var(--u))}
 body.imm .pitem{flex:none;width:calc(84px*var(--u))}
@@ -340,19 +346,51 @@ body.imm #pPanel{top:calc(calc(54px*var(--u)) + env(safe-area-inset-top));bottom
 body.imm #pPanel .sub{font-size:calc(11px*var(--u))}
 body.imm #decoBtn{display:block;margin:0 auto calc(6px*var(--u))}
 #sys{image-rendering:pixelated}
+/* zoo en fond du focus */
+#fz,#fzs{display:none}
+body.fbg #fz,body.fbg #fzs{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:0}
+body.fbg #v-focus{position:relative}
+body.fbg #fzs{z-index:1;pointer-events:none;background:linear-gradient(rgba(12,14,20,.55),rgba(12,14,20,.22) 32%,rgba(12,14,20,.4) 62%,rgba(12,14,20,.88))}
+body.imm #v-focus #active:not([hidden]){position:relative;z-index:2}
+body.imm #v-focus,body.imm header{--text:#ececf2;--muted:#c9cfd8;--panel:#272d33;--panel2:#303740;--line:#434b55;--ovl:rgba(31,36,40,.92);color:#ececf2}
+body.imm #v-focus .card,body.imm #v-focus .btn.ghost{box-shadow:calc(4px*var(--u)) calc(4px*var(--u)) 0 #000}
+body.imm header .brand,body.imm header .hstat{text-shadow:0 calc(2px*var(--u)) 0 rgba(0,0,0,.6)}
+body.imm #active .clock,body.imm #active .pname,body.imm #active .prog-txt{text-shadow:0 calc(3px*var(--u)) 0 rgba(0,0,0,.65)}
+.dhead .brand{white-space:nowrap}
+@media (min-width:1000px) and (min-height:600px) and (hover:hover) and (pointer:fine){.dhead{gap:calc(10px*var(--u))}.dhead .brand{font-size:calc(15px*var(--u));letter-spacing:.08em}.dhead .sub{font-size:calc(11px*var(--u));line-height:1.4}#dAni{width:calc(52px*var(--u));height:calc(52px*var(--u))}}
+@supports (container-type:size){body.imm #planet{width:min(62cqw,62cqh);height:min(62cqw,62cqh)}}
+/* menu animé */
+.drawer{background:linear-gradient(180deg,var(--panel) 55%,var(--panel2))}
+.dhead{flex-direction:row;align-items:center;gap:calc(14px*var(--u))}
+.dhead .dtxt{display:flex;flex-direction:column;gap:calc(6px*var(--u));min-width:0}
+#dAni{width:calc(64px*var(--u));height:calc(64px*var(--u));flex:none;background:var(--panel2);border:calc(2px*var(--u)) solid var(--line);cursor:pointer}
+.dhead .brand span{display:inline-block;animation:wave 2.4s steps(4) infinite;animation-delay:calc(var(--i)*.14s)}
+@keyframes wave{0%,55%,100%{transform:none}25%{transform:translateY(calc(-3px*var(--u)))}}
+.drawer button{transition:transform .12s steps(3),background .15s,color .15s}
+.drawer button:hover{transform:translateX(calc(5px*var(--u)));color:var(--text)}
+.drawer button svg{flex:none}
+.drawer button[aria-selected="true"] svg{animation:ibob .8s steps(2) infinite}
+@keyframes ibob{50%{transform:translateY(calc(-3px*var(--u)))}}
+.drawer.open button{animation:ditem .3s steps(5) both}
+.drawer.open button:nth-of-type(2){animation-delay:.05s}.drawer.open button:nth-of-type(3){animation-delay:.1s}.drawer.open button:nth-of-type(4){animation-delay:.15s}.drawer.open button:nth-of-type(5){animation-delay:.2s}
+@keyframes ditem{from{opacity:0;transform:translateX(calc(-26px*var(--u)))}to{opacity:1;transform:none}}
+.bdg{margin-left:auto;font-style:normal;background:var(--accent);color:var(--accent-ink);font-size:calc(11px*var(--u));padding:calc(1px*var(--u)) calc(7px*var(--u));animation:bpulse 1s steps(2) infinite}
+@keyframes bpulse{50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.drawer.open button,.dhead .brand span,.bdg,.drawer button[aria-selected="true"] svg{animation:none}}
 </style>
 </head>
 <body>
 <div class="bgstars" id="bgStars" aria-hidden="true"></div>
 <header>
   <button class="menu" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 8 8" width="26" height="26" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M0 1h8v1h-8zM0 3.5h8v1h-8zM0 6h8v1h-8z"/></svg></button>
-  <div class="brand">ORBITE</div>
+  <div class="brand">COUVÉE</div>
   <div class="hstat"><span class="coin" title="Poussières d'étoiles"><b id="hCoins">0</b></span><span><b id="hToday">0 min</b> aujourd'hui</span><span id="cloudDot" class="dot" title="Sauvegarde sur cet appareil"></span></div>
 </header>
 
 <main id="main">
   <!-- FOCUS -->
   <section id="v-focus" class="wrap" aria-label="Focus">
+    <canvas id="fz" aria-hidden="true"></canvas><div id="fzs" aria-hidden="true"></div>
     <div id="picker" class="stack" hidden>
       <div id="rdyP" class="rdy" hidden></div>
       <div>
@@ -472,7 +510,9 @@ body.imm #decoBtn{display:block;margin:0 auto calc(6px*var(--u))}
     <div class="syswrap"><canvas id="sys" role="img" aria-label="Ton zoo"></canvas></div>
     <p class="sub" id="sysEmpty" hidden>Fais éclore ton premier œuf pour peupler le zoo.</p>
     <div id="pPanel" class="card" hidden>
-      <span class="lbl">Sol</span>
+      <span class="lbl">Ciel</span>
+      <div class="chips" id="skyChipsD"></div>
+      <span class="lbl" style="margin-top:8px">Sol</span>
       <div class="chips" id="themeChips"></div>
       <span class="lbl" style="margin-top:8px">Boutique</span>
       <div class="plist" id="shop"></div>
@@ -512,6 +552,13 @@ body.imm #decoBtn{display:block;margin:0 auto calc(6px*var(--u))}
 
   <!-- PARAMÈTRES -->
   <section id="v-settings" class="wrap" aria-label="Paramètres" hidden>
+    <div class="card stack">
+      <span class="lbl">Apparence</span>
+      <span class="sub">Thème de l'appli</span>
+      <div class="chips" id="uiChips"></div>
+      <span class="sub">Ciel du zoo</span>
+      <div class="chips" id="skyChips"></div>
+    </div>
     <div class="card stack">
       <span class="lbl">Langue</span>
       <div class="chips" id="langChips"></div>
@@ -554,10 +601,10 @@ body.imm #decoBtn{display:block;margin:0 auto calc(6px*var(--u))}
 
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
-  <div class="dhead"><div class="brand">ORBITE</div><div class="sub"><span class="coin"><b id="dCoins">0</b></span> · <b id="dToday">0 min</b> aujourd'hui</div></div>
-  <button role="tab" id="t-focus" aria-selected="true" data-v="focus"><svg viewBox="0 0 8 8" width="22" height="22" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M2 1h4v1h1v4h-1v1h-4v-1h-1v-4h1z"/></svg>Focus</button>
+  <div class="dhead"><canvas id="dAni" width="64" height="64" title="Touche-moi"></canvas><div class="dtxt"><div class="brand"><span style="--i:0">C</span><span style="--i:1">O</span><span style="--i:2">U</span><span style="--i:3">V</span><span style="--i:4">É</span><span style="--i:5">E</span></div><div class="sub"><span class="coin"><b id="dCoins">0</b></span> · <b id="dToday">0 min</b> aujourd'hui</div></div></div>
+  <button role="tab" id="t-focus" aria-selected="true" data-v="focus"><svg viewBox="0 0 8 8" width="22" height="22" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M3 0h2v1h1v1h1v4h-1v1h-1v1h-2v-1h-1v-1h-1v-4h1v-1h1zM3 3h1v1h-1z"/></svg>Focus<i class="bdg" id="bdgF" hidden>0</i></button>
   <button role="tab" id="t-gacha" aria-selected="false" data-v="gacha"><svg viewBox="0 0 8 8" width="22" height="22" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M3 0h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></svg>Tirage</button>
-  <button role="tab" id="t-sys" aria-selected="false" data-v="sys"><svg viewBox="0 0 8 8" width="22" height="22" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M2 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1zM3 3h2v2h-2z"/></svg>Zoo</button>
+  <button role="tab" id="t-sys" aria-selected="false" data-v="sys"><svg viewBox="0 0 8 8" width="22" height="22" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M2 0h1v2h-1zM5 0h1v2h-1zM0 3h2v2h-2zM6 3h2v2h-2zM2 3h4v1h1v2h-1v2h-4v-2h-1v-2h1z"/></svg>Zoo</button>
   <button role="tab" id="t-stats" aria-selected="false" data-v="stats"><svg viewBox="0 0 8 8" width="22" height="22" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M0 5h2v3h-2zM3 2h2v6h-2zM6 4h2v4h-2z"/></svg>Stats</button>
   <button role="tab" id="t-settings" aria-selected="false" data-v="settings"><svg viewBox="0 0 8 8" width="22" height="22" shape-rendering="crispEdges" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M3 0h2v1h1v1h1v2h1v2H7v1H6v1H5v1H3V7H2V6H1V5H0V3h1V2h1V1h1zM3 3h2v2H3z"/></svg>Paramètres</button>
   <div class="ver" id="ver"></div>
@@ -900,61 +947,80 @@ function silhouette(cv,A){
   var c=cv.getContext('2d');drawAnimal(cv,A,0);c.globalCompositeOperation='source-in';c.fillStyle='#2c3138';c.fillRect(0,0,cv.width,cv.height);c.globalCompositeOperation='source-over';
 }
 
-/* Œuf : grille 16x20 */
+/* Œuf : grille 24x30, ombrage à 5 tons avec tramage, reflet, motifs courbes */
+var BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function ramp5(c){return [mixc(c,'#000000',0.52),mixc(c,'#000000',0.27),c,mixc(c,'#ffffff',0.26),mixc(c,'#ffffff',0.55)]}
+var ERC={};
+function eggRamps(E){return ERC[E.id]||(ERC[E.id]={b:[E.c[2],mixc(E.c[2],E.c[0],0.5),E.c[0],E.c[1],mixc(E.c[1],'#ffffff',0.6)],p:ramp5(E.c[3]),o:mixc(E.c[2],'#000000',0.55)})}
+function eggPat(E,x,y,nx){
+  var id=E.id.length+E.id.charCodeAt(0),i;
+  switch(E.pat){
+    case 'spots':for(i=0;i<9;i++){var sx=3+hsh(i,id,1)*17,sy=4+hsh(i,id,2)*22,r=1.2+hsh(i,id,3)*1.8;if((x-sx)*(x-sx)+(y-sy)*(y-sy)*1.2<r*r)return true}return false;
+    case 'stripes':{var v=y+2.6*nx*nx;return (v%7)<2.6&&y>4&&y<27}
+    case 'band':{var v2=y+2.2*nx*nx;return v2>=13&&v2<18}
+    case 'dots':{var gx=x+((Math.floor(y/4)%2)*2),gy=y;return (gx%4===1)&&(gy%4===1)}
+    case 'zig':{var z=y+Math.abs(x-11.5)*0.8;return (z%8)<2.4&&y>5&&y<26}
+    case 'diag':return ((x+y)%9)<2&&y>3&&y<27;
+    case 'stars':for(i=0;i<7;i++){var qx=3+Math.floor(hsh(i,id,4)*17),qy=4+Math.floor(hsh(i,id,5)*21);if((x===qx&&Math.abs(y-qy)<=1)||(y===qy&&Math.abs(x-qx)<=1))return true}return hsh(x,y,id)<0.03;
+    case 'bubbles':for(i=0;i<5;i++){var bx=4+hsh(i,id,6)*15,by=5+hsh(i,id,7)*20,d=Math.hypot(x-bx,y-by);if(d>1.3&&d<2.2)return true}return false;
+    case 'swirl':return Math.abs(Math.sin(y*0.6+nx*2.6+Math.sin(x*0.5)))>0.92;
+    case 'rainbow':return false;
+    default:return hsh(x,y,id)<0.025;
+  }
+}
 function eggGrid(E,stage,step){
-  var W=16,H=20,g=new Array(W*H).fill(null),cx=7.5,wob=0;
+  var W=24,H=30,g=new Array(W*H).fill(null),R=eggRamps(E),wob=0,rb=['#ff7a7a','#ffc46a','#a6ee8a','#7ad0ff','#c8a0ff'];
   if(stage>=2)wob=(step%6<2)?-1:(step%6>=4?1:0);
   if(stage>=3)wob=[-1,0,1,0,-1,1][step%6];
-  var C=E.c,pc=C[3];
+  var shape=new Array(W*H).fill(0);
   for(var y=0;y<H;y++){
-    var t=(y-9.6)/10,hw=7.4*Math.sqrt(Math.max(0,1-t*t))*(1+0.13*t);
+    var t=(y+0.5-15.4)/15,hw=11.3*Math.sqrt(Math.max(0,1-t*t))*(1+0.15*t);
     for(var x=0;x<W;x++){
-      var dx=x+0.5-8;if(Math.abs(dx)>hw)continue;
-      var nx=dx/Math.max(hw,1),lit=-(nx*0.7)-t*0.5;
-      var col=lit>0.38?C[1]:lit>-0.1?C[0]:C[2];
-      var P=null;
-      switch(E.pat){
-        case 'spots':if(hsh(x>>1,y>>1,E.id.length)<0.22&&((x+y)%2===0))P=pc;break;
-        case 'stripes':if(y%5===2||y%5===3)P=pc;break;
-        case 'band':if(y>=9&&y<=11)P=pc;break;
-        case 'dots':if((x+y*2)%5===0)P=pc;break;
-        case 'zig':if(((x+((y>>1)%2)*2)%4)<1&&y>5&&y<16)P=pc;break;
-        case 'diag':if((x+y)%6<1)P=pc;break;
-        case 'stars':if(hsh(x,y,E.id.length*3)<0.07)P=pc;break;
-        case 'bubbles':if(((x%5===2)&&(y%6===1))||((x%5===4)&&(y%6===4)))P=pc;break;
-        case 'swirl':if(Math.abs(Math.sin(y*0.55+nx*2.4))>0.93)P=pc;break;
-        case 'rainbow':{var bands=['#ff7a7a','#ffd070','#9af09a','#7ac8ff','#c89aff'];if(y>3&&y<17)P=bands[Math.floor((y-4)/2.6)%5]}break;
-      }
-      g[y*W+x]=P||col;
+      var dx=x+0.5-12;if(Math.abs(dx)>hw)continue;
+      shape[y*W+x]=1;
+      var nx=dx/Math.max(hw,1),nz=Math.sqrt(Math.max(0,1-nx*nx-t*t*0.55));
+      var lit=-0.5*nx-0.45*t+0.75*nz-0.25+(nx>0.6&&t>0.1?0.28:0);  /* lumière haut-gauche + rebond bas-droite */
+      var tone=Math.floor(lit*4.2+BAYER[(y&3)*4+(x&3)]/16-0.2);tone=Math.max(0,Math.min(4,tone));
+      var pat=eggPat(E,x,y,nx),col;
+      if(E.pat==='rainbow'&&y>4&&y<26)col=ramp5(rb[Math.floor((y-5+2.4*nx*nx)/4.3)%5||0])[tone];
+      else col=(pat?R.p:R.b)[tone];
+      g[y*W+x]=col;
     }
   }
+  /* reflet */
+  [[5,9],[5,8],[6,7],[6,6],[7,5],[8,5]].forEach(function(q){if(shape[q[1]*W+q[0]])g[q[1]*W+q[0]]='#ffffff'});
+  
   /* contour */
-  var out=mixc(C[2],'#000000',0.5),full=g.slice();
-  for(var y=0;y<H;y++)for(var x=0;x<W;x++){
-    if(full[y*W+x])continue;
-    var n=(x>0&&full[y*W+x-1])||(x<W-1&&full[y*W+x+1])||(y>0&&full[(y-1)*W+x])||(y<H-1&&full[(y+1)*W+x]);
-    if(n)g[y*W+x]=out;
+  var full=g.slice();
+  for(var y2=0;y2<H;y2++)for(var x2=0;x2<W;x2++){
+    if(full[y2*W+x2])continue;
+    var n=(x2>0&&full[y2*W+x2-1])||(x2<W-1&&full[y2*W+x2+1])||(y2>0&&full[(y2-1)*W+x2])||(y2<H-1&&full[(y2+1)*W+x2]);
+    if(n)g[y2*W+x2]=R.o;
   }
   /* fissures */
-  var crack=[[],[[8,8],[7,9],[8,10]],[[8,6],[7,7],[8,8],[9,9],[8,10],[7,11],[8,12]],[[8,4],[7,5],[8,6],[9,7],[8,8],[7,9],[8,10],[9,11],[8,12],[7,13],[8,14],[6,10],[5,9],[10,7],[11,8]]][stage|0]||[];
-  crack.forEach(function(q){g[q[1]*W+q[0]]=(stage>=3?'#fff4b0':'#2a2018')});
-  if(stage>=3)crack.forEach(function(q){var n=[[q[0]+1,q[1]]];n.forEach(function(m){if(g[m[1]*W+m[0]]&&g[m[1]*W+m[0]]!=='#fff4b0')g[m[1]*W+m[0]]='#ffd86a'})});
+  var CR=[[],
+   [[14,12],[13,13],[14,14],[13,15],[14,16]],
+   [[12,7],[11,8],[12,9],[13,10],[12,11],[11,12],[12,13],[13,14],[12,15],[11,16],[12,17],[14,12],[15,11],[9,13],[8,14]],
+   [[2,16],[4,14],[6,16],[8,14],[10,16],[12,14],[14,16],[16,14],[18,16],[20,14],[22,16],[11,11],[12,10],[12,8],[13,7],[8,19],[9,21],[15,19],[16,21]]][stage|0]||[];
+  CR.forEach(function(q){if(g[q[1]*W+q[0]]!==undefined&&shape[q[1]*W+q[0]])g[q[1]*W+q[0]]=(stage>=3?'#fff6c0':'#241a14')});
+  if(stage>=3)CR.forEach(function(q){[[1,0],[0,1]].forEach(function(d){var i=(q[1]+d[1])*W+q[0]+d[0];if(shape[i]&&g[i]!=='#fff6c0')g[i]='#ffd070'})});
   return {g:g,W:W,H:H,wob:wob};
 }
 function drawEgg(cv,E,stage,step){
-  var e=eggGrid(E,stage,step||0),G=e.g,W=e.W,H=e.H,S=Math.max(1,Math.floor(Math.min(cv.width/(W+2),cv.height/(H+2)))),
-      ox=Math.floor((cv.width-W*S)/2)+e.wob*S,oy=Math.floor((cv.height-H*S)/2),c=cv.getContext('2d');
+  var e=eggGrid(E,stage,step||0),G=e.g,W=e.W,H=e.H,S=Math.max(1,Math.floor(Math.min(cv.width/(W+2),cv.height/(H+3)))),
+      ox=Math.floor((cv.width-W*S)/2)+e.wob*S,oy=Math.floor((cv.height-(H+1)*S)/2),c=cv.getContext('2d');
   c.clearRect(0,0,cv.width,cv.height);
+  /* ombre au sol */
+  c.fillStyle='rgba(0,0,0,0.28)';c.fillRect(ox+4*S,oy+H*S,(W-8)*S,S);c.fillStyle='rgba(0,0,0,0.16)';c.fillRect(ox+2*S,oy+H*S,(W-4)*S,S);
   for(var y=0;y<H;y++)for(var x=0;x<W;x++){var v=G[y*W+x];if(v){c.fillStyle=v;c.fillRect(ox+x*S,oy+y*S,S,S)}}
-  if(stage>=3){for(var k=0;k<4;k++){var sx=Math.floor(hsh(k,step>>1,2)*18)-1,sy=Math.floor(hsh(k,step>>1,4)*20);c.fillStyle=k%2?'#ffffff':'#ffe9a0';c.fillRect(ox+sx*S,oy+sy*S,S,S)}}
+  if(stage>=3){for(var k=0;k<5;k++){var sx=Math.floor(hsh(k,step>>1,2)*28)-2,sy=Math.floor(hsh(k,step>>1,4)*30);c.fillStyle=k%2?'#ffffff':'#ffe9a0';c.fillRect(ox+sx*S,oy+sy*S,S,S)}}
 }
 
 /* Zoo : thèmes de sol et décorations (rectangles x,y,l,h,couleur) */
 var THEMES={
 prairie:{n:'Prairie',p:0,sky:['#8fd0f0','#b8e4f8'],g:['#5aa84a','#52a044'],tuft:'#3e8636',fence:'#a87a4a'},
 desert:{n:'Désert',p:150,sky:['#f0c888','#f8dca8'],g:['#e8c47a','#e0ba70'],tuft:'#c8a258',fence:'#8a5a30'},
-neige:{n:'Neige',p:150,sky:['#a8c4e0','#c8dcf0'],g:['#f0f6fc','#e6eff8'],tuft:'#c0d4ea',fence:'#8aa0b8'},
-nuit:{n:'Nuit',p:250,sky:['#141a3a','#232c5a'],g:['#2c3c5c','#263452'],tuft:'#1c2842',fence:'#4a5a7a',stars:1}
+neige:{n:'Neige',p:150,sky:['#a8c4e0','#c8dcf0'],g:['#f0f6fc','#e6eff8'],tuft:'#c0d4ea',fence:'#8aa0b8'}
 };
 var DECOR=[
 {id:'fleurs',n:'Fleurs',p:20,w:12,h:8,o:[[2,4,1,4,'#2e7a2c'],[6,2,1,6,'#2e7a2c'],[10,4,1,4,'#2e7a2c'],[1,3,3,2,'#f05a7a'],[5,1,3,2,'#ffd24a'],[9,3,3,2,'#a07aff']]},
@@ -983,7 +1049,7 @@ function nextColor(list){
 }
 function defaultSubjects(){var l=[];['Travail','Études','Lecture','Projet'].forEach(function(n){l.push({n:n,c:nextColor(l)})});return l}
 
-var APP_VERSION='2.0',lang='fr',LOC='fr-FR',ACC='#5fc4b8';
+var APP_VERSION='2.1',lang='fr',LOC='fr-FR',ACC='#5fc4b8';
 var ACCENTS={cyan:['#5fc4b8','#04201d','#2d7d74','Cyan'],jaune:['#e3b93c','#241a02','#8a6d14','Jaune'],bleu:['#5b9cf6','#06182f','#2c5aa0','Bleu'],violet:['#a78bfa','#1a0f3d','#5b45b0','Violet'],rose:['#f472b6','#3a0820','#a03a74','Rose'],vert:['#6fcf7f','#08240e','#3a7d46','Vert'],orange:['#fb923c','#2b1200','#a85a1c','Orange']};
 function applyAccent(id){
   var a=ACCENTS[id]||ACCENTS.cyan,r=document.documentElement.style;
@@ -991,14 +1057,14 @@ function applyAccent(id){
   try{var m=document.querySelector('meta[name=theme-color]');}catch(e){}
 }
 
-var EN_DICT={"aujourd'hui": "today", "Choisis une graine": "Pick a seed", "Chaque graine utilisée donne une planète qui grandit avec ton focus, puis rejoint ton système solaire. La Terra est toujours disponible.": "Each seed you use grows into a planet as you focus, then joins your solar system. Terra is always available.", "Temps de focus pour la terminer": "Focus time to finish it", "Ou ton propre temps :": "Or your own time:", "Tirer de nouvelles graines": "Draw new seeds", "Fermer": "Close", "Durée en minutes": "Duration in minutes", "Longue pause (min)": "Long break (min)", "Longue pause après": "Long break after", "À chaque fin de phase, une alarme sonne et tu lances toi-même la pause ou le focus suivant. Chaque focus terminé est ajouté à ton œuf.": "At the end of each phase an alarm rings and you start the next break or focus yourself. Each finished focus is added to your planet.", "Le chrono compte vers le haut, sans limite. Les minutes complètes sont ajoutées à ton œuf quand tu termines.": "The stopwatch counts up with no limit. Full minutes are added to your planet when you finish.", "Matière (facultatif)": "Subject (optional)", "Ajouter": "Add", "Lancer le focus": "Start focus", "Lancer la pause": "Start break", "Lancer la longue pause": "Start long break", "Arrêter": "Stop", "Terminer et compter": "Finish and count", "Terminer": "Finish", "Changer de type de planète": "Change planet type", "Concentre-toi pour gagner des poussières d'étoiles et tirer de nouveaux œufs.": "Focus to earn stardust and draw new seeds.", "Tirer": "Draw", "Probabilités": "Odds", "Mes planètes": "My planets", "7 derniers jours": "Last 7 days", "Régularité, 12 semaines": "Consistency, 12 weeks", "Termine ta première planète pour la voir tourner autour du soleil.": "Finish your first planet to see it orbit the sun.", "Touche une case pour voir le détail.": "Tap a square for details.", "Moins": "Less", "Plus": "More", "Temps par matière": "Time per subject", "Mes données": "My data", "Sauvegarde sur cet appareil.": "Saved on this device.", "Sauvegarde sur cet appareil uniquement.": "Saved on this device only.", "Sauvegarde sur cet appareil": "Saved on this device", "Copier": "Copy", "Importer": "Import", "Synchro GitHub": "GitHub sync", "Colle ton jeton GitHub (droit « gist ») pour synchroniser tes appareils.": "Paste your GitHub token (“gist” scope) to sync your devices.", "Activer": "Enable", "Désactiver": "Disable", "Tout effacer": "Erase everything", "Tirage": "Draw", "Système": "System", "Sons : oui": "Sounds: on", "Sons : non": "Sounds: off", "Plein écran": "Fullscreen", "Continuer": "Continue", "Planète terminée": "Planet finished", "Envoyer dans le système": "Send to the solar system", "Ouvrir le menu": "Open menu", "Poussières d'étoiles": "Stardust", "Poussières d’étoiles": "Stardust", "Temps de focus personnalisé en minutes": "Custom focus time in minutes", "Ta planète en cours": "Your current planet", "Retirer 5 minutes": "Remove 5 minutes", "Ajouter 5 minutes": "Add 5 minutes", "Ta durée en minutes": "Your duration in minutes", "Nombre de focus avant la longue pause": "Focus sessions before the long break", "Nom de la nouvelle matière": "New subject name", "Nom de la matière": "Subject name", "Tirage de graines": "Seed draw", "Système solaire": "Solar system", "Ton système solaire": "Your solar system", "Nom de la planète": "Planet name", "Statistiques": "Statistics", "Minutes de focus par jour sur les 7 derniers jours, par matière": "Focus minutes per day over the last 7 days, by subject", "Données exportées ou à importer": "Exported data or data to import", "Colle ici une sauvegarde pour l'importer.": "Paste a backup here to import it.", "Jeton GitHub (ghp_… ou github_pat_…)": "GitHub token (ghp_… or github_pat_…)", "Résultat du tirage": "Draw result", "Détails de la planète": "Planet details", "Géante": "Giant", "Annelée": "Ringed", "Abysse": "Abyss", "Corail": "Coral", "Néon": "Neon", "Obsidienne": "Obsidian", "Cristal": "Crystal", "Toxique": "Toxic", "Soleil": "Sun", "Givre": "Frost", "Commun": "Common", "Épique": "Epic", "Légendaire": "Legendary", "Travail": "Work", "Études": "Studies", "Lecture": "Reading", "Projet": "Project", "Planète": "Planet", "Synchronisé via GitHub : tu retrouves tout sur tes autres appareils.": "Synced via GitHub: everything is on your other devices.", "Synchronisé avec ton compte : tu retrouves tout sur tes autres appareils.": "Synced with your account: everything is on your other devices.", "Synchronisé via GitHub": "Synced via GitHub", "Synchronisé avec ton compte": "Synced with your account", "Synchronisation en échec": "Sync failed", "La synchronisation a échoué. Tes données restent sur cet appareil et seront renvoyées au prochain changement.": "Sync failed. Your data stays on this device and will be resent at the next change.", "Synchro GitHub : connexion…": "GitHub sync: connecting…", "Synchro GitHub active : données récupérées.": "GitHub sync active: data retrieved.", "Synchro GitHub active.": "GitHub sync active.", "Jeton refusé (401) : recopie-le en entier, sans espace.": "Token refused (401): copy it in full, with no spaces.", "Droit manquant (": "Missing permission (", ") : crée un jeton « classic » avec la case gist cochée.": "): create a “classic” token with the gist box ticked.", "GitHub a répondu une erreur (": "GitHub returned an error (", "Connexion à GitHub bloquée (": "GitHub connection blocked (", "). Ouvre l'appli depuis son adresse github.io, pas depuis Claude.": "). Open the app from its github.io address, not from Claude.", "Colle d'abord ton jeton.": "Paste your token first.", "Synchro GitHub désactivée (les données restent sur cet appareil).": "GitHub sync disabled (data stays on this device).", " sur ": " of ", "Prochain stade dans ": "Next stage in ", "Encore ": "Still ", "Embryon": "Embryo", "Jeune planète": "Young planet", "Planète mûre": "Mature planet", "Terminée le": "Finished on", "Terminée": "Finished", "Épique ou mieux garanti dans ": "Epic or better guaranteed in ", " tirage(s) · Légendaire dans ": " draw(s) · Legendary in ", "Il te manque ": "You're missing ", " poussières d'étoiles. Chaque minute de focus t'en rapporte une.": " stardust. Each focus minute earns you one.", "NOUVEAU": "NEW", "Graines en stock : ": "Seeds in stock: ", "Meilleure rareté : ": "Best rarity: ", " nouvelle(s) planète(s)": " new planet(s)", " chacun": " each", "Un tirage coûte ": "One draw costs ", " poussières d'étoiles (×10 pour ": " stardust (×10 for ", "). Un œuf donne un animal au hasard parmi ceux qu\'il contient : tu le perds en le plantant, les doublons servent à en couver plusieurs.": "). A seed gives one planet: you lose it when planting, and duplicates let you grow several.", "Garanties : au moins un Épique tous les 10 tirages, un Légendaire tous les 40 au plus. La Terra n'est pas dans le tirage et reste illimitée.": "Guarantees: at least one Epic every 10 draws, one Legendary every 40 at most. Terra is not in the draw and stays unlimited.", "illimitée": "unlimited", "Planter une graine ": "Plant a seed ", " : aucune graine, va au tirage": ": no seed, go to the draw", "Pas de graine ": "No seed ", "de ce type": "of this type", ". Tente un tirage.": ". Try a draw.", "Minuteur · ": "Timer · ", "Pomodoro · ": "Pomodoro · ", "Lancer le minuteur": "Start timer", "Lancer le pomodoro": "Start pomodoro", "Lancer le chrono": "Start stopwatch", "Minuteur": "Timer", "Chrono": "Stopwatch", "Reprendre": "Resume", "Lancer le focus n°": "Start focus #", "Arrêter le pomodoro": "Stop pomodoro", "En cours : ": "Running: ", "Reste concentré, la planète grandit.": "Stay focused, the planet is growing.", "Focus n°": "Focus #", "Longue pause, souffle un peu.": "Long break, catch your breath.", "Pause, souffle un peu.": "Break, catch your breath.", " focus terminés": " focus finished", " focus terminé": " focus finished", "Les minutes complètes sont comptées à la fin (1 min minimum).": "Full minutes are counted at the end (1 min minimum).", "Pause terminée. Lance le focus quand tu es prêt.": "Break over. Start the focus when you're ready.", "Focus terminé ! Souffle, puis lance la pause quand tu veux. ": "Focus done! Take a breath, then start the break when you like. ", "Supprimer la matière ": "Delete subject ", "Matière ": "Subject ", "+ Ajouter": "+ Add", "Ajouter une matière": "Add a subject", "Terminé": "Done", "Modifier": "Edit", "Notification multimédia : active": "Media notification: active", "Notification multimédia : bloquée par le navigateur": "Media notification: blocked by the browser", "Notification multimédia : démarre avec une session": "Media notification: starts with a session", "Pause terminée · lance le focus": "Break over · start the focus", "Focus terminé · lance la pause": "Focus done · start the break", "Pause terminée": "Break over", "Focus terminé": "Focus done", "Ouvre Orbite pour lancer la suite": "Open Orbite to start the next one", "Orbite · en pause": "Orbite · paused", "Reprends quand tu es prêt": "Resume when you're ready", "Orbite · chrono en cours": "Orbite · stopwatch running", "Lancé à ": "Started at ", "Orbite · focus en cours": "Orbite · focus running", "Orbite · pause en cours": "Orbite · break running", "Fin à ": "Ends at ", " écoulées": " elapsed", " restantes": " left", "Longue pause": "Long break", "Confirmer l'effacement": "Confirm erasing", "Confirmer": "Confirm", "Temps écoulé !": "Time's up!", "Ton minuteur s'est terminé pendant ton absence : ": "Your timer ended while you were away: ", " min ajoutées à ton œuf.": " min added to your planet.", "Pendant ton absence, ": "While you were away, ", " min de focus ont été comptées.": " focus min were counted.", "Ton pomodoro a continué pendant ton absence.": "Your pomodoro kept going while you were away.", "Pause terminée. Lance le focus quand tu veux.": "Break over. Start the focus whenever you like.", "Focus terminé. Lance ta pause quand tu veux.": "Focus done. Start your break whenever you like.", "Dernier focus terminé, œuf prêt.": "Last focus done, egg ready.", " poussières d'étoiles · ": " stardust · ", " de focus. Bonus : +": " of focus. Bonus: +", " poussières d'étoiles. Donne-lui un nom.": " stardust. Give it a name.", " poussières d'étoiles": " stardust", "Réserve": "Reserve", " · terminée le ": " · finished on ", "Temps total": "Total time", "Séances": "Sessions", "Jours de travail": "Days worked", "Période": "Period", "Journal de travail": "Work log", "Pas de journal pour cette planète : elle a été terminée avant l'ajout du suivi. Les prochaines garderont chaque séance.": "No log for this planet: it was finished before tracking was added. Future ones will keep every session.", "Aujourd'hui": "Today", "30 jours": "30 days", "7 jours": "7 days", "Tout": "All", " jours": " days", " jour": " day", "Série en cours": "Current streak", "Planètes terminées": "Finished planets", "Sans matière": "No subject", "aucun focus": "no focus", "Aucune session sur cette période. Choisis une matière avant de lancer le focus pour voir où passe ton temps.": "No session in this period. Pick a subject before starting a focus to see where your time goes.", "Meilleur jour": "Best day", "Session la plus longue": "Longest session", "Moyenne par jour actif": "Average per active day", "Données effacées.": "Data erased.", "Sauvegarde copiée.": "Backup copied.", "Texte sélectionné : copie-le à la main.": "Text selected: copy it manually.", "Données importées.": "Data imported.", "Import impossible : colle d'abord une sauvegarde copiée depuis Orbite.": "Import failed: paste a backup copied from Orbite first.", "Paramètres": "Settings", "Langue": "Language", "Couleur d'accentuation": "Accent color", "Son et affichage": "Sound and display", "À propos": "About", "Cyan": "Cyan", "Jaune": "Yellow", "Bleu": "Blue", "Violet": "Purple", "Rose": "Pink", "Vert": "Green", "Orange": "Orange", "Rouge": "Red", "Lundi": "Monday", " min": " min", " tirages": " draws", "NEW": "NEW", "Planètes": "Planets"};EN_DICT['Cendre']='Ash';EN_DICT['Lagon']='Lagoon';EN_DICT['Brume']='Mist';EN_DICT['Ambre']='Amber';EN_DICT['Glacier']='Glacier';EN_DICT['Rouille']='Rust';EN_DICT['Braise']='Ember';EN_DICT['Tempête']='Storm';EN_DICT['Jade']='Jade';EN_DICT['Basalte']='Basalt';EN_DICT['Aurore']='Aurora';EN_DICT['Opale']='Opal';EN_DICT['Nébuleuse']='Nebula';EN_DICT['Soufre']='Sulfur';EN_DICT['Lune']='Moon';EN_DICT['Éclipse']='Eclipse';EN_DICT['Améthyste']='Amethyst';EN_DICT['Titan']='Titan';EN_DICT['Quasar']='Quasar';EN_DICT['Émeraude']='Emerald';EN_DICT['Solaire']='Solar';EN_DICT['Cosmos']='Cosmos';EN_DICT['Perle']='Pearl';EN_DICT['Planètes pour un focus de ']='Planets for a focus of ';EN_DICT[' : chaque durée a les siennes.']=': each duration has its own.';EN_DICT['moins d\'1 h']='under 1 h';EN_DICT['1 h à 2 h']='1 h to 2 h';EN_DICT['2 h à 3 h']='2 h to 3 h';EN_DICT['3 h à 5 h']='3 h to 5 h';EN_DICT['5 h et plus']='5 h and more';
-EN_DICT[' min gardées sur ton œuf · +']=' min kept on your egg · +';EN_DICT['Moins d\'1 min : rien à garder.']='Under 1 min: nothing to keep.';EN_DICT["Choisis un œuf"]="Pick an egg";EN_DICT["Chaque œuf couve pendant ton focus, puis éclot en un animal pour ton zoo. L'œuf simple est toujours disponible."]="Each egg incubates while you focus, then hatches into an animal for your zoo. The plain egg is always available.";EN_DICT["Temps de focus pour le faire éclore"]="Focus time to hatch it";EN_DICT["Tirer de nouveaux œufs"]="Draw new eggs";EN_DICT["Annuler"]="Cancel";EN_DICT["Ton œuf en cours"]="Your current egg";EN_DICT["Changer d'œuf"]="Change egg";EN_DICT["Ajouter un œuf à la file"]="Add an egg to the queue";EN_DICT["Planter un œuf"]="Plant an egg";EN_DICT["Chaque focus terminé est ajouté à ton œuf."]="Each finished focus is added to your egg.";EN_DICT["Les minutes complètes sont ajoutées à ton œuf quand tu termines."]="Full minutes are added to your egg when you finish.";EN_DICT["Tirage d'œufs"]="Egg draw";EN_DICT["Concentre-toi pour gagner des poussières d'étoiles et tirer de nouveaux œufs."]="Focus to earn stardust and draw new eggs.";EN_DICT["Zoo"]="Zoo";EN_DICT["Ton zoo"]="Your zoo";EN_DICT["Fais éclore ton premier œuf pour peupler le zoo."]="Hatch your first egg to fill the zoo.";EN_DICT["Décorer le zoo"]="Decorate the zoo";EN_DICT["Terminer la déco"]="Finish decorating";EN_DICT["Mon zoo"]="My zoo";EN_DICT["Sol"]="Ground";EN_DICT["Boutique"]="Shop";EN_DICT["Bestiaire"]="Bestiary";EN_DICT["Prairie"]="Meadow";EN_DICT["Désert"]="Desert";EN_DICT["Neige"]="Snow";EN_DICT["Nuit"]="Night";EN_DICT["Un œuf éclot !"]="An egg is hatching!";EN_DICT["Touche l'œuf pour accélérer."]="Tap the egg to speed up.";EN_DICT["Ajouter au zoo"]="Add to the zoo";EN_DICT["Nom de l'animal"]="Animal name";EN_DICT["Détails de l'animal"]="Animal details";EN_DICT["Animaux éclos"]="Hatched animals";EN_DICT["Éclos le"]="Hatched on";EN_DICT["Sorti de"]="Came from";EN_DICT["Temps de couvaison"]="Incubation time";EN_DICT["Pas de journal pour cet animal."]="No log for this animal.";EN_DICT["Aucun œuf"]="No egg";EN_DICT["Prochain œuf"]="Next egg";EN_DICT["Intact"]="Intact";EN_DICT["Fissuré"]="Cracked";EN_DICT["Va éclore"]="About to hatch";EN_DICT["Prêt à éclore"]="Ready to hatch";EN_DICT["Minutes gardées pour le prochain œuf"]="Minutes kept for the next egg";EN_DICT["Un œuf est prêt à éclore"]="An egg is ready to hatch";EN_DICT[" œufs sont prêts à éclore"]=" eggs are ready to hatch";EN_DICT["Faire éclore"]="Hatch";EN_DICT["Arrête la session pour les faire éclore."]="Stop the session to hatch them.";EN_DICT["File :"]="Queue:";EN_DICT["Reste concentré, ton œuf se réchauffe."]="Stay focused, your egg is warming up.";EN_DICT["Œufs en stock : "]="Eggs in stock: ";EN_DICT[" nouvel(s) œuf(s)"]=" new egg(s)";EN_DICT[" min ajoutées à ton œuf."]=" min added to your egg.";EN_DICT["Œufs pour un focus de "]="Eggs for a focus of ";EN_DICT[" : chaque durée a les siens."]=": each duration has its own.";EN_DICT["Planter un œuf "]="Plant an egg ";EN_DICT[" : aucun œuf, va au tirage"]=": no egg, go to the draw";EN_DICT["Pas d'œuf "]="No egg ";EN_DICT["Tente un tirage."]="Try a draw.";EN_DICT["Œuf simple"]="Plain egg";EN_DICT["Œuf des champs"]="Field egg";EN_DICT["Œuf de mare"]="Pond egg";EN_DICT["Œuf de sable"]="Sand egg";EN_DICT["Œuf de nid"]="Nest egg";EN_DICT["Œuf de forêt"]="Forest egg";EN_DICT["Œuf de glace"]="Ice egg";EN_DICT["Œuf de jungle"]="Jungle egg";EN_DICT["Œuf de brume"]="Mist egg";EN_DICT["Œuf de lagon"]="Lagoon egg";EN_DICT["Œuf de volcan"]="Volcano egg";EN_DICT["Œuf doré"]="Golden egg";EN_DICT["Œuf de lune"]="Moon egg";EN_DICT["Œuf de cristal"]="Crystal egg";EN_DICT["Œuf d'abysse"]="Abyss egg";EN_DICT["Œuf galactique"]="Galactic egg";EN_DICT["Œuf de phénix"]="Phoenix egg";EN_DICT["Œuf ancien"]="Ancient egg";EN_DICT["Œuf cosmique"]="Cosmic egg";EN_DICT["Œuf mythique"]="Mythic egg";EN_DICT["Œuf infini"]="Infinite egg";EN_DICT["Poussin"]="Chick";EN_DICT["Perroquet"]="Parrot";EN_DICT["Corbeau"]="Raven";EN_DICT["Flamant"]="Flamingo";EN_DICT["Phénix"]="Phoenix";EN_DICT["Chat roux"]="Ginger cat";EN_DICT["Chat noir"]="Black cat";EN_DICT["Siamois"]="Siamese";EN_DICT["Tigre"]="Tiger";EN_DICT["Chat galaxie"]="Galaxy cat";EN_DICT["Chien brun"]="Brown dog";EN_DICT["Dalmatien"]="Dalmatian";EN_DICT["Renard"]="Fox";EN_DICT["Loup"]="Wolf";EN_DICT["Loup de feu"]="Fire wolf";EN_DICT["Loup lunaire"]="Moon wolf";EN_DICT["Lapin blanc"]="White rabbit";EN_DICT["Lapin brun"]="Brown rabbit";EN_DICT["Lapin des neiges"]="Snow rabbit";EN_DICT["Lapin d'or"]="Golden rabbit";EN_DICT["Lapin lunaire"]="Moon rabbit";EN_DICT["Ours brun"]="Brown bear";EN_DICT["Panda"]="Panda";EN_DICT["Ours polaire"]="Polar bear";EN_DICT["Koala"]="Koala";EN_DICT["Ours étoilé"]="Star bear";EN_DICT["Grenouille"]="Frog";EN_DICT["Rainette"]="Tree frog";EN_DICT["Crapaud"]="Toad";EN_DICT["Grenouille dorée"]="Golden frog";EN_DICT["Grenouille cristal"]="Crystal frog";EN_DICT["Poisson rouge"]="Goldfish";EN_DICT["Poisson bleu"]="Blue fish";EN_DICT["Poisson-lune"]="Moonfish";EN_DICT["Koï"]="Koi";EN_DICT["Poisson étoilé"]="Star fish";EN_DICT["Pingouin"]="Penguin";EN_DICT["Hibou"]="Owl";EN_DICT["Chouette des neiges"]="Snowy owl";EN_DICT["Hibou nocturne"]="Night owl";EN_DICT["Manchot empereur"]="Emperor penguin";EN_DICT["Lézard"]="Lizard";EN_DICT["Dino bleu"]="Blue dino";EN_DICT["Drake rouge"]="Red drake";EN_DICT["Dragon d'or"]="Golden dragon";EN_DICT["Dragon de glace"]="Ice dragon";EN_DICT["Slime vert"]="Green slime";EN_DICT["Slime rose"]="Pink slime";EN_DICT["Slime bleu"]="Blue slime";EN_DICT["Slime magma"]="Magma slime";EN_DICT["Slime galaxie"]="Galaxy slime";EN_DICT["Tortue"]="Turtle";EN_DICT["Tortue de mer"]="Sea turtle";EN_DICT["Tortue dorée"]="Golden turtle";EN_DICT["Tortue cristal"]="Crystal turtle";EN_DICT['Plein écran auto : oui']='Auto fullscreen: on';EN_DICT['Plein écran auto : non']='Auto fullscreen: off';
+var EN_DICT={"aujourd'hui": "today", "Choisis une graine": "Pick a seed", "Chaque graine utilisée donne une planète qui grandit avec ton focus, puis rejoint ton système solaire. La Terra est toujours disponible.": "Each seed you use grows into a planet as you focus, then joins your solar system. Terra is always available.", "Temps de focus pour la terminer": "Focus time to finish it", "Ou ton propre temps :": "Or your own time:", "Tirer de nouvelles graines": "Draw new seeds", "Fermer": "Close", "Durée en minutes": "Duration in minutes", "Longue pause (min)": "Long break (min)", "Longue pause après": "Long break after", "À chaque fin de phase, une alarme sonne et tu lances toi-même la pause ou le focus suivant. Chaque focus terminé est ajouté à ton œuf.": "At the end of each phase an alarm rings and you start the next break or focus yourself. Each finished focus is added to your planet.", "Le chrono compte vers le haut, sans limite. Les minutes complètes sont ajoutées à ton œuf quand tu termines.": "The stopwatch counts up with no limit. Full minutes are added to your planet when you finish.", "Matière (facultatif)": "Subject (optional)", "Ajouter": "Add", "Lancer le focus": "Start focus", "Lancer la pause": "Start break", "Lancer la longue pause": "Start long break", "Arrêter": "Stop", "Terminer et compter": "Finish and count", "Terminer": "Finish", "Changer de type de planète": "Change planet type", "Concentre-toi pour gagner des poussières d'étoiles et tirer de nouveaux œufs.": "Focus to earn stardust and draw new seeds.", "Tirer": "Draw", "Probabilités": "Odds", "Mes planètes": "My planets", "7 derniers jours": "Last 7 days", "Régularité, 12 semaines": "Consistency, 12 weeks", "Termine ta première planète pour la voir tourner autour du soleil.": "Finish your first planet to see it orbit the sun.", "Touche une case pour voir le détail.": "Tap a square for details.", "Moins": "Less", "Plus": "More", "Temps par matière": "Time per subject", "Mes données": "My data", "Sauvegarde sur cet appareil.": "Saved on this device.", "Sauvegarde sur cet appareil uniquement.": "Saved on this device only.", "Sauvegarde sur cet appareil": "Saved on this device", "Copier": "Copy", "Importer": "Import", "Synchro GitHub": "GitHub sync", "Colle ton jeton GitHub (droit « gist ») pour synchroniser tes appareils.": "Paste your GitHub token (“gist” scope) to sync your devices.", "Activer": "Enable", "Désactiver": "Disable", "Tout effacer": "Erase everything", "Tirage": "Draw", "Système": "System", "Sons : oui": "Sounds: on", "Sons : non": "Sounds: off", "Plein écran": "Fullscreen", "Continuer": "Continue", "Planète terminée": "Planet finished", "Envoyer dans le système": "Send to the solar system", "Ouvrir le menu": "Open menu", "Poussières d'étoiles": "Stardust", "Poussières d’étoiles": "Stardust", "Temps de focus personnalisé en minutes": "Custom focus time in minutes", "Ta planète en cours": "Your current planet", "Retirer 5 minutes": "Remove 5 minutes", "Ajouter 5 minutes": "Add 5 minutes", "Ta durée en minutes": "Your duration in minutes", "Nombre de focus avant la longue pause": "Focus sessions before the long break", "Nom de la nouvelle matière": "New subject name", "Nom de la matière": "Subject name", "Tirage de graines": "Seed draw", "Système solaire": "Solar system", "Ton système solaire": "Your solar system", "Nom de la planète": "Planet name", "Statistiques": "Statistics", "Minutes de focus par jour sur les 7 derniers jours, par matière": "Focus minutes per day over the last 7 days, by subject", "Données exportées ou à importer": "Exported data or data to import", "Colle ici une sauvegarde pour l'importer.": "Paste a backup here to import it.", "Jeton GitHub (ghp_… ou github_pat_…)": "GitHub token (ghp_… or github_pat_…)", "Résultat du tirage": "Draw result", "Détails de la planète": "Planet details", "Géante": "Giant", "Annelée": "Ringed", "Abysse": "Abyss", "Corail": "Coral", "Néon": "Neon", "Obsidienne": "Obsidian", "Cristal": "Crystal", "Toxique": "Toxic", "Soleil": "Sun", "Givre": "Frost", "Commun": "Common", "Épique": "Epic", "Légendaire": "Legendary", "Travail": "Work", "Études": "Studies", "Lecture": "Reading", "Projet": "Project", "Planète": "Planet", "Synchronisé via GitHub : tu retrouves tout sur tes autres appareils.": "Synced via GitHub: everything is on your other devices.", "Synchronisé avec ton compte : tu retrouves tout sur tes autres appareils.": "Synced with your account: everything is on your other devices.", "Synchronisé via GitHub": "Synced via GitHub", "Synchronisé avec ton compte": "Synced with your account", "Synchronisation en échec": "Sync failed", "La synchronisation a échoué. Tes données restent sur cet appareil et seront renvoyées au prochain changement.": "Sync failed. Your data stays on this device and will be resent at the next change.", "Synchro GitHub : connexion…": "GitHub sync: connecting…", "Synchro GitHub active : données récupérées.": "GitHub sync active: data retrieved.", "Synchro GitHub active.": "GitHub sync active.", "Jeton refusé (401) : recopie-le en entier, sans espace.": "Token refused (401): copy it in full, with no spaces.", "Droit manquant (": "Missing permission (", ") : crée un jeton « classic » avec la case gist cochée.": "): create a “classic” token with the gist box ticked.", "GitHub a répondu une erreur (": "GitHub returned an error (", "Connexion à GitHub bloquée (": "GitHub connection blocked (", "). Ouvre l'appli depuis son adresse github.io, pas depuis Claude.": "). Open the app from its github.io address, not from Claude.", "Colle d'abord ton jeton.": "Paste your token first.", "Synchro GitHub désactivée (les données restent sur cet appareil).": "GitHub sync disabled (data stays on this device).", " sur ": " of ", "Prochain stade dans ": "Next stage in ", "Encore ": "Still ", "Embryon": "Embryo", "Jeune planète": "Young planet", "Planète mûre": "Mature planet", "Terminée le": "Finished on", "Terminée": "Finished", "Épique ou mieux garanti dans ": "Epic or better guaranteed in ", " tirage(s) · Légendaire dans ": " draw(s) · Legendary in ", "Il te manque ": "You're missing ", " poussières d'étoiles. Chaque minute de focus t'en rapporte une.": " stardust. Each focus minute earns you one.", "NOUVEAU": "NEW", "Graines en stock : ": "Seeds in stock: ", "Meilleure rareté : ": "Best rarity: ", " nouvelle(s) planète(s)": " new planet(s)", " chacun": " each", "Un tirage coûte ": "One draw costs ", " poussières d'étoiles (×10 pour ": " stardust (×10 for ", "). Un œuf donne un animal au hasard parmi ceux qu\'il contient : tu le perds en le plantant, les doublons servent à en couver plusieurs.": "). A seed gives one planet: you lose it when planting, and duplicates let you grow several.", "Garanties : au moins un Épique tous les 10 tirages, un Légendaire tous les 40 au plus. La Terra n'est pas dans le tirage et reste illimitée.": "Guarantees: at least one Epic every 10 draws, one Legendary every 40 at most. Terra is not in the draw and stays unlimited.", "illimitée": "unlimited", "Planter une graine ": "Plant a seed ", " : aucune graine, va au tirage": ": no seed, go to the draw", "Pas de graine ": "No seed ", "de ce type": "of this type", ". Tente un tirage.": ". Try a draw.", "Minuteur · ": "Timer · ", "Pomodoro · ": "Pomodoro · ", "Lancer le minuteur": "Start timer", "Lancer le pomodoro": "Start pomodoro", "Lancer le chrono": "Start stopwatch", "Minuteur": "Timer", "Chrono": "Stopwatch", "Reprendre": "Resume", "Lancer le focus n°": "Start focus #", "Arrêter le pomodoro": "Stop pomodoro", "En cours : ": "Running: ", "Reste concentré, la planète grandit.": "Stay focused, the planet is growing.", "Focus n°": "Focus #", "Longue pause, souffle un peu.": "Long break, catch your breath.", "Pause, souffle un peu.": "Break, catch your breath.", " focus terminés": " focus finished", " focus terminé": " focus finished", "Les minutes complètes sont comptées à la fin (1 min minimum).": "Full minutes are counted at the end (1 min minimum).", "Pause terminée. Lance le focus quand tu es prêt.": "Break over. Start the focus when you're ready.", "Focus terminé ! Souffle, puis lance la pause quand tu veux. ": "Focus done! Take a breath, then start the break when you like. ", "Supprimer la matière ": "Delete subject ", "Matière ": "Subject ", "+ Ajouter": "+ Add", "Ajouter une matière": "Add a subject", "Terminé": "Done", "Modifier": "Edit", "Notification multimédia : active": "Media notification: active", "Notification multimédia : bloquée par le navigateur": "Media notification: blocked by the browser", "Notification multimédia : démarre avec une session": "Media notification: starts with a session", "Pause terminée · lance le focus": "Break over · start the focus", "Focus terminé · lance la pause": "Focus done · start the break", "Pause terminée": "Break over", "Focus terminé": "Focus done", "Ouvre Couvée pour lancer la suite": "Open Couvée to start the next one", "Couvée · en pause": "Couvée · paused", "Reprends quand tu es prêt": "Resume when you're ready", "Couvée · chrono en cours": "Couvée · stopwatch running", "Lancé à ": "Started at ", "Couvée · focus en cours": "Couvée · focus running", "Couvée · pause en cours": "Couvée · break running", "Fin à ": "Ends at ", " écoulées": " elapsed", " restantes": " left", "Longue pause": "Long break", "Confirmer l'effacement": "Confirm erasing", "Confirmer": "Confirm", "Temps écoulé !": "Time's up!", "Ton minuteur s'est terminé pendant ton absence : ": "Your timer ended while you were away: ", " min ajoutées à ton œuf.": " min added to your planet.", "Pendant ton absence, ": "While you were away, ", " min de focus ont été comptées.": " focus min were counted.", "Ton pomodoro a continué pendant ton absence.": "Your pomodoro kept going while you were away.", "Pause terminée. Lance le focus quand tu veux.": "Break over. Start the focus whenever you like.", "Focus terminé. Lance ta pause quand tu veux.": "Focus done. Start your break whenever you like.", "Dernier focus terminé, œuf prêt.": "Last focus done, egg ready.", " poussières d'étoiles · ": " stardust · ", " de focus. Bonus : +": " of focus. Bonus: +", " poussières d'étoiles. Donne-lui un nom.": " stardust. Give it a name.", " poussières d'étoiles": " stardust", "Réserve": "Reserve", " · terminée le ": " · finished on ", "Temps total": "Total time", "Séances": "Sessions", "Jours de travail": "Days worked", "Période": "Period", "Journal de travail": "Work log", "Pas de journal pour cette planète : elle a été terminée avant l'ajout du suivi. Les prochaines garderont chaque séance.": "No log for this planet: it was finished before tracking was added. Future ones will keep every session.", "Aujourd'hui": "Today", "30 jours": "30 days", "7 jours": "7 days", "Tout": "All", " jours": " days", " jour": " day", "Série en cours": "Current streak", "Planètes terminées": "Finished planets", "Sans matière": "No subject", "aucun focus": "no focus", "Aucune session sur cette période. Choisis une matière avant de lancer le focus pour voir où passe ton temps.": "No session in this period. Pick a subject before starting a focus to see where your time goes.", "Meilleur jour": "Best day", "Session la plus longue": "Longest session", "Moyenne par jour actif": "Average per active day", "Données effacées.": "Data erased.", "Sauvegarde copiée.": "Backup copied.", "Texte sélectionné : copie-le à la main.": "Text selected: copy it manually.", "Données importées.": "Data imported.", "Import impossible : colle d'abord une sauvegarde copiée depuis Couvée.": "Import failed: paste a backup copied from Couvée first.", "Paramètres": "Settings", "Langue": "Language", "Couleur d'accentuation": "Accent color", "Son et affichage": "Sound and display", "À propos": "About", "Cyan": "Cyan", "Jaune": "Yellow", "Bleu": "Blue", "Violet": "Purple", "Rose": "Pink", "Vert": "Green", "Orange": "Orange", "Rouge": "Red", "Lundi": "Monday", " min": " min", " tirages": " draws", "NEW": "NEW", "Planètes": "Planets"};EN_DICT['Cendre']='Ash';EN_DICT['Lagon']='Lagoon';EN_DICT['Brume']='Mist';EN_DICT['Ambre']='Amber';EN_DICT['Glacier']='Glacier';EN_DICT['Rouille']='Rust';EN_DICT['Braise']='Ember';EN_DICT['Tempête']='Storm';EN_DICT['Jade']='Jade';EN_DICT['Basalte']='Basalt';EN_DICT['Aurore']='Aurora';EN_DICT['Opale']='Opal';EN_DICT['Nébuleuse']='Nebula';EN_DICT['Soufre']='Sulfur';EN_DICT['Lune']='Moon';EN_DICT['Éclipse']='Eclipse';EN_DICT['Améthyste']='Amethyst';EN_DICT['Titan']='Titan';EN_DICT['Quasar']='Quasar';EN_DICT['Émeraude']='Emerald';EN_DICT['Solaire']='Solar';EN_DICT['Cosmos']='Cosmos';EN_DICT['Perle']='Pearl';EN_DICT['Planètes pour un focus de ']='Planets for a focus of ';EN_DICT[' : chaque durée a les siennes.']=': each duration has its own.';EN_DICT['moins d\'1 h']='under 1 h';EN_DICT['1 h à 2 h']='1 h to 2 h';EN_DICT['2 h à 3 h']='2 h to 3 h';EN_DICT['3 h à 5 h']='3 h to 5 h';EN_DICT['5 h et plus']='5 h and more';
+EN_DICT[' min gardées sur ton œuf · +']=' min kept on your egg · +';EN_DICT['Moins d\'1 min : rien à garder.']='Under 1 min: nothing to keep.';EN_DICT["Choisis un œuf"]="Pick an egg";EN_DICT["Chaque œuf couve pendant ton focus, puis éclot en un animal pour ton zoo. L'œuf simple est toujours disponible."]="Each egg incubates while you focus, then hatches into an animal for your zoo. The plain egg is always available.";EN_DICT["Temps de focus pour le faire éclore"]="Focus time to hatch it";EN_DICT["Tirer de nouveaux œufs"]="Draw new eggs";EN_DICT["Annuler"]="Cancel";EN_DICT["Ton œuf en cours"]="Your current egg";EN_DICT["Changer d'œuf"]="Change egg";EN_DICT["Ajouter un œuf à la file"]="Add an egg to the queue";EN_DICT["Planter un œuf"]="Plant an egg";EN_DICT["Chaque focus terminé est ajouté à ton œuf."]="Each finished focus is added to your egg.";EN_DICT["Les minutes complètes sont ajoutées à ton œuf quand tu termines."]="Full minutes are added to your egg when you finish.";EN_DICT["Tirage d'œufs"]="Egg draw";EN_DICT["Concentre-toi pour gagner des poussières d'étoiles et tirer de nouveaux œufs."]="Focus to earn stardust and draw new eggs.";EN_DICT["Zoo"]="Zoo";EN_DICT["Ton zoo"]="Your zoo";EN_DICT["Fais éclore ton premier œuf pour peupler le zoo."]="Hatch your first egg to fill the zoo.";EN_DICT["Décorer le zoo"]="Decorate the zoo";EN_DICT["Terminer la déco"]="Finish decorating";EN_DICT["Mon zoo"]="My zoo";EN_DICT["Sol"]="Ground";EN_DICT["Boutique"]="Shop";EN_DICT["Bestiaire"]="Bestiary";EN_DICT["Prairie"]="Meadow";EN_DICT["Désert"]="Desert";EN_DICT["Neige"]="Snow";EN_DICT["Nuit"]="Night";EN_DICT["Un œuf éclot !"]="An egg is hatching!";EN_DICT["Touche l'œuf pour accélérer."]="Tap the egg to speed up.";EN_DICT["Ajouter au zoo"]="Add to the zoo";EN_DICT["Nom de l'animal"]="Animal name";EN_DICT["Détails de l'animal"]="Animal details";EN_DICT["Animaux éclos"]="Hatched animals";EN_DICT["Éclos le"]="Hatched on";EN_DICT["Sorti de"]="Came from";EN_DICT["Temps de couvaison"]="Incubation time";EN_DICT["Pas de journal pour cet animal."]="No log for this animal.";EN_DICT["Aucun œuf"]="No egg";EN_DICT["Prochain œuf"]="Next egg";EN_DICT["Intact"]="Intact";EN_DICT["Fissuré"]="Cracked";EN_DICT["Va éclore"]="About to hatch";EN_DICT["Prêt à éclore"]="Ready to hatch";EN_DICT["Minutes gardées pour le prochain œuf"]="Minutes kept for the next egg";EN_DICT["Un œuf est prêt à éclore"]="An egg is ready to hatch";EN_DICT[" œufs sont prêts à éclore"]=" eggs are ready to hatch";EN_DICT["Faire éclore"]="Hatch";EN_DICT["Arrête la session pour les faire éclore."]="Stop the session to hatch them.";EN_DICT["File :"]="Queue:";EN_DICT["Reste concentré, ton œuf se réchauffe."]="Stay focused, your egg is warming up.";EN_DICT["Œufs en stock : "]="Eggs in stock: ";EN_DICT[" nouvel(s) œuf(s)"]=" new egg(s)";EN_DICT[" min ajoutées à ton œuf."]=" min added to your egg.";EN_DICT["Œufs pour un focus de "]="Eggs for a focus of ";EN_DICT[" : chaque durée a les siens."]=": each duration has its own.";EN_DICT["Planter un œuf "]="Plant an egg ";EN_DICT[" : aucun œuf, va au tirage"]=": no egg, go to the draw";EN_DICT["Pas d'œuf "]="No egg ";EN_DICT["Tente un tirage."]="Try a draw.";EN_DICT["Œuf simple"]="Plain egg";EN_DICT["Œuf des champs"]="Field egg";EN_DICT["Œuf de mare"]="Pond egg";EN_DICT["Œuf de sable"]="Sand egg";EN_DICT["Œuf de nid"]="Nest egg";EN_DICT["Œuf de forêt"]="Forest egg";EN_DICT["Œuf de glace"]="Ice egg";EN_DICT["Œuf de jungle"]="Jungle egg";EN_DICT["Œuf de brume"]="Mist egg";EN_DICT["Œuf de lagon"]="Lagoon egg";EN_DICT["Œuf de volcan"]="Volcano egg";EN_DICT["Œuf doré"]="Golden egg";EN_DICT["Œuf de lune"]="Moon egg";EN_DICT["Œuf de cristal"]="Crystal egg";EN_DICT["Œuf d'abysse"]="Abyss egg";EN_DICT["Œuf galactique"]="Galactic egg";EN_DICT["Œuf de phénix"]="Phoenix egg";EN_DICT["Œuf ancien"]="Ancient egg";EN_DICT["Œuf cosmique"]="Cosmic egg";EN_DICT["Œuf mythique"]="Mythic egg";EN_DICT["Œuf infini"]="Infinite egg";EN_DICT["Poussin"]="Chick";EN_DICT["Perroquet"]="Parrot";EN_DICT["Corbeau"]="Raven";EN_DICT["Flamant"]="Flamingo";EN_DICT["Phénix"]="Phoenix";EN_DICT["Chat roux"]="Ginger cat";EN_DICT["Chat noir"]="Black cat";EN_DICT["Siamois"]="Siamese";EN_DICT["Tigre"]="Tiger";EN_DICT["Chat galaxie"]="Galaxy cat";EN_DICT["Chien brun"]="Brown dog";EN_DICT["Dalmatien"]="Dalmatian";EN_DICT["Renard"]="Fox";EN_DICT["Loup"]="Wolf";EN_DICT["Loup de feu"]="Fire wolf";EN_DICT["Loup lunaire"]="Moon wolf";EN_DICT["Lapin blanc"]="White rabbit";EN_DICT["Lapin brun"]="Brown rabbit";EN_DICT["Lapin des neiges"]="Snow rabbit";EN_DICT["Lapin d'or"]="Golden rabbit";EN_DICT["Lapin lunaire"]="Moon rabbit";EN_DICT["Ours brun"]="Brown bear";EN_DICT["Panda"]="Panda";EN_DICT["Ours polaire"]="Polar bear";EN_DICT["Koala"]="Koala";EN_DICT["Ours étoilé"]="Star bear";EN_DICT["Grenouille"]="Frog";EN_DICT["Rainette"]="Tree frog";EN_DICT["Crapaud"]="Toad";EN_DICT["Grenouille dorée"]="Golden frog";EN_DICT["Grenouille cristal"]="Crystal frog";EN_DICT["Poisson rouge"]="Goldfish";EN_DICT["Poisson bleu"]="Blue fish";EN_DICT["Poisson-lune"]="Moonfish";EN_DICT["Koï"]="Koi";EN_DICT["Poisson étoilé"]="Star fish";EN_DICT["Pingouin"]="Penguin";EN_DICT["Hibou"]="Owl";EN_DICT["Chouette des neiges"]="Snowy owl";EN_DICT["Hibou nocturne"]="Night owl";EN_DICT["Manchot empereur"]="Emperor penguin";EN_DICT["Lézard"]="Lizard";EN_DICT["Dino bleu"]="Blue dino";EN_DICT["Drake rouge"]="Red drake";EN_DICT["Dragon d'or"]="Golden dragon";EN_DICT["Dragon de glace"]="Ice dragon";EN_DICT["Slime vert"]="Green slime";EN_DICT["Slime rose"]="Pink slime";EN_DICT["Slime bleu"]="Blue slime";EN_DICT["Slime magma"]="Magma slime";EN_DICT["Slime galaxie"]="Galaxy slime";EN_DICT["Tortue"]="Turtle";EN_DICT["Tortue de mer"]="Sea turtle";EN_DICT["Tortue dorée"]="Golden turtle";EN_DICT["Tortue cristal"]="Crystal turtle";EN_DICT["Apparence"]="Appearance";EN_DICT["Thème de l'appli"]="App theme";EN_DICT["Sombre"]="Dark";EN_DICT["Clair"]="Light";EN_DICT["Ciel du zoo"]="Zoo sky";EN_DICT["Ciel"]="Sky";EN_DICT["Jour"]="Day";EN_DICT["Auto"]="Auto";EN_DICT['Plein écran auto : oui']='Auto fullscreen: on';EN_DICT['Plein écran auto : non']='Auto fullscreen: off';
 EN_DICT['Passer la pause']='Skip break';EN_DICT['Passer la longue pause']='Skip long break';
-EN_DICT['Ta planète a grandi ! Ouvre Orbite pour choisir une autre graine.']='Your planet has grown! Open Orbite to pick another seed.';
+EN_DICT['Ta planète a grandi ! Ouvre Couvée pour choisir une autre graine.']='Your planet has grown! Open Couvée to pick another seed.';
 EN_DICT['LÉGENDAIRE']='LEGENDARY';EN_DICT['ÉPIQUE']='EPIC';EN_DICT['COMMUN']='COMMON';
 var EN_KEYS=Object.keys(EN_DICT).sort(function(a,b){return b.length-a.length});
 var EN_RE=new RegExp(EN_KEYS.map(function(k){var e=k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return (/^[A-Za-zÀ-ÿ]/.test(k)?'(?<![A-Za-zÀ-ÿ])':'')+e}).join('|'),'g');
-var EN_RX=[[/Orbite (\d)/g,'Orbit $1'],[/ · Orbite$/,' · Orbit'],[/^Orbite$/,'Orbit']];
+var EN_RX=[];
 function trStr(t){
   if(lang==='fr'||!/[A-Za-zÀ-ÿ]/.test(t))return t;
   var o=t.replace(EN_RE,function(m){return EN_DICT[m]});
@@ -1052,10 +1118,10 @@ function applyLang(l){
   lang=(l==='en')?'en':'fr';LOC=lang==='en'?'en-GB':'fr-FR';
   document.documentElement.lang=lang;
   trTree(document.body);
-  try{document.title='Orbite'}catch(e){}
+  try{document.title='Couvée'}catch(e){}
 }
 function normLog(l){return Array.isArray(l)?l.filter(function(x){return x&&typeof x.t==='number'&&typeof x.m==='number'}).slice(-400).map(function(x){return {t:x.t,m:x.m,g:String(x.g||'').slice(0,30)}}):[]}
-function defaults(){return {v:2,subjects:defaultSubjects(),coins:0,sfx:true,unlocked:['simple'],seeds:{},queue:[],ready:[],zoo:[],decor:[],stock:{},theme:'prairie',themes:['prairie'],seen:[],pity:{e:0,l:0},dur:25,mode:'timer',pomo:{work:25,brk:5,long:15,every:4},goalPref:120,lastTag:'',current:null,sessions:[],carry:0,lang:(/^en/i.test(navigator.language||'')?'en':'fr'),accent:'cyan',afs:!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700),updatedAt:0}}
+function defaults(){return {v:2,subjects:defaultSubjects(),coins:0,sfx:true,unlocked:['simple'],seeds:{},queue:[],ready:[],zoo:[],decor:[],stock:{},theme:'prairie',themes:['prairie'],seen:[],pity:{e:0,l:0},dur:25,mode:'timer',pomo:{work:25,brk:5,long:15,every:4},goalPref:120,lastTag:'',current:null,sessions:[],carry:0,lang:(/^en/i.test(navigator.language||'')?'en':'fr'),accent:'cyan',appTheme:'dark',sky:'day',afs:!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700),updatedAt:0}}
 function normalize(o){
   var s=defaults();if(!o||typeof o!=='object')return s;
   if(typeof o.dur==='number')s.dur=clamp(Math.round(o.dur),1,600);
@@ -1069,6 +1135,8 @@ function normalize(o){
   if(typeof o.updatedAt==='number')s.updatedAt=o.updatedAt;
   if(o.lang==='fr'||o.lang==='en')s.lang=o.lang;
   if(typeof o.afs==='boolean')s.afs=o.afs;
+  if(o.appTheme==='light'||o.appTheme==='dark')s.appTheme=o.appTheme;
+  if(['day','night','auto'].indexOf(o.sky)>=0)s.sky=o.sky;
   if(typeof o.accent==='string'&&ACCENTS[o.accent])s.accent=o.accent;
   var old=!(o.v>=2);
   function okType(t){return typeof t==='string'&&TYPES.some(function(T){return T.id===t})}
@@ -1225,6 +1293,13 @@ $('ghOff').addEventListener('click',function(){
 
 
 function renderSettings(){
+  var uc=$('uiChips');uc.textContent='';
+  [['dark','Sombre'],['light','Clair']].forEach(function(x){
+    var b=h('button',{'class':'chip','aria-pressed':String(state.appTheme===x[0]),text:x[1]});
+    b.addEventListener('click',function(){state.appTheme=x[0];save();renderAll()});
+    uc.appendChild(b);
+  });
+  fillSky($('skyChips'));
   var lc=$('langChips');lc.textContent='';
   [['fr','Français'],['en','English']].forEach(function(x){
     var b=h('button',{'class':'chip','aria-pressed':String(state.lang===x[0]),text:x[1]});
@@ -1238,7 +1313,7 @@ function renderSettings(){
     b.addEventListener('click',function(){state.accent=id;save();applyAccent(id);renderSettings();if(view==='sys')drawZoo()});
     sw.appendChild(b);
   });
-  $('ver').textContent='Orbite v'+APP_VERSION;$('verS').textContent='Orbite v'+APP_VERSION;
+  $('ver').textContent='Couvée v'+APP_VERSION;$('verS').textContent='Couvée v'+APP_VERSION;
 }
 
 /* ---------- Utilitaires de date et de format ---------- */
@@ -1306,7 +1381,15 @@ $('menuBtn').addEventListener('click',function(){drawer(!$('drawer').classList.c
 $('scrim').addEventListener('click',function(){drawer(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){drawer(false);if(setOpen){setOpen=false;renderFocus()}}});
 function showAct(){return !pickMode&&!!(state.current||run)}
-function updImm(){document.body.classList.toggle('imm',(view==='focus'&&showAct())||view==='sys')}
+function updImm(){document.body.classList.toggle('imm',(view==='focus'&&showAct())||view==='sys');document.body.classList.toggle('fbg',view==='focus'&&showAct())}
+var dAniI=0,dAniN=0;
+function dAniDraw(){
+  var cv=$('dAni');if(!cv)return;dAniN++;
+  if(!$('drawer').classList.contains('open')&&!(window.matchMedia&&matchMedia('(min-width:1000px) and (pointer:fine)').matches))return;
+  if(state.zoo.length){var a=state.zoo[dAniI%state.zoo.length];drawAnimal(cv,aniById(a.a),dAniN>>1)}
+  else drawEgg(cv,TYPES[0],dAniN%30<4?2:0,dAniN>>1);
+}
+$('dAni').addEventListener('click',function(){dAniI=Math.floor(Math.random()*Math.max(1,state.zoo.length));sfx('tap')});
 (function(){var q=5,sh=[];for(var i=0;i<70;i++){q=(q*16807)%2147483647;var x=q%1000/10;q=(q*16807)%2147483647;var y=q%1000/10;sh.push(x.toFixed(1)+'vw '+y.toFixed(1)+'vh 0 0 rgba(205,212,222,'+(i%4?0.28:0.75)+')')}$('bgStars').style.boxShadow=sh.join(',')})();
 
 
@@ -1483,13 +1566,13 @@ function updateClock(ms){
   var s=Math.max(0,up?Math.floor(ms/1000):Math.ceil(ms/1000));
   var t=pad(Math.floor(s/60))+':'+pad(s%60);
   $('clock').textContent=t;
-  document.title=(runState()==='idle'?'Orbite':t+' · Orbite');
+  document.title=(runState()==='idle'?'Couvée':t+' · Couvée');
   mediaTick(t);
 }
 function renderFocus(){
   var cur=state.current,act=showAct();
   $('picker').hidden=act;$('active').hidden=!act;
-  if(!act){setOpen=false;renderPicker();updateClock(idleMs());document.title='Orbite';updImm();return}
+  if(!act){setOpen=false;renderPicker();updateClock(idleMs());document.title='Couvée';updImm();return}
   updImm();
   var T=cur?typeById(cur.type):TYPES[0],lm=liveMin(),st=cur?stageOf({minutes:lm,goal:cur.goal}):0;lastStage=st;
   $('pType').textContent=cur?T.name:'Aucun œuf';$('pStage').textContent=cur?STAGE_NAMES[st]:'Prochain œuf';
@@ -1742,10 +1825,10 @@ function liveNote(){
     var key='',title='',body='';
     if(run){
       var rs=runState(),md=run.mode||'timer',tg=run.tag?' · '+run.tag:'';
-      if(rs==='wait'){title=run.phase==='work'?'Pause terminée':'Focus terminé';body='Ouvre Orbite pour lancer la suite'+tg}
-      else if(rs==='paused'){title='Orbite · en pause';body='Reprends quand tu es prêt'+tg}
-      else if(md==='stopwatch'){title='Orbite · chrono en cours';body='Lancé à '+hhmm(run.startAt||Date.now())+tg}
-      else{title='Orbite · '+(md==='pomo'&&run.phase!=='work'?'pause':'focus')+' en cours';body='Fin à '+hhmm(run.endAt)+tg}
+      if(rs==='wait'){title=run.phase==='work'?'Pause terminée':'Focus terminé';body='Ouvre Couvée pour lancer la suite'+tg}
+      else if(rs==='paused'){title='Couvée · en pause';body='Reprends quand tu es prêt'+tg}
+      else if(md==='stopwatch'){title='Couvée · chrono en cours';body='Lancé à '+hhmm(run.startAt||Date.now())+tg}
+      else{title='Couvée · '+(md==='pomo'&&run.phase!=='work'?'pause':'focus')+' en cours';body='Fin à '+hhmm(run.endAt)+tg}
       key=title+'|'+body;
     }
     if(key===lnKey)return;lnKey=key;
@@ -1762,7 +1845,7 @@ function mediaTick(t){
     var rs=runState(),md=run.mode||'timer',title;
     if(rs==='wait')title=run.phase==='work'?'Pause terminée · lance le focus':'Focus terminé · lance la pause';
     else title=md==='stopwatch'?t+' écoulées':t+' restantes';
-    var tag='Orbite'+(run.tag?' · '+run.tag:'');
+    var tag='Couvée'+(run.tag?' · '+run.tag:'');
     var album=md==='pomo'?(run.phase==='work'?'Focus n°'+(run.cycle+1):run.phase==='long'?'Longue pause':'Pause'):(md==='timer'?'Minuteur':'Chrono');
     var key=title+'|'+album+'|'+rs;
     if(key===lastMS)return;lastMS=key;
@@ -1862,7 +1945,7 @@ function credit(m,tag,ts){
 function notify(msg){
   ring();try{if(navigator.vibrate)navigator.vibrate([300,150,300,150,300])}catch(e){}
   try{if(window.Notification&&Notification.permission==='granted'){var o={body:tr(msg||'Temps écoulé !'),tag:'orbite-end',renotify:true,icon:'icon.png',vibrate:[300,150,300]};
-    if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification('Orbite',o)}).catch(function(){try{new Notification('Orbite',o)}catch(e){}});else new Notification('Orbite',o)}}catch(e){}
+    if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification('Couvée',o)}).catch(function(){try{new Notification('Couvée',o)}catch(e){}});else new Notification('Couvée',o)}}catch(e){}
 }
 var toastTimer=null;
 function toast(msg){
@@ -1949,7 +2032,7 @@ function announceReady(){
   sfx('egg');toast(msg);
   try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
   if(document.hidden){
-    try{if(window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification('Orbite',{body:tr(msg+' Arrête ta session pour les faire éclore.'),tag:'orbite-grow',renotify:true,icon:'icon.png',vibrate:[200,100,200]})})}catch(e){}
+    try{if(window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification('Couvée',{body:tr(msg+' Arrête ta session pour les faire éclore.'),tag:'orbite-grow',renotify:true,icon:'icon.png',vibrate:[200,100,200]})})}catch(e){}
   }
 }
 function checkComplete(){
@@ -2036,23 +2119,24 @@ function zooStep(){
     z.x+=dx/d*0.006;z.y+=dy/d*0.0065;z.dir=dx<0?-1:1;z.mv=1;
   });
 }
-function drawZoo(){
-  var cv=$('sys');if(!cv||view!=='sys')return;
+function skyNight(){var m=state.sky;if(m==='night')return true;if(m==='auto'){var hh=new Date().getHours();return hh<7||hh>=19}return false}
+function drawZoo(cv){
+  cv=cv||$('sys');if(!cv)return;
   var cw=cv.clientWidth,ch=cv.clientHeight;if(cw<20||ch<20)return;
   var SC=Math.max(3,Math.round(cw/170)),W=Math.ceil(cw/SC),H=Math.ceil(ch/SC);
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
-  var c=cv.getContext('2d'),T=THEMES[state.theme]||THEMES.prairie,hz=Math.floor(H*0.27);
+  var c=cv.getContext('2d'),T=THEMES[state.theme]||THEMES.prairie,hz=Math.floor(H*0.27),night=skyNight(),sk=night?['#141a3a','#232c5a']:T.sky,g0=night?mixc(T.g[0],'#0a1034',0.55):T.g[0],g1=night?mixc(T.g[1],'#0a1034',0.55):T.g[1],tf=night?mixc(T.tuft,'#0a1034',0.5):T.tuft,fc=night?mixc(T.fence,'#0a1034',0.5):T.fence;
   var imm=document.body.classList.contains('imm');
   zBox={ymin:Math.min(0.7,(hz+14)/H),ymax:Math.max(0.55,1-((imm?150:12)/SC)/H),SC:SC,W:W,H:H,cw:cw,ch:ch};
   c.imageSmoothingEnabled=false;
-  c.fillStyle=T.sky[0];c.fillRect(0,0,W,hz);
-  var b2=Math.floor(hz*0.55);c.fillStyle=T.sky[1];c.fillRect(0,b2,W,hz-b2);
-  if(T.stars){for(var i=0;i<26;i++){var sx=Math.floor(hsh(i,1,7)*W),sy=Math.floor(hsh(i,2,7)*hz*0.9);c.fillStyle=((i+Math.floor(zTick/9))%5===0)?'#ffffff':'#8a96c8';c.fillRect(sx,sy,1,1)}
-    c.fillStyle='#f4eec0';c.fillRect(W-24,6,7,7);c.fillStyle=T.sky[0];c.fillRect(W-21,5,6,6)}
+  c.fillStyle=sk[0];c.fillRect(0,0,W,hz);
+  var b2=Math.floor(hz*0.55);c.fillStyle=sk[1];c.fillRect(0,b2,W,hz-b2);
+  if(night){for(var i=0;i<26;i++){var sx=Math.floor(hsh(i,1,7)*W),sy=Math.floor(hsh(i,2,7)*hz*0.9);c.fillStyle=((i+Math.floor(zTick/9))%5===0)?'#ffffff':'#8a96c8';c.fillRect(sx,sy,1,1)}
+    c.fillStyle='#f4eec0';['..XXX..','.XXX...','XXX....','XXX....','XXX....','.XXX...','..XXX..'].forEach(function(r,ry){for(var rx=0;rx<7;rx++)if(r[rx]==='X')c.fillRect(W-24+rx,6+ry,1,1)})}
   else{c.fillStyle='rgba(255,255,255,0.85)';for(var k=0;k<3;k++){var cx=Math.floor(((zTick*0.25+k*W/2.4)%(W+50)))-25,cy=4+k*7;c.fillRect(cx,cy+2,22,4);c.fillRect(cx+4,cy,13,3);c.fillRect(cx+8,cy+5,12,2)}}
-  for(var y=hz;y<H;y+=8)for(var x=0;x<W;x+=8){c.fillStyle=(((x+y)>>3)%2)?T.g[0]:T.g[1];c.fillRect(x,y,8,8)}
-  c.fillStyle=T.tuft;for(var t=0;t<Math.floor(W*H/260);t++){var tx=Math.floor(hsh(t,3,11)*W),ty=hz+4+Math.floor(hsh(t,5,11)*(H-hz-4));c.fillRect(tx,ty,1,2);c.fillRect(tx+2,ty+1,1,2)}
-  c.fillStyle=T.fence;c.fillRect(0,hz-2,W,1);c.fillRect(0,hz+1,W,1);for(var fx=2;fx<W;fx+=14){c.fillRect(fx,hz-5,2,8)}
+  for(var y=hz;y<H;y+=8)for(var x=0;x<W;x+=8){c.fillStyle=(((x+y)>>3)%2)?g0:g1;c.fillRect(x,y,8,8)}
+  c.fillStyle=tf;for(var t=0;t<Math.floor(W*H/260);t++){var tx=Math.floor(hsh(t,3,11)*W),ty=hz+4+Math.floor(hsh(t,5,11)*(H-hz-4));c.fillRect(tx,ty,1,2);c.fillRect(tx+2,ty+1,1,2)}
+  c.fillStyle=fc;c.fillRect(0,hz-2,W,1);c.fillRect(0,hz+1,W,1);for(var fx=2;fx<W;fx+=14){c.fillRect(fx,hz-5,2,8)}
   var items=[];
   state.decor.forEach(function(d){var D=DECBY[d.k];if(!D)return;items.push({y:d.fy,f:function(){c.drawImage(decCanvas(D),Math.round(d.fx*W-D.w/2),Math.round(d.fy*H-D.h))}})});
   state.zoo.forEach(function(a){
@@ -2065,7 +2149,8 @@ function drawZoo(){
     }});
   });
   items.sort(function(a,b){return a.y-b.y}).forEach(function(i){i.f()});
-  if(decoMode){c.fillStyle='rgba(255,255,255,0.06)';for(var gx=0;gx<W;gx+=16)c.fillRect(gx,hz,1,H-hz)}
+  if(night){c.fillStyle='rgba(10,16,64,0.2)';c.fillRect(0,hz,W,H-hz)}
+  if(decoMode&&cv.id==='sys'){c.fillStyle='rgba(255,255,255,0.06)';for(var gx=0;gx<W;gx+=16)c.fillRect(gx,hz,1,H-hz)}
 }
 function renderSystem(){
   zooSync();
@@ -2083,7 +2168,16 @@ function renderSystem(){
   $('pPanel').hidden=!decoMode;
   if(decoMode)renderDeco();
 }
+function fillSky(el){
+  el.textContent='';
+  [['day','Jour'],['night','Nuit'],['auto','Auto']].forEach(function(x){
+    var b=h('button',{'class':'chip','aria-pressed':String(state.sky===x[0]),text:x[1]});
+    b.addEventListener('click',function(){state.sky=x[0];save();renderAll();if(view==='sys')drawZoo()});
+    el.appendChild(b);
+  });
+}
 function renderDeco(){
+  fillSky($('skyChipsD'));
   var tc=$('themeChips');tc.textContent='';
   Object.keys(THEMES).forEach(function(k){
     var T=THEMES[k],own=state.themes.indexOf(k)>=0;
@@ -2277,7 +2371,7 @@ $('importBtn').addEventListener('click',function(){
     var o=JSON.parse($('dataBox').value);
     if(!o||!Array.isArray(o.sessions)||!(Array.isArray(o.zoo)||Array.isArray(o.planets)))throw new Error('format');
     state=normalize(o);selId=null;save();renderAll();$('dataMsg').textContent='Données importées.';
-  }catch(e){$('dataMsg').textContent='Import impossible : colle d\'abord une sauvegarde copiée depuis Orbite.'}
+  }catch(e){$('dataMsg').textContent='Import impossible : colle d\'abord une sauvegarde copiée depuis Couvée.'}
 });
 
 /* ---------- Boucle d'animation ---------- */
@@ -2285,13 +2379,22 @@ function loop(){
   if(!document.hidden){
     if(view==='focus'&&showAct()&&runState()==='running'&&!reduce){focusStep++;paintPlanet()}
     if(view==='sys'){zooStep();drawZoo()}
+    else if(view==='focus'&&showAct()){zooStep();drawZoo($('fz'))}
+    dAniDraw();
     if(zoomP&&!reduce){zStep++;var zc=$('zC');if(zc)drawAnimal(zc,aniById(zoomP.a),zStep)}
   }
 }
 setInterval(loop,110);
 window.addEventListener('resize',function(){if(view==='sys')drawZoo()});
 
+var curUI='';
+function applyUI(){
+  if(state.appTheme!==curUI){curUI=state.appTheme;document.documentElement.setAttribute('data-theme',curUI);
+    var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',curUI==='light'?'#f1ece0':'#1f2428')}
+  var bf=$('bdgF');if(bf){bf.hidden=!state.ready.length;bf.textContent=String(state.ready.length)}
+}
 function renderAll(){
+  applyUI();
   if(state.accent!==curAcc){curAcc=state.accent;applyAccent(curAcc)}
   if(state.lang!==lang)applyLang(state.lang);
   $('hToday').textContent=fmtMin(todayMin());
@@ -2309,7 +2412,7 @@ setCloud('local');
 checkComplete();
 tick();
 applyAccent(state.accent);curAcc=state.accent;applyLang(state.lang);startTr();
-$('ver').textContent='Orbite v'+APP_VERSION;
+$('ver').textContent='Couvée v'+APP_VERSION;
 initCloud();
 if(ghCfg())ghStart();
 })();
